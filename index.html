@@ -4,22 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的工具箱 · 开发中</title>
-<meta name="description" content="个人工具作品集。目前作品正在开发中，敬请期待。">
+<meta name="description" content="个人工具作品集。遇到重复劳动，就写个小工具解决它。目前作品正在打磨中，敬请期待。">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
+<!-- 顶部阅读进度条 -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <!-- ═══════════ 导航 ═══════════ -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="主导航">
   <div class="nav-in">
-    <a class="nav-brand" href="#top">工具箱</a>
-    <div class="nav-links">
-      <a href="#dev">开发进度</a>
-      <a href="#works">作品位</a>
-      <a href="#about">关于</a>
-      <a href="https://github.com/JuanShoganVlaska" target="_blank" rel="noopener">GitHub</a>
+    <a class="nav-brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>工具箱</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#dev" data-section="dev">开发进度</a>
+      <a href="#works" data-section="works">作品位</a>
+      <a href="#about" data-section="about">关于</a>
+      <a class="nav-ext" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
+        GitHub<span class="ext-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </nav>
@@ -27,107 +36,252 @@
 <main id="top">
 
 <!-- ═══════════ 首屏 ═══════════ -->
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow reveal">我的工具箱</p>
-    <h1 class="reveal" style="--d:.06s">把电脑<br>变得顺手一点。</h1>
-    <p class="lede reveal" style="--d:.12s">
+<section class="hero" data-nav-theme="dark">
+  <div class="hero-ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="hero-grid"></span>
+  </div>
+
+  <div class="wrap hero-head">
+    <p class="eyebrow reveal">
+      <span class="eyebrow-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        我的工具箱 · v2 打磨中
+      </span>
+    </p>
+    <h1 class="hero-title reveal" style="--d:.06s">
+      <span class="line-mask"><span>把电脑</span></span>
+      <span class="line-mask"><span>变得顺手一点。</span></span>
+    </h1>
+    <p class="lede reveal" style="--d:.14s">
       遇到重复劳动，就写个小工具解决它。<br>目前作品正在整理打磨，做好一个放出一个。
     </p>
-    <div class="cta-row reveal" style="--d:.18s">
-      <a class="link-arrow" href="#dev">看看开发进度</a>
-      <a class="link-arrow" href="https://github.com/JuanShoganVlaska" target="_blank" rel="noopener">GitHub</a>
+    <div class="cta-row reveal" style="--d:.2s">
+      <a class="btn-pill magnetic" href="#dev">
+        <span>看看开发进度</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </a>
+      <a class="link-arrow" href="https://github.com/JuanShogan" target="_blank" rel="noopener">访问 GitHub</a>
     </div>
   </div>
 
-  <figure class="hero-visual reveal" style="--d:.24s" data-parallax="0.12">
-    <div class="placeholder">
-      <span class="dev-dot"></span>
-      <p class="dev-title">开发中</p>
-      <p class="dev-sub">作品正在打磨，完成后会在这里展示</p>
+  <figure class="hero-visual reveal" style="--d:.26s" data-parallax="0.1">
+    <div class="placeholder interactive-stage" data-tilt data-spotlight>
+      <div class="stage-chrome" aria-hidden="true">
+        <div class="stage-lights">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="stage-url">tools-showcase.pages.dev</div>
+        <div class="stage-status">
+          <span class="dev-dot small"></span>
+          <span>Building</span>
+        </div>
+      </div>
+
+      <div class="stage-body">
+        <div class="stage-ring" aria-hidden="true">
+          <span class="ring-orbit"></span>
+          <span class="dev-dot"></span>
+        </div>
+        <p class="dev-title">作品正在打磨</p>
+        <p class="dev-sub">每一件工具都会重查边界、精简依赖、补齐文档后再放出</p>
+
+        <div class="stage-ticker" aria-live="polite">
+          <span class="ticker-prompt">$</span>
+          <span class="ticker-text" id="heroTicker">正在梳理核心交互与边界用例...</span>
+          <span class="ticker-caret" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="stage-chip active" type="button" data-ticker-idx="0">01 代码重构</button>
+        <button class="stage-chip" type="button" data-ticker-idx="1">02 边界测试</button>
+        <button class="stage-chip" type="button" data-ticker-idx="2">03 文档补全</button>
+        <button class="stage-chip" type="button" data-ticker-idx="3">04 打包发布</button>
+      </div>
     </div>
   </figure>
 </section>
 
 <!-- ═══════════ 开发进度 ═══════════ -->
-<section class="spotlight" id="dev">
+<section class="spotlight" id="dev" data-nav-theme="dark">
   <div class="wrap">
     <p class="eyebrow reveal">当前状态</p>
-    <h2 class="giant reveal" style="--d:.06s">开发中</h2>
-    <p class="tagline reveal" style="--d:.1s">新作品正在打磨。</p>
+    <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>开发中</h2>
+    <p class="tagline reveal" style="--d:.1s">慢一点，把顺手这件事做扎实。</p>
     <p class="body-text reveal" style="--d:.14s">
       原有作品暂时下架整理。<br>
       每一件都会重新检查、补齐文档，做好之后陆续放出。
     </p>
     <div class="cta-row reveal" style="--d:.18s">
-      <a class="btn-pill" href="https://github.com/JuanShoganVlaska" target="_blank" rel="noopener">关注 GitHub</a>
+      <a class="btn-pill magnetic" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
+        <span>关注 GitHub</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </a>
       <a class="link-arrow" href="#works">查看作品位</a>
     </div>
   </div>
 
-  <figure class="shot reveal" style="--d:.22s" data-parallax="0.05">
-    <div class="placeholder wide">
-      <span class="dev-dot"></span>
-      <p class="dev-title">等待开发完成</p>
-      <p class="dev-sub">这个位置已经留好了</p>
+  <figure class="shot reveal" style="--d:.22s" data-parallax="0.06">
+    <div class="placeholder wide pipeline-stage" data-spotlight>
+      <div class="pipeline-head">
+        <div class="pipeline-meta">
+          <span class="dev-dot small"></span>
+          <span>上线前自检流水线</span>
+        </div>
+        <span class="pipeline-step-label" id="pipelineCounter">阶段 02 / 04</span>
+      </div>
+
+      <div class="pipeline-track" role="tablist" aria-label="开发阶段">
+        <div class="pipeline-line" aria-hidden="true">
+          <span class="pipeline-fill" id="pipelineFill"></span>
+        </div>
+
+        <button class="pipeline-node done" type="button" role="tab" aria-selected="false" data-stage="0">
+          <span class="node-dot"><i>✓</i></span>
+          <span class="node-title">功能定型</span>
+          <span class="node-sub">核心链路跑通</span>
+        </button>
+
+        <button class="pipeline-node active" type="button" role="tab" aria-selected="true" data-stage="1">
+          <span class="node-dot"><i>2</i></span>
+          <span class="node-title">代码打磨</span>
+          <span class="node-sub">修边界与性能</span>
+        </button>
+
+        <button class="pipeline-node" type="button" role="tab" aria-selected="false" data-stage="2">
+          <span class="node-dot"><i>3</i></span>
+          <span class="node-title">补齐文档</span>
+          <span class="node-sub">装完即用指南</span>
+        </button>
+
+        <button class="pipeline-node" type="button" role="tab" aria-selected="false" data-stage="3">
+          <span class="node-dot"><i>4</i></span>
+          <span class="node-title">开源上线</span>
+          <span class="node-sub">上架本站展示</span>
+        </button>
+      </div>
+
+      <div class="pipeline-detail" id="pipelineDetail" role="tabpanel">
+        <p class="pipeline-detail-title">正在进行 · 代码打磨与边界修复</p>
+        <p class="pipeline-detail-desc">去掉多余依赖，统一错误处理和中文路径兼容，确保拿来就能稳定跑起来。</p>
+      </div>
     </div>
-    <figcaption>作品展示位已预留 · 开发完成后放出</figcaption>
+    <figcaption>点击任意节点可查看对应阶段的发布标准 · 作品完成后将替换为实机界面</figcaption>
   </figure>
 
   <div class="wrap">
     <ul class="specs">
-      <li class="reveal"><b>0<small>个</small></b><span>当前已上线</span></li>
-      <li class="reveal" style="--d:.06s"><b>4<small>个</small></b><span>整理中作品</span></li>
-      <li class="reveal" style="--d:.12s"><b>100<small>%</small></b><span>免费开源</span></li>
-      <li class="reveal" style="--d:.18s"><b>∞</b><span>持续更新</span></li>
+      <li class="spec-card reveal" data-spotlight>
+        <b><span class="count-num" data-target="0">0</span><small>个</small></b>
+        <span>当前已上线</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.07s" data-spotlight>
+        <b><span class="count-num" data-target="4">0</span><small>个</small></b>
+        <span>整理中作品</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.14s" data-spotlight>
+        <b><span class="count-num" data-target="100">0</span><small>%</small></b>
+        <span>免费开源</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.21s" data-spotlight>
+        <b class="infinity-mark">∞</b>
+        <span>持续更新</span>
+      </li>
     </ul>
   </div>
 </section>
 
 <!-- ═══════════ 作品位 ═══════════ -->
-<section class="tiles-section" id="works">
+<section class="tiles-section" id="works" data-nav-theme="light">
   <div class="wrap">
-    <h2 class="section-title reveal">作品位。</h2>
-    <p class="section-sub reveal" style="--d:.06s">位置都留好了，正在一个个填上。</p>
+    <p class="eyebrow reveal">展示橱窗</p>
+    <h2 class="section-title reveal" style="--d:.04s">作品位。</h2>
+    <p class="section-sub reveal" style="--d:.08s">位置都留好了，悬停可预览微交互，点击查看打磨进度。</p>
   </div>
 
   <div class="wrap">
     <div class="tile-grid">
 
-      <article class="tile reveal">
-        <div class="mock mock-dev">
-          <span class="dev-badge">开发中</span>
+      <article class="tile reveal" tabindex="0" role="button" aria-label="查看作品位 01 详情" data-spotlight data-tile-id="0">
+        <div class="mock mock-dev mock-preview-player">
+          <div class="mock-player" aria-hidden="true">
+            <span class="mock-dot"></span>
+            <span class="mock-bar"><i style="width:62%"></i></span>
+            <span class="mock-pill">HD</span>
+          </div>
+          <span class="dev-badge">开发中 · 01</span>
         </div>
-        <h3>作品位 01</h3>
+        <div class="tile-top">
+          <h3>作品位 01</h3>
+          <span class="tile-progress-tag">65%</span>
+        </div>
         <p>这件工具正在重新整理：检查代码、补齐文档、确认稳定性。完成后会在这里放出。</p>
-        <span class="soon">即将上线</span>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
       </article>
 
-      <article class="tile reveal" style="--d:.08s">
-        <div class="mock mock-dev">
-          <span class="dev-badge">开发中</span>
+      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="查看作品位 02 详情" data-spotlight data-tile-id="1">
+        <div class="mock mock-dev mock-preview-notif">
+          <div class="mock-notif" aria-hidden="true">
+            <span class="mock-bell">🔔</span>
+            <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
+          </div>
+          <span class="dev-badge">开发中 · 02</span>
         </div>
-        <h3>作品位 02</h3>
+        <div class="tile-top">
+          <h3>作品位 02</h3>
+          <span class="tile-progress-tag">50%</span>
+        </div>
         <p>还在打磨细节。我希望放出来的每个工具都是自己愿意长期用的，所以会慢一点。</p>
-        <span class="soon">即将上线</span>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
       </article>
 
-      <article class="tile reveal" style="--d:.16s">
-        <div class="mock mock-dev">
-          <span class="dev-badge">开发中</span>
+      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="查看作品位 03 详情" data-spotlight data-tile-id="2">
+        <div class="mock mock-dev mock-preview-keys">
+          <div class="mock-keys" aria-hidden="true">
+            <span>⌘</span>
+            <span>K</span>
+            <span class="wide">Run</span>
+          </div>
+          <span class="dev-badge">开发中 · 03</span>
         </div>
-        <h3>作品位 03</h3>
+        <div class="tile-top">
+          <h3>作品位 03</h3>
+          <span class="tile-progress-tag">78%</span>
+        </div>
         <p>功能已经能跑，正在补使用说明和注意事项，避免你装上之后不知道怎么用。</p>
-        <span class="soon">即将上线</span>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
       </article>
 
-      <article class="tile reveal" style="--d:.24s">
-        <div class="mock mock-dev">
-          <span class="dev-badge">开发中</span>
+      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="查看作品位 04 详情" data-spotlight data-tile-id="3">
+        <div class="mock mock-dev mock-preview-code">
+          <div class="mock-code" aria-hidden="true">
+            <span style="width:72%"></span>
+            <span style="width:90%"></span>
+            <span style="width:58%"></span>
+            <span style="width:80%"></span>
+          </div>
+          <span class="dev-badge">开发中 · 04</span>
         </div>
-        <h3>作品位 04</h3>
+        <div class="tile-top">
+          <h3>作品位 04</h3>
+          <span class="tile-progress-tag">35%</span>
+        </div>
         <p>这一件还在写。有想法或者想催更，欢迎到 GitHub 上找我聊。</p>
-        <span class="soon">即将上线</span>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
       </article>
 
     </div>
@@ -135,24 +289,30 @@
 </section>
 
 <!-- ═══════════ 关于 ═══════════ -->
-<section class="about" id="about">
+<section class="about" id="about" data-nav-theme="dark">
   <div class="wrap">
-    <h2 class="section-title reveal">关于</h2>
-    <p class="body-text big reveal" style="--d:.06s">
+    <p class="eyebrow reveal">关于这里</p>
+    <h2 class="section-title reveal" style="--d:.04s">关于</h2>
+    <p class="body-text big reveal" style="--d:.08s">
       一个喜欢折腾的普通用户。<br>
       不爱重复劳动，就把它们一个个写成工具。
     </p>
-    <div class="chips reveal" style="--d:.12s">
-      <span>Python</span><span>JavaScript</span><span>WebView2</span>
-      <span>yt-dlp</span><span>ffmpeg</span><span>Cloudflare Pages</span>
+    <div class="chips reveal" style="--d:.14s" role="list" aria-label="常用技术栈">
+      <button type="button" class="chip" data-tip="日常自动化脚本、文档处理与效率小工具的主力语言">Python</button>
+      <button type="button" class="chip" data-tip="零依赖浏览器交互、前端工具页与轻量桌面界面">JavaScript</button>
+      <button type="button" class="chip" data-tip="用系统原生 WebView 壳子做出体积极小的 Windows 桌面工具">WebView2</button>
+      <button type="button" class="chip" data-tip="多媒体素材抓取与批量下载场景的可靠底层">yt-dlp</button>
+      <button type="button" class="chip" data-tip="音视频转码、裁剪与自动化批处理瑞士军刀">ffmpeg</button>
+      <button type="button" class="chip" data-tip="全球边缘节点静态托管，git push 即自动部署上线">Cloudflare Pages</button>
     </div>
+    <p class="chip-note" id="chipNote" aria-live="polite">点击上方技术标签，看看我常用它解决什么问题</p>
   </div>
 </section>
 
 </main>
 
 <!-- ═══════════ 页脚 ═══════════ -->
-<footer class="footer">
+<footer class="footer" data-nav-theme="light">
   <div class="wrap">
     <div class="foot-cols">
       <div>
@@ -162,20 +322,59 @@
       </div>
       <div>
         <h4>项目</h4>
-        <a href="https://github.com/JuanShoganVlaska/tools-showcase" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://github.com/JuanShoganVlaska/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener">部署文档</a>
+        <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/JuanShogan/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener">部署文档</a>
       </div>
       <div>
         <h4>联系</h4>
-        <a href="https://github.com/JuanShoganVlaska" target="_blank" rel="noopener">@JuanShoganVlaska</a>
+        <a href="https://github.com/JuanShogan" target="_blank" rel="noopener">@JuanShogan</a>
       </div>
     </div>
     <p class="legal">
-      © <span id="year">2026</span> JuanShoganVlaska · 本站托管于 Cloudflare Pages ·
+      © <span id="year">2026</span> JuanShogan · 本站托管于 Cloudflare Pages ·
       作品开发中，敬请期待
     </p>
   </div>
 </footer>
+
+<!-- 作品位详情毛玻璃弹窗 -->
+<div class="modal-backdrop" id="tileModal" aria-hidden="true">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" id="modalClose" aria-label="关闭详情">✕</button>
+    <div class="modal-badge" id="modalBadge">开发中 · 01</div>
+    <h3 class="modal-title" id="modalTitle">作品位 01</h3>
+    <p class="modal-desc" id="modalDesc"></p>
+
+    <div class="modal-progress-box">
+      <div class="modal-progress-head">
+        <span>当前打磨进度</span>
+        <strong id="modalPercent">65%</strong>
+      </div>
+      <div class="modal-progress-bar">
+        <span id="modalProgressFill"></span>
+      </div>
+    </div>
+
+    <ul class="modal-checklist" id="modalChecklist"></ul>
+
+    <div class="modal-actions">
+      <a class="btn-pill magnetic" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
+        <span>去 GitHub 关注动态</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </a>
+      <button class="modal-secondary" type="button" id="modalDone">先逛逛别的</button>
+    </div>
+  </div>
+</div>
+
+<!-- 回到顶部（带滚动进度环） -->
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <circle class="ring-bg" cx="20" cy="20" r="17"></circle>
+    <circle class="ring-fg" id="backTopRing" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span class="back-top-arrow" aria-hidden="true">↑</span>
+</button>
 
 <script src="assets/script.js"></script>
 </body>
