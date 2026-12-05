@@ -649,6 +649,28 @@
       >
       <button class="cmd-esc" id="cmdClose" type="button">ESC</button>
     </div>
+
+    <!-- 收纳进 Ctrl+K 的多光标构建控制条 -->
+    <div class="cmd-swarm-bar" id="cmdSwarmBar">
+      <div class="swarm-hud-left">
+        <span class="swarm-live-dot" aria-hidden="true"></span>
+        <strong id="cmdSwarmCount">18</strong>
+        <span id="cmdSwarmStatus">前端构建完成</span>
+        <span class="swarm-dots" aria-hidden="true">
+          <i style="background:#3898ff"></i>
+          <i style="background:#30d158"></i>
+          <i style="background:#ff9f0a"></i>
+          <i style="background:#ff3b5c"></i>
+          <i style="background:#bf5af2"></i>
+        </span>
+      </div>
+      <div class="swarm-hud-actions">
+        <button class="swarm-pill-btn active" id="cmdSwarmAuto" type="button">跟随滚动</button>
+        <button class="swarm-pill-btn mono" id="cmdSwarmSpeed" type="button">1x</button>
+        <button class="swarm-pill-btn primary" id="cmdSwarmReplay" type="button">重播</button>
+      </div>
+    </div>
+
     <ul class="cmd-list" id="cmdList" role="listbox"></ul>
     <div class="cmd-foot">
       <span data-i18n="cmd.footHint">↑↓ 选择 · Enter 执行 · ESC 关闭</span>
@@ -668,7 +690,7 @@
   </div>
 </div>
 
-<!-- ═══════════ 多光标协同构建悬浮控制胶囊 ═══════════ -->
+<!-- ═══════════ 构建进行中临时控制胶囊（完成后自动收起，常驻入口在 Ctrl+K 面板） ═══════════ -->
 <div class="swarm-hud" id="swarmHud" role="region" aria-label="Swarm Build Controls">
   <div class="swarm-hud-left">
     <span class="swarm-live-dot" aria-hidden="true"></span>
@@ -685,8 +707,7 @@
   <div class="swarm-hud-actions">
     <button class="swarm-pill-btn active" id="swarmAutoBtn" type="button">跟随滚动</button>
     <button class="swarm-pill-btn mono" id="swarmSpeedBtn" type="button" title="切换速度">1x</button>
-    <button class="swarm-pill-btn" id="swarmFinishBtn" type="button">跳过</button>
-    <button class="swarm-pill-btn primary" id="swarmReplayBtn" type="button">重播</button>
+    <button class="swarm-pill-btn primary" id="swarmFinishBtn" type="button">跳过</button>
     <button class="swarm-close-btn" id="swarmCloseBtn" type="button" aria-label="Close">✕</button>
   </div>
 </div>

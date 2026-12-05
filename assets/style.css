@@ -2304,8 +2304,48 @@ body.swarm-active .swarm-pending {
 }
 .swarm-close-btn:hover { color: #fff; background: rgba(255, 255, 255, .12); }
 
-/* 底部 Toast 与构建进行中的回顶按钮避免与 Swarm HUD 重叠 */
-.toast { bottom: 76px; }
+/* 收纳进 Ctrl+K 命令面板的多光标构建控制条 */
+.cmd-swarm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  font-size: 12px;
+}
+.cmd-swarm-bar .swarm-hud-left strong { color: var(--ink); }
+.cmd-swarm-bar .swarm-hud-left > span:not(.swarm-live-dot):not(.swarm-dots) { color: var(--muted); }
+.cmd-swarm-bar .swarm-dots i { border-color: var(--surface); }
+.cmd-swarm-bar .swarm-pill-btn {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-color: var(--border);
+}
+.cmd-swarm-bar .swarm-pill-btn:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.cmd-swarm-bar .swarm-pill-btn.active {
+  background: var(--accent);
+  border-color: var(--accent-hi);
+  color: #fff;
+}
+.cmd-swarm-bar .swarm-pill-btn.primary {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  border-color: transparent;
+  color: #fff;
+}
+.cmd-swarm-bar:not(.is-running) .swarm-live-dot {
+  background: var(--accent-hi);
+  animation: none;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent-hi) 65%, transparent);
+}
+
+/* 构建态下 Toast 避让临时 HUD，非构建态回归清爽底距 */
+body.swarm-active .toast { bottom: 76px; }
 body.swarm-active .back-top { opacity: 0 !important; pointer-events: none !important; }
 
 @media (max-width: 680px) {

@@ -295,10 +295,32 @@
     return null;
   }
 
+  var stateListeners = [];
+  function notifyState() {
+    updateHudLabels();
+    var snap = getSnapshot();
+    stateListeners.forEach(function (fn) {
+      try { fn(snap); } catch (_) {}
+    });
+  }
+
+  function getSnapshot() {
+    return {
+      running: state.running,
+      finished: state.finished,
+      autoScroll: state.autoScroll,
+      speed: state.speed,
+      agentCount: state.agents.length || (viewW < 680 ? 10 : 18)
+    };
+  }
+
+  var hideHudTimer = 0;
+
   /* ── 启动构建动画 ── */
   function startBuild(opts) {
     opts = opts || {};
     ensureOverlay();
+    window.clearTimeout(hideHudTimer);
 
     if (reduceMotion && !opts.force) {
       finishImmediately(true);
@@ -346,14 +368,15 @@
       hud.classList.add('visible');
       hud.classList.remove('is-done');
     }
-    updateHudLabels();
+    notifyState();
 
     state.lastTs = performance.now();
     state.rafId = window.requestAnimationFrame(tick);
   }
 
-  function finishImmediately(hideHud) {
+  function finishImmediately(skipScrollTop) {
     stopLoop();
+    window.clearTimeout(hideHudTimer);
     state.running = false;
     state.finished = true;
     state.guides = [];
@@ -369,13 +392,12 @@
       canvas.classList.remove('active');
     }
     if (hud) {
-      if (hideHud) {
-        hud.classList.remove('visible');
-      } else {
-        hud.classList.add('visible', 'is-done');
-      }
+      hud.classList.remove('visible', 'is-done');
     }
-    updateHudLabels();
+    notifyState();
+    if (!skipScrollTop && window.scrollY > 120) {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   }
 
   function stopLoop() {
@@ -765,7 +787,7 @@
       }
     }
 
-    // 6. 全部完成并散场后自动收尾，释放 0 CPU 占用
+    // 6. 全部完成并散场后自动收尾：平滑回顶 + 渐隐底部 HUD（后续入口收纳在 Ctrl+K 面板）
     if (allBuilt && state.scatterT >= 1.0) {
       state.running = false;
       state.finished = true;
@@ -775,7 +797,19 @@
       canvas.classList.remove('active');
       if (hud) { hud.classList.add('is-done'); }
       sound('success');
-      updateHudLabels();
+      notifyState();
+
+      // 构建完成后回到页面最顶部
+      window.requestAnimationFrame(function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+
+      // 短暂展示完成提示后自动收起底部悬浮条，保持画布纯净
+      hideHudTimer = window.setTimeout(function () {
+        if (hud && !state.running) {
+          hud.classList.remove('visible', 'is-done');
+        }
+      }, 900);
       return;
     }
 
@@ -787,16 +821,30 @@
     if (state.running && state.autoScroll && !state.userInteractedScroll) {
       state.userInteractedScroll = true;
       state.autoScroll = false;
-      updateHudLabels();
+      notifyState();
     }
   }
   window.addEventListener('wheel', onUserScrollIntent, { passive: true });
   window.addEventListener('touchstart', onUserScrollIntent, { passive: true });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && state.running && !document.body.classList.contains('modal-open')) {
-      finishImmediately(false);
+      finishImmediately(true);
     }
   });
+
+  function toggleAutoScroll() {
+    state.autoScroll = !state.autoScroll;
+    state.userInteractedScroll = false;
+    if (state.autoScroll) { state.scrollTargetY = window.scrollY; }
+    notifyState();
+    return state.autoScroll;
+  }
+
+  function toggleSpeed() {
+    state.speed = state.speed === 1 ? 2 : 1;
+    notifyState();
+    return state.speed;
+  }
 
   /* ── 底部悬浮 HUD 按钮绑定 ── */
   function updateHudLabels() {
@@ -827,17 +875,13 @@
     if (hudAutoBtn) {
       hudAutoBtn.addEventListener('click', function () {
         sound('click');
-        state.autoScroll = !state.autoScroll;
-        state.userInteractedScroll = false;
-        if (state.autoScroll) { state.scrollTargetY = window.scrollY; }
-        updateHudLabels();
+        toggleAutoScroll();
       });
     }
     if (hudSpeedBtn) {
       hudSpeedBtn.addEventListener('click', function () {
         sound('click');
-        state.speed = state.speed === 1 ? 2 : 1;
-        updateHudLabels();
+        toggleSpeed();
       });
     }
     if (hudFinishBtn) {
@@ -857,20 +901,26 @@
       hudCloseBtn.addEventListener('click', function () {
         sound('click');
         if (state.running) { finishImmediately(true); }
-        else if (hud) { hud.classList.remove('visible'); }
+        else if (hud) { hud.classList.remove('visible', 'is-done'); }
       });
     }
   }
 
   if (global.ToolboxI18n) {
-    global.ToolboxI18n.onChange(updateHudLabels);
+    global.ToolboxI18n.onChange(notifyState);
   }
 
-  // 暴露控制接口（给命令面板、导航按钮和外部调试调用）
+  // 暴露控制接口（给 Ctrl+K 命令面板、关于区按钮调用）
   global.ToolboxSwarm = {
     start: function (opts) { startBuild(opts || { force: true }); },
-    finish: function () { finishImmediately(false); },
-    isRunning: function () { return state.running; }
+    finish: function (skipTop) { finishImmediately(Boolean(skipTop)); },
+    isRunning: function () { return state.running; },
+    getState: getSnapshot,
+    toggleAutoScroll: toggleAutoScroll,
+    toggleSpeed: toggleSpeed,
+    onStateChange: function (fn) {
+      if (typeof fn === 'function') { stateListeners.push(fn); }
+    }
   };
 
   // 页面就绪后启动首次多光标构建首秀

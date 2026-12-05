@@ -977,7 +977,7 @@
     }, 3500);
   }
 
-  /* ── 12. 全局 ⌘K / Ctrl+K 命令面板（含多语言切换命令） ── */
+  /* ── 12. 全局 ⌘K / Ctrl+K 命令面板（含多语言切换 + 多光标构建控制条） ── */
   var cmdPalette = document.getElementById('cmdPalette');
   var cmdInput = document.getElementById('cmdInput');
   var cmdList = document.getElementById('cmdList');
@@ -985,6 +985,66 @@
   var cmdTrigger = document.getElementById('cmdTrigger');
   var heroCmdBtn = document.getElementById('heroCmdBtn');
   var footCmdBtn = document.getElementById('footCmdBtn');
+
+  var cmdSwarmBar = document.getElementById('cmdSwarmBar');
+  var cmdSwarmCount = document.getElementById('cmdSwarmCount');
+  var cmdSwarmStatus = document.getElementById('cmdSwarmStatus');
+  var cmdSwarmAuto = document.getElementById('cmdSwarmAuto');
+  var cmdSwarmSpeed = document.getElementById('cmdSwarmSpeed');
+  var cmdSwarmReplay = document.getElementById('cmdSwarmReplay');
+
+  function syncCmdSwarmBar() {
+    if (!cmdSwarmBar) { return; }
+    var sw = global.ToolboxSwarm && global.ToolboxSwarm.getState
+      ? global.ToolboxSwarm.getState()
+      : { running: false, autoScroll: true, speed: 1, agentCount: 18 };
+    cmdSwarmBar.classList.toggle('is-running', sw.running);
+    if (cmdSwarmCount) { cmdSwarmCount.textContent = String(sw.agentCount); }
+    if (cmdSwarmStatus) {
+      cmdSwarmStatus.textContent = sw.running ? t('swarm.building') : t('swarm.complete');
+    }
+    if (cmdSwarmAuto) {
+      cmdSwarmAuto.classList.toggle('active', sw.autoScroll);
+      cmdSwarmAuto.textContent = t('swarm.autoScroll');
+    }
+    if (cmdSwarmSpeed) { cmdSwarmSpeed.textContent = sw.speed + 'x'; }
+    if (cmdSwarmReplay) {
+      cmdSwarmReplay.textContent = sw.running ? t('swarm.finish') : t('swarm.replay');
+    }
+  }
+
+  if (cmdSwarmAuto) {
+    cmdSwarmAuto.addEventListener('click', function () {
+      sound('click');
+      if (global.ToolboxSwarm) { global.ToolboxSwarm.toggleAutoScroll(); }
+      syncCmdSwarmBar();
+    });
+  }
+  if (cmdSwarmSpeed) {
+    cmdSwarmSpeed.addEventListener('click', function () {
+      sound('click');
+      if (global.ToolboxSwarm) { global.ToolboxSwarm.toggleSpeed(); }
+      syncCmdSwarmBar();
+    });
+  }
+  if (cmdSwarmReplay) {
+    cmdSwarmReplay.addEventListener('click', function () {
+      sound('pop');
+      closeCmdPalette();
+      if (!global.ToolboxSwarm) { return; }
+      if (global.ToolboxSwarm.isRunning()) {
+        global.ToolboxSwarm.finish(false);
+      } else {
+        global.ToolboxSwarm.start({ force: true });
+      }
+    });
+  }
+  window.addEventListener('DOMContentLoaded', function () {
+    if (global.ToolboxSwarm && global.ToolboxSwarm.onStateChange) {
+      global.ToolboxSwarm.onStateChange(syncCmdSwarmBar);
+    }
+    syncCmdSwarmBar();
+  });
 
   function scrollToId(id) {
     var el = document.getElementById(id);
@@ -1079,6 +1139,7 @@
     setLangMenuOpen(false);
     sound('pop');
     updateThemeIndicator();
+    syncCmdSwarmBar();
     cmdPalette.classList.add('open');
     cmdPalette.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -1263,6 +1324,7 @@
     renderPipeline(activePipelineIdx, false);
     renderChipNote(false);
     updateThemeIndicator();
+    syncCmdSwarmBar();
     updateZenClock();
     if (activeModalIdx !== null) { populateTileModal(activeModalIdx, false); }
     if (lastGhPayload) {
