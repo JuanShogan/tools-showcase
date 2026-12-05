@@ -1112,8 +1112,9 @@
       return;
     }
     cmdList.innerHTML = filteredCommands.map(function (item, idx) {
+      var cls = 'cmd-item' + (idx === selectedCmdIdx ? ' active' : '') + (item.secret ? ' is-secret' : '');
       return (
-        '<li class="cmd-item' + (idx === selectedCmdIdx ? ' active' : '') + '" role="option" data-cmd-idx="' + idx + '">' +
+        '<li class="' + cls + '" role="option" data-cmd-idx="' + idx + '">' +
           '<div class="cmd-item-main">' +
             '<strong>' + escapeHtml(item.title) + '</strong>' +
             '<span>' + escapeHtml(item.desc) + '</span>' +
@@ -1124,12 +1125,59 @@
     }).join('');
   }
 
+  function buildSecretCommands(kw) {
+    if (!kw || kw.indexOf('kskbl') === -1) { return []; }
+    var packs = {
+      'zh-CN': {
+        title: '✦ KSKBL // 解锁隐藏彩蛋档案',
+        desc: '秘密口令已命中 · 按 Enter 或点击跳转 7 张珍藏影像画廊',
+        group: 'SECRET',
+        toast: '✦ 口令 KSKBL 验证通过，正在跳转机密画廊…'
+      },
+      'zh-TW': {
+        title: '✦ KSKBL // 解鎖隱藏彩蛋檔案',
+        desc: '秘密口令已命中 · 按 Enter 或點擊跳轉 7 張珍藏影像畫廊',
+        group: 'SECRET',
+        toast: '✦ 口令 KSKBL 驗證通過，正在跳轉機密畫廊…'
+      },
+      'en': {
+        title: '✦ KSKBL // Unlock Secret Easter-Egg Vault',
+        desc: 'Passcode matched · Press Enter or click to open the 7-photo archive',
+        group: 'SECRET',
+        toast: '✦ Passcode KSKBL accepted — opening vault…'
+      },
+      'ja': {
+        title: '✦ KSKBL // 隠しアーカイブを解錠',
+        desc: 'パスコード一致 · Enter またはクリックで秘蔵ギャラリーへ移動',
+        group: 'SECRET',
+        toast: '✦ KSKBL 認証完了 — 隠しギャラリーへ移動中…'
+      }
+    };
+    var copy = packs[getLang()] || packs['zh-CN'];
+    return [{
+      secret: true,
+      group: copy.group,
+      title: copy.title,
+      desc: copy.desc,
+      keywords: 'kskbl',
+      action: function () {
+        sound('success');
+        showToast(copy.toast);
+        window.setTimeout(function () {
+          window.location.href = 'kskbl.html';
+        }, 260);
+      }
+    }];
+  }
+
   function filterCommands(q) {
     var all = buildCommands();
     var kw = (q || '').trim().toLowerCase();
-    filteredCommands = !kw ? all : all.filter(function (c) {
+    var matched = !kw ? all : all.filter(function (c) {
       return (c.title + ' ' + c.desc + ' ' + c.keywords + ' ' + c.group).toLowerCase().indexOf(kw) !== -1;
     });
+    var secrets = buildSecretCommands(kw);
+    filteredCommands = secrets.length ? secrets.concat(matched) : matched;
     selectedCmdIdx = 0;
     renderCmdList();
   }

@@ -2121,6 +2121,19 @@ html[data-theme="oscillo"] .tile { border-color: var(--border); }
 .cmd-item.active {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
+.cmd-item.is-secret {
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cmd-item.is-secret .cmd-group {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+html[data-theme="oscillo"] .cmd-item.is-secret .cmd-group { color: #04150c; }
 .cmd-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .cmd-item-main strong { font-size: 13.5px; color: var(--ink); font-weight: 600; }
 .cmd-item-main span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

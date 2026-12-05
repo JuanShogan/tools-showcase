@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="carbon">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOGAN LAB // KSKBL 机密画廊</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230c0d0f'/><rect x='8' y='8' width='48' height='48' rx='7' fill='none' stroke='%23f2f1ed' stroke-opacity='.22' stroke-width='2'/><rect x='22' y='22' width='20' height='20' rx='3' fill='%23ff4f00'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .vault-page {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 84px;
+  }
+
+  .vault-nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: 52px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(150%) blur(18px);
+    -webkit-backdrop-filter: saturate(150%) blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .vault-nav-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .vault-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    color: var(--ink);
+  }
+  .vault-brand em {
+    font-style: normal;
+    color: var(--accent-hi);
+  }
+  .vault-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .vault-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--r-ctrl);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+    border: 1px solid var(--border-strong);
+    transition: border-color .2s, background .2s, transform .2s var(--ease), color .2s;
+  }
+  .vault-btn:hover {
+    border-color: var(--accent-hi);
+    transform: translateY(-1px);
+  }
+  .vault-btn.primary {
+    background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 100%);
+    border-color: color-mix(in srgb, var(--accent-hi) 50%, #fff 20%);
+    color: #fff;
+  }
+  html[data-theme="oscillo"] .vault-btn.primary { color: #04150c; font-weight: 600; }
+
+  /* 头部区域 */
+  .vault-hero {
+    position: relative;
+    padding: 108px 0 42px;
+    text-align: center;
+  }
+  .vault-hero-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .vault-title {
+    margin-top: 14px;
+    font-size: clamp(34px, 5.4vw, 66px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+  .vault-title::after {
+    content: "";
+    display: inline-block;
+    width: .18em;
+    height: .18em;
+    margin-left: .12em;
+    border-radius: 2px;
+    background: var(--accent);
+    vertical-align: .05em;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+  .vault-sub {
+    margin: 14px auto 0;
+    max-width: 620px;
+    font-size: clamp(14.5px, 1.4vw, 17px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .vault-meta-bar {
+    margin: 24px auto 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 7px 16px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .07em;
+    color: var(--dim);
+  }
+  .vault-meta-bar b { color: var(--ink); font-weight: 600; }
+  .vault-meta-bar i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--accent);
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
+  /* 瀑布流档案画廊（100% 原比例无裁切） */
+  .vault-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .vault-masonry {
+    column-count: 3;
+    column-gap: 18px;
+  }
+  .vault-card {
+    break-inside: avoid;
+    margin: 0 0 18px;
+    border-radius: var(--r-panel);
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform .36s var(--ease), border-color .28s, box-shadow .36s var(--ease);
+    opacity: 0;
+    transform: translateY(18px);
+    animation: cardRise .55s var(--ease) forwards;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes cardRise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .vault-card:hover,
+  .vault-card:focus-visible {
+    outline: none;
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--accent) 68%, var(--border-strong));
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .34);
+  }
+  .vault-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .vault-card-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: .06em;
+  }
+  .vault-card-id i {
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .vault-card-res {
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+  .vault-img-wrap {
+    position: relative;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    overflow: hidden;
+  }
+  .vault-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform .5s var(--ease);
+  }
+  .vault-card:hover .vault-img-wrap img {
+    transform: scale(1.025);
+  }
+  .vault-zoom-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #fff;
+    background: rgba(12, 13, 15, .76);
+    border: 1px solid rgba(255, 255, 255, .18);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .22s, transform .22s var(--ease);
+  }
+  .vault-card:hover .vault-zoom-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .vault-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .vault-tag-chip {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--cyan);
+  }
+
+  /* 全屏精密灯箱 */
+  .lb-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(8, 9, 11, .92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .26s var(--ease), visibility .26s;
+  }
+  .lb-overlay.open { opacity: 1; visibility: visible; }
+  .lb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    border-bottom: 1px solid rgba(242, 241, 237, .12);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #f2f1ed;
+  }
+  .lb-meta { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lb-meta em { font-style: normal; color: var(--accent-hi); font-weight: 700; }
+  .lb-meta small { font-size: 11px; color: #989ba2; }
+  .lb-controls { display: inline-flex; align-items: center; gap: 8px; }
+  .lb-ctrl-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #f2f1ed;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    transition: background .2s, border-color .2s;
+  }
+  .lb-ctrl-btn:hover { background: rgba(255, 255, 255, .16); border-color: var(--accent-hi); }
+  .lb-ctrl-btn.active { background: var(--accent); border-color: var(--accent-hi); color: #fff; }
+  html[data-theme="oscillo"] .lb-ctrl-btn.active { color: #04150c; font-weight: 600; }
+
+  .lb-stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 64px;
+    min-height: 0;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(242, 241, 237, .16);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .72);
+    user-select: none;
+  }
+  .lb-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #f2f1ed;
+    background: rgba(20, 22, 26, .82);
+    border: 1px solid rgba(242, 241, 237, .18);
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .lb-arrow:hover {
+    background: var(--accent);
+    border-color: var(--accent-hi);
+    transform: translateY(-50%) scale(1.06);
+  }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+
+  .lb-progress {
+    height: 2px;
+    background: rgba(255, 255, 255, .08);
+    overflow: hidden;
+  }
+  .lb-progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+  }
+  .lb-thumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px 16px;
+    overflow-x: auto;
+    border-top: 1px solid rgba(242, 241, 237, .1);
+  }
+  .lb-thumb {
+    width: 54px;
+    height: 42px;
+    border-radius: 5px;
+    overflow: hidden;
+    flex: none;
+    border: 2px solid transparent;
+    opacity: .55;
+    transition: opacity .2s, border-color .2s, transform .2s;
+  }
+  .lb-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .lb-thumb:hover { opacity: .88; }
+  .lb-thumb.active {
+    opacity: 1;
+    border-color: var(--accent-hi);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .vault-masonry { column-count: 2; }
+  }
+  @media (max-width: 600px) {
+    .vault-nav-in, .vault-hero-in, .vault-main { padding: 0 16px; }
+    .vault-masonry { column-count: 1; }
+    .lb-stage { padding: 14px 12px; }
+    .lb-arrow { width: 34px; height: 34px; font-size: 18px; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .vault-btn-label { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="vault-page">
+  <div class="hero-ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="hero-grid"></span>
+  </div>
+
+  <!-- 顶部工业控制条 -->
+  <nav class="vault-nav" aria-label="Vault Navigation">
+    <div class="vault-nav-in">
+      <a class="vault-brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SHOGAN LAB // <em>KSKBL</em></span>
+      </a>
+      <div class="vault-nav-actions">
+        <button class="vault-btn" id="vaultShuffleBtn" type="button">⇄ <span class="vault-btn-label" id="lblShuffle">随机排序</span></button>
+        <button class="vault-btn" id="vaultSlideBtn" type="button">▶ <span class="vault-btn-label" id="lblSlide">幻灯轮播</span></button>
+        <button class="vault-btn" id="vaultThemeBtn" type="button">◐ <span class="vault-btn-label" id="lblTheme">换肤</span></button>
+        <a class="vault-btn primary" href="index.html" id="lblBack">← 返回主页</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 解密档案标题区 -->
+  <header class="vault-hero">
+    <div class="vault-hero-in">
+      <p class="eyebrow">
+        <span class="eyebrow-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="vaultBadge">ACCESS GRANTED // PASSCODE: KSKBL</span>
+        </span>
+      </p>
+      <h1 class="vault-title" id="vaultTitle">KSKBL 机密档案</h1>
+      <p class="vault-sub" id="vaultSub">
+        隐藏口令验证通过。以下 7 份高能珍藏影像已全量解密，点击任意画面即可全屏灯箱检视，支持方向键 ← / → 与幻灯片连播。
+      </p>
+      <div class="vault-meta-bar">
+        <span><i></i>CODE <b>KSKBL</b></span>
+        <span>FILES <b>07 / 07</b></span>
+        <span>STATUS <b id="vaultStatusVal">DECRYPTED</b></span>
+        <span>KEYS <b>← → / ESC</b></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 7 张彩蛋影像瀑布流 -->
+  <main class="vault-main">
+    <div class="vault-masonry" id="vaultGrid"></div>
+  </main>
+</div>
+
+<!-- 全屏精密灯箱 -->
+<div class="lb-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="KSKBL Lightbox">
+  <div class="lb-top">
+    <div class="lb-meta">
+      <em id="lbCounter">01 / 07</em>
+      <span id="lbCaption">FILE // KSKBL-01</span>
+      <small id="lbRes"></small>
+    </div>
+    <div class="lb-controls">
+      <button class="lb-ctrl-btn" id="lbAutoBtn" type="button">▶ AUTO</button>
+      <button class="lb-ctrl-btn" id="lbCloseBtn" type="button">ESC ✕</button>
+    </div>
+  </div>
+  <div class="lb-progress"><i id="lbProgressBar"></i></div>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-arrow lb-prev" id="lbPrevBtn" type="button" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="KSKBL Archive Item">
+    <button class="lb-arrow lb-next" id="lbNextBtn" type="button" aria-label="Next">›</button>
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<script src="assets/sound.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── 同步主站皮肤与语言偏好 ── */
+  var THEME_KEY = 'shogan_theme_v2';
+  var THEMES = [
+    { id: 'carbon',  meta: '#0c0d0f' },
+    { id: 'braun',   meta: '#e8e6e0' },
+    { id: 'oscillo', meta: '#070d0a' }
+  ];
+  var currentTheme = 'carbon';
+  function applyTheme(id) {
+    var found = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
+    currentTheme = found.id;
+    document.documentElement.setAttribute('data-theme', found.id);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute('content', found.meta); }
+    try { localStorage.setItem(THEME_KEY, found.id); } catch (_) {}
+  }
+  try {
+    var saved = localStorage.getItem(THEME_KEY);
+    if (saved) { applyTheme(saved); }
+  } catch (_) {}
+
+  var lang = 'zh-CN';
+  try { lang = localStorage.getItem('toolbox_lang_v1') || 'zh-CN'; } catch (_) {}
+
+  var COPY = {
+    'zh-CN': {
+      title: 'KSKBL 机密档案',
+      sub: '隐藏口令验证通过。以下 7 份高能珍藏影像已全量解密，点击任意画面即可全屏灯箱检视，支持方向键 ← / → 与幻灯片连播。',
+      shuffle: '随机排序',
+      slide: '幻灯轮播',
+      theme: '换肤',
+      back: '← 返回主页',
+      zoom: '全屏检视 ↗',
+      autoPlay: '▶ 自动播放',
+      autoStop: '❚❚ 暂停轮播',
+      tags: ['双马尾特写', '合影留念', '调查兵团 · 双马尾', '调查兵团 · 敬礼', '走廊玫瑰', '礼服蝶结', '二次元双拼']
+    },
+    'zh-TW': {
+      title: 'KSKBL 機密檔案',
+      sub: '隱藏口令驗證通過。以下 7 份高能珍藏影像已全量解密，點擊任意畫面即可全螢幕燈箱檢視，支援方向鍵 ← / → 與投影片連播。',
+      shuffle: '隨機排序',
+      slide: '投影片播放',
+      theme: '換膚',
+      back: '← 返回主頁',
+      zoom: '全螢幕檢視 ↗',
+      autoPlay: '▶ 自動播放',
+      autoStop: '❚❚ 暫停輪播',
+      tags: ['雙馬尾特寫', '合影留念', '調查兵團 · 雙馬尾', '調查兵團 · 敬禮', '走廊玫瑰', '禮服蝶結', '二次元雙拼']
+    },
+    'en': {
+      title: 'KSKBL Secret Vault',
+      sub: 'Passcode accepted. All 7 classified easter-egg specimens have been decrypted. Click any frame for fullscreen inspection (← / → / ESC).',
+      shuffle: 'Shuffle',
+      slide: 'Slideshow',
+      theme: 'Theme',
+      back: '← Back Home',
+      zoom: 'Inspect ↗',
+      autoPlay: '▶ Autoplay',
+      autoStop: '❚❚ Pause',
+      tags: ['Twin-Tails Close-Up', 'Duo Portrait', 'Scout Corps · Twin-Tails', 'Scout Corps · Salute', 'Hallway Rose', 'Bow-Tie Vest', 'Anime Diptych']
+    },
+    'ja': {
+      title: 'KSKBL 機密アーカイブ',
+      sub: '隠しパスコード認証完了。7点の秘蔵イメージを復号しました。クリックで全画面ライトボックス表示（← / → / ESC 対応）。',
+      shuffle: 'シャッフル',
+      slide: 'スライドショー',
+      theme: 'テーマ',
+      back: '← ホームへ',
+      zoom: '拡大表示 ↗',
+      autoPlay: '▶ 自動再生',
+      autoStop: '❚❚ 一時停止',
+      tags: ['ツインテール接写', 'ツーショット', '調査兵団・ツインテ', '調査兵団・正装', '廊下のバラ', '蝶ネクタイ', '二次元二枚組']
+    }
+  };
+  var ui = COPY[lang] || COPY['zh-CN'];
+
+  document.getElementById('vaultTitle').textContent = ui.title;
+  document.getElementById('vaultSub').textContent = ui.sub;
+  document.getElementById('lblShuffle').textContent = ui.shuffle;
+  document.getElementById('lblSlide').textContent = ui.slide;
+  document.getElementById('lblTheme').textContent = ui.theme;
+  document.getElementById('lblBack').textContent = ui.back;
+
+  function sound(fn) {
+    if (window.ToolboxSound && typeof window.ToolboxSound[fn] === 'function') {
+      window.ToolboxSound[fn]();
+    }
+  }
+
+  /* ── 7 份彩蛋档案条目 ── */
+  var items = [1, 2, 3, 4, 5, 6, 7].map(function (n, i) {
+    var code = 'KSKBL-' + String(n).padStart(2, '0');
+    return {
+      id: code,
+      src: 'assets/vault/kskbl-' + String(n).padStart(2, '0') + '.jpg',
+      tag: ui.tags[i] || code,
+      res: ''
+    };
+  });
+
+  var grid = document.getElementById('vaultGrid');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCounter = document.getElementById('lbCounter');
+  var lbCaption = document.getElementById('lbCaption');
+  var lbRes = document.getElementById('lbRes');
+  var lbThumbs = document.getElementById('lbThumbs');
+  var lbAutoBtn = document.getElementById('lbAutoBtn');
+  var lbProgressBar = document.getElementById('lbProgressBar');
+
+  var currentIdx = 0;
+  var slideTimer = null;
+  var SLIDE_MS = 3200;
+
+  function renderGrid() {
+    grid.innerHTML = items.map(function (it, idx) {
+      return (
+        '<figure class="vault-card" tabindex="0" role="button" data-idx="' + idx + '" style="--delay:' + (idx * 0.055).toFixed(3) + 's">' +
+          '<div class="vault-card-head">' +
+            '<span class="vault-card-id"><i></i>' + it.id + '</span>' +
+            '<span class="vault-card-res" data-res-id="' + it.id + '">' + (it.res || 'LOADING…') + '</span>' +
+          '</div>' +
+          '<div class="vault-img-wrap">' +
+            '<img src="' + it.src + '" alt="' + it.id + ' - ' + it.tag + '" loading="lazy" data-item-id="' + it.id + '">' +
+            '<span class="vault-zoom-tag">' + ui.zoom + '</span>' +
+          '</div>' +
+          '<figcaption class="vault-card-foot">' +
+            '<span>SPECIMEN #' + String(idx + 1).padStart(2, '0') + '</span>' +
+            '<span class="vault-tag-chip">' + it.tag + '</span>' +
+          '</figcaption>' +
+        '</figure>'
+      );
+    }).join('');
+
+    grid.querySelectorAll('img[data-item-id]').forEach(function (img) {
+      var updateRes = function () {
+        if (!img.naturalWidth) { return; }
+        var id = img.getAttribute('data-item-id');
+        var resText = img.naturalWidth + ' × ' + img.naturalHeight;
+        items.forEach(function (x) { if (x.id === id) { x.res = resText; } });
+        var badge = grid.querySelector('[data-res-id="' + id + '"]');
+        if (badge) { badge.textContent = resText; }
+        if (lb.classList.contains('open') && items[currentIdx] && items[currentIdx].id === id) {
+          lbRes.textContent = resText;
+        }
+      };
+      if (img.complete) { updateRes(); }
+      else { img.addEventListener('load', updateRes); }
+    });
+
+    grid.querySelectorAll('.vault-card').forEach(function (card) {
+      var open = function () {
+        openLightbox(parseInt(card.getAttribute('data-idx'), 10) || 0, false);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    renderThumbs();
+  }
+
+  function renderThumbs() {
+    lbThumbs.innerHTML = items.map(function (it, idx) {
+      return (
+        '<button class="lb-thumb' + (idx === currentIdx ? ' active' : '') + '" type="button" data-thumb="' + idx + '" aria-label="' + it.id + '">' +
+          '<img src="' + it.src + '" alt="' + it.id + '">' +
+        '</button>'
+      );
+    }).join('');
+    lbThumbs.querySelectorAll('.lb-thumb').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sound('tick');
+        showSlide(parseInt(btn.getAttribute('data-thumb'), 10) || 0);
+        if (slideTimer) { restartProgress(); }
+      });
+    });
+  }
+
+  function showSlide(idx) {
+    currentIdx = (idx + items.length) % items.length;
+    var it = items[currentIdx];
+    lbImg.src = it.src;
+    lbImg.alt = it.id + ' - ' + it.tag;
+    lbCounter.textContent = String(currentIdx + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+    lbCaption.textContent = it.id + ' · ' + it.tag;
+    lbRes.textContent = it.res || '';
+    lbThumbs.querySelectorAll('.lb-thumb').forEach(function (b, i) {
+      b.classList.toggle('active', i === currentIdx);
+    });
+  }
+
+  function restartProgress() {
+    if (!lbProgressBar) { return; }
+    lbProgressBar.style.transition = 'none';
+    lbProgressBar.style.width = '0%';
+    void lbProgressBar.offsetWidth;
+    lbProgressBar.style.transition = 'width ' + SLIDE_MS + 'ms linear';
+    lbProgressBar.style.width = '100%';
+  }
+
+  function stopAuto() {
+    window.clearInterval(slideTimer);
+    slideTimer = null;
+    lbAutoBtn.classList.remove('active');
+    lbAutoBtn.textContent = ui.autoPlay;
+    if (lbProgressBar) {
+      lbProgressBar.style.transition = 'none';
+      lbProgressBar.style.width = '0%';
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    lbAutoBtn.classList.add('active');
+    lbAutoBtn.textContent = ui.autoStop;
+    restartProgress();
+    slideTimer = window.setInterval(function () {
+      showSlide(currentIdx + 1);
+      restartProgress();
+    }, SLIDE_MS);
+  }
+
+  function openLightbox(idx, autoStart) {
+    sound('pop');
+    showSlide(idx);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (autoStart) { startAuto(); } else { stopAuto(); }
+  }
+
+  function closeLightbox() {
+    if (!lb.classList.contains('open')) { return; }
+    stopAuto();
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  document.getElementById('lbPrevBtn').addEventListener('click', function () {
+    sound('tick');
+    showSlide(currentIdx - 1);
+    if (slideTimer) { startAuto(); }
+  });
+  document.getElementById('lbNextBtn').addEventListener('click', function () {
+    sound('tick');
+    showSlide(currentIdx + 1);
+    if (slideTimer) { startAuto(); }
+  });
+  document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+  lbAutoBtn.addEventListener('click', function () {
+    sound('click');
+    if (slideTimer) { stopAuto(); } else { startAuto(); }
+  });
+  document.getElementById('lbStage').addEventListener('click', function (e) {
+    if (e.target === e.currentTarget) { closeLightbox(); }
+  });
+
+  /* 触摸左右滑切图 */
+  var touchStartX = 0;
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches[0]) { touchStartX = e.touches[0].clientX; }
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches[0]) { return; }
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) {
+      showSlide(dx > 0 ? currentIdx - 1 : currentIdx + 1);
+      if (slideTimer) { startAuto(); }
+    }
+  }, { passive: true });
+
+  /* 键盘导航 */
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) { return; }
+    if (e.key === 'Escape') { closeLightbox(); }
+    else if (e.key === 'ArrowLeft') { sound('tick'); showSlide(currentIdx - 1); if (slideTimer) { startAuto(); } }
+    else if (e.key === 'ArrowRight') { sound('tick'); showSlide(currentIdx + 1); if (slideTimer) { startAuto(); } }
+    else if (e.key === ' ') { e.preventDefault(); if (slideTimer) { stopAuto(); } else { startAuto(); } }
+  });
+
+  /* 顶部按钮：随机排序 / 幻灯片轮播 / 换肤 */
+  document.getElementById('vaultShuffleBtn').addEventListener('click', function () {
+    sound('pop');
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+    }
+    renderGrid();
+  });
+  document.getElementById('vaultSlideBtn').addEventListener('click', function () {
+    openLightbox(0, true);
+  });
+  document.getElementById('vaultThemeBtn').addEventListener('click', function () {
+    sound('pop');
+    var idx = 0;
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === currentTheme) { idx = i; break; }
+    }
+    applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+  });
+
+  renderGrid();
+})();
+</script>
+</body>
+</html>
