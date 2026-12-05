@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════
-   我的工具箱 · 多光标协同构建动画引擎（Swarm Live Builder）
+   SHOGAN LAB 精密造物所 · 多光标协同构建动画引擎（Swarm Live Builder）
    纯原生 HiDPI Canvas + 真实 DOM 节点分阶段落位：
      1. 中心光标群聚爆开 + 背景极细十字坐标点阵
-     2. 每个真实组件由分配的协作光标从左上角拉出蓝色 Figma 线框 + 四角句柄 + 实时 W×H 尺寸标签
-     3. 全屏红/蓝 1px 对齐吸附参考线闪烁
+     2. 每个真实组件由分配的协作光标从左上角拉出精密工业线框 + 四角句柄 + 实时 W×H 尺寸标签
+     3. 全屏工程对齐吸附参考线闪烁
      4. 线框扫描填充 -> 真实前端元素咔嗒显现，选框平滑消散
-     5. 底部悬浮控制胶囊：实时光标数 / Auto-scroll / 1x-2x 倍速 / 瞬间完成 / 重播
+     5. 底部悬浮控制胶囊（完成后自动收起，常驻入口收纳在 Ctrl+K 控制台）
    ═══════════════════════════════════════════════════════════ */
 
 (function (global) {
@@ -24,52 +24,52 @@
     }
   }
 
-  /* ── 按主题读取线框 / 吸附参考线 / 光标配色 ── */
+  /* ── 按精密工业皮肤读取线框 / 吸附参考线 / 光标配色 ── */
   function getPalette() {
-    var theme = document.documentElement.getAttribute('data-theme') || 'aurora';
-    if (theme === 'paper') {
+    var theme = document.documentElement.getAttribute('data-theme') || 'carbon';
+    if (theme === 'braun') {
       return {
-        blue: '#2563eb',
-        blueSoft: 'rgba(37, 99, 235, 0.11)',
-        blueLine: 'rgba(37, 99, 235, 0.34)',
-        red: 'rgba(220, 38, 38, 0.72)',
-        cross: 'rgba(28, 25, 23, 0.18)',
-        cursorFill: '#1c1917',
-        cursorStroke: '#ffffff',
-        pillBg: '#2563eb',
+        blue: '#e04400',
+        blueSoft: 'rgba(224, 68, 0, 0.10)',
+        blueLine: 'rgba(224, 68, 0, 0.36)',
+        red: 'rgba(21, 22, 24, 0.45)',
+        cross: 'rgba(21, 22, 24, 0.22)',
+        cursorFill: '#151618',
+        cursorStroke: '#faf9f6',
+        pillBg: '#e04400',
         pillText: '#ffffff',
-        trail: 'rgba(37, 99, 235, 0.22)'
+        trail: 'rgba(224, 68, 0, 0.24)'
       };
     }
-    if (theme === 'terminal') {
+    if (theme === 'oscillo') {
       return {
-        blue: '#34d399',
-        blueSoft: 'rgba(52, 211, 153, 0.12)',
-        blueLine: 'rgba(52, 211, 153, 0.32)',
-        red: 'rgba(250, 204, 21, 0.75)',
-        cross: 'rgba(52, 211, 153, 0.22)',
-        cursorFill: '#04120a',
-        cursorStroke: '#6ee7b7',
-        pillBg: '#10b981',
-        pillText: '#031208',
-        trail: 'rgba(52, 211, 153, 0.25)'
+        blue: '#2ee59d',
+        blueSoft: 'rgba(46, 229, 157, 0.11)',
+        blueLine: 'rgba(46, 229, 157, 0.34)',
+        red: 'rgba(245, 196, 61, 0.72)',
+        cross: 'rgba(46, 229, 157, 0.24)',
+        cursorFill: '#07140e',
+        cursorStroke: '#6ef5bf',
+        pillBg: '#14b875',
+        pillText: '#04120a',
+        trail: 'rgba(46, 229, 157, 0.26)'
       };
     }
     return {
-      blue: '#3898ff',
-      blueSoft: 'rgba(56, 152, 255, 0.11)',
-      blueLine: 'rgba(56, 152, 255, 0.34)',
-      red: 'rgba(255, 59, 92, 0.78)',
-      cross: 'rgba(255, 255, 255, 0.2)',
-      cursorFill: '#111217',
-      cursorStroke: '#ffffff',
-      pillBg: '#1e88ff',
+      blue: '#ff5514',
+      blueSoft: 'rgba(255, 79, 0, 0.11)',
+      blueLine: 'rgba(255, 95, 28, 0.4)',
+      red: 'rgba(242, 241, 237, 0.52)',
+      cross: 'rgba(242, 241, 237, 0.2)',
+      cursorFill: '#131518',
+      cursorStroke: '#f2f1ed',
+      pillBg: '#ff4f00',
       pillText: '#ffffff',
-      trail: 'rgba(255, 255, 255, 0.18)'
+      trail: 'rgba(255, 107, 38, 0.24)'
     };
   }
 
-  var AGENT_DOTS = ['#3898ff', '#30d158', '#ff9f0a', '#ff3b5c', '#bf5af2', '#5ac8fa'];
+  var AGENT_DOTS = ['#ff4f00', '#ff944d', '#f5b82e', '#22c55e', '#e5e7eb', '#ff6b26'];
 
   /* ── 收集要逐一构建的真实 DOM 区块（按从上到下编排） ── */
   var TARGET_SELECTORS = [
@@ -78,6 +78,7 @@
     '.hero-title',
     '.hero-head .lede',
     '.hero-head .cta-row',
+    '.hero-telemetry',
     '.workbench',
     '#flagship .eyebrow',
     '#flagship .giant',

@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════
-   我的工具箱 · 主交互脚本（零依赖原生 JS，完整联动四语 i18n）
+   SHOGAN LAB 精密造物所 · 主交互脚本（零依赖原生 JS，完整联动四语 i18n）
    - 顶栏语言切换下拉菜单 + 命令面板切语言 + 导航胶囊自适应重测
    - 滚动渐入、阅读进度条、明暗导航自适应、机械触感音效开关
    - GitHub 实时公开动态流（15 分钟缓存 + 离线兜底）
-   - 全局 ⌘K / Ctrl+K 命令面板、3 套氛围皮肤、催更/禅时钟/失重彩蛋
+   - 全局 ⌘K / Ctrl+K 控制台、3 套精密工业皮肤、催更/禅时钟/失重彩蛋
    ═══════════════════════════════════════════════════════════ */
 
 (function (global) {
@@ -112,14 +112,14 @@
     });
   }
 
-  /* ── 4. 三套氛围皮肤系统（午夜极光 / 暖纸墨迹 / 复古绿屏） ── */
-  var THEME_KEY = 'toolbox_theme_v1';
+  /* ── 4. 三套精密工业皮肤系统（曜石信号橙 / 博朗暖灰 / 示波器绿） ── */
+  var THEME_KEY = 'shogan_theme_v2';
   var THEMES = [
-    { id: 'aurora',   nameKey: 'theme.aurora',   meta: '#000000' },
-    { id: 'paper',    nameKey: 'theme.paper',    meta: '#f6f3ec' },
-    { id: 'terminal', nameKey: 'theme.terminal', meta: '#040b06' }
+    { id: 'carbon',  nameKey: 'theme.carbon',  meta: '#0c0d0f' },
+    { id: 'braun',   nameKey: 'theme.braun',   meta: '#e8e6e0' },
+    { id: 'oscillo', nameKey: 'theme.oscillo', meta: '#070d0a' }
   ];
-  var currentTheme = 'aurora';
+  var currentTheme = 'carbon';
   var cmdThemeIndicator = document.getElementById('cmdThemeIndicator');
 
   function getThemeName(id) {
@@ -533,7 +533,7 @@
   var TILE_META_I18N = {
     'zh-CN': [
       {
-        badge: '已上线 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        badge: '已出库 · v2.0.0', title: 'cn-lab-report', percent: 100,
         url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 仓库',
         desc: '中文实验/上机报告写作技能与零依赖 Word 工具集。支持 Antigravity、Claude Code、Codex、DSH 及纯对话提示词，内置模板 inspect 与六条红线 check 体检。',
         tasks: [
@@ -543,7 +543,7 @@
         ]
       },
       {
-        badge: '开发中 · 02', title: '作品位 02（音视频轻量工具）', percent: 60,
+        badge: '校准中 · 02', title: 'NO.02 · 影音压制器', percent: 60,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
         desc: '围绕 yt-dlp 与 ffmpeg 的轻量图形化封装，主打单文件低占用、中文文件名安全处理和一键压体积。',
         tasks: [
@@ -553,7 +553,7 @@
         ]
       },
       {
-        badge: '开发中 · 03', title: '作品位 03（桌面轻量提醒器）', percent: 50,
+        badge: '校准中 · 03', title: 'NO.03 · 静默状态灯', percent: 50,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
         desc: '低内存占用、零打扰的托盘状态监测与提醒工具，目标是做一件自己愿意长期常驻后台的小软件。',
         tasks: [
@@ -563,7 +563,7 @@
         ]
       },
       {
-        badge: '开发中 · 04', title: '作品位 04（快捷指令启动器）', percent: 78,
+        badge: '校准中 · 04', title: 'NO.04 · 快捷指令台', percent: 78,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
         desc: '把日常重复命令、脚本与路径收进快捷键面板，功能本体已基本完成，正在完善默认配置与文档。',
         tasks: [
@@ -575,7 +575,7 @@
     ],
     'zh-TW': [
       {
-        badge: '已上線 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        badge: '已出庫 · v2.0.0', title: 'cn-lab-report', percent: 100,
         url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 倉庫',
         desc: '中文實驗／上機報告寫作技能與零依賴 Word 工具集。支援 Antigravity、Claude Code、Codex、DSH 及純對話提示詞，內建範本 inspect 與六條紅線 check 體檢。',
         tasks: [
@@ -585,7 +585,7 @@
         ]
       },
       {
-        badge: '開發中 · 02', title: '作品位 02（影音輕量工具）', percent: 60,
+        badge: '校準中 · 02', title: 'NO.02 · 影音壓製器', percent: 60,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
         desc: '圍繞 yt-dlp 與 ffmpeg 的輕量圖形化封裝，主打單檔低佔用、中文檔名安全處理與一鍵壓體積。',
         tasks: [
@@ -595,7 +595,7 @@
         ]
       },
       {
-        badge: '開發中 · 03', title: '作品位 03（桌面輕量提醒器）', percent: 50,
+        badge: '校準中 · 03', title: 'NO.03 · 靜默狀態燈', percent: 50,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
         desc: '低記憶體佔用、零打擾的系統匣狀態監測與提醒工具，目標是做一件自己願意長期常駐背景的小軟體。',
         tasks: [
@@ -605,7 +605,7 @@
         ]
       },
       {
-        badge: '開發中 · 04', title: '作品位 04（快捷指令啟動器）', percent: 78,
+        badge: '校準中 · 04', title: 'NO.04 · 快捷指令台', percent: 78,
         url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
         desc: '把日常重複指令、腳本與路徑收進快捷鍵面板，功能本體已基本完成，正在完善預設配置與文件。',
         tasks: [
@@ -617,7 +617,7 @@
     ],
     'en': [
       {
-        badge: 'Live · v2.0.0', title: 'cn-lab-report', percent: 100,
+        badge: 'Shipped · v2.0.0', title: 'cn-lab-report', percent: 100,
         url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'Open cn-lab-report Repo',
         desc: 'Agent skill & zero-dep Python Word toolkit for Chinese lab reports. Works with Antigravity, Claude Code, Codex, DSH, or plain chat prompts, complete with inspect & check CLI.',
         tasks: [
@@ -627,7 +627,7 @@
         ]
       },
       {
-        badge: 'WIP · 02', title: 'Slot 02 (Lightweight Media Helper)', percent: 60,
+        badge: 'WIP · 02', title: 'NO.02 · Media Press', percent: 60,
         url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
         desc: 'Clean desktop wrapper over yt-dlp and ffmpeg focused on compact size, safe filenames, and one-click shrinking.',
         tasks: [
@@ -637,7 +637,7 @@
         ]
       },
       {
-        badge: 'WIP · 03', title: 'Slot 03 (Quiet Tray Notifier)', percent: 50,
+        badge: 'WIP · 03', title: 'NO.03 · Tray Beacon', percent: 50,
         url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
         desc: 'Low-RAM, zero-nag system tray monitor designed to stay quietly open in the background all day.',
         tasks: [
@@ -647,7 +647,7 @@
         ]
       },
       {
-        badge: 'WIP · 04', title: 'Slot 04 (Hotkey Script Launcher)', percent: 78,
+        badge: 'WIP · 04', title: 'NO.04 · Command Deck', percent: 78,
         url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
         desc: 'Keep repetitive commands, scripts, and folders behind one fast keyboard shortcut. Core is done; polishing docs.',
         tasks: [
@@ -659,7 +659,7 @@
     ],
     'ja': [
       {
-        badge: '公開中 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        badge: '出荷済 · v2.0.0', title: 'cn-lab-report', percent: 100,
         url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'GitHub リポジトリへ',
         desc: '実験レポート向けの Agent スキル＆Word ツール集。Antigravity・Claude Code・Codex・DSH に対応し、inspect / check CLI を内蔵。',
         tasks: [
@@ -669,7 +669,7 @@
         ]
       },
       {
-        badge: '開発中 · 02', title: '作品枠 02（軽量メディアツール）', percent: 60,
+        badge: '校正中 · 02', title: 'NO.02 · メディア圧搾機', percent: 60,
         url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
         desc: 'yt-dlp と ffmpeg をシンプルに包んだ軽量GUI。安全なファイル名処理とワンクリック圧縮が目標。',
         tasks: [
@@ -679,7 +679,7 @@
         ]
       },
       {
-        badge: '開発中 · 03', title: '作品枠 03（軽量トレイ通知ツール）', percent: 50,
+        badge: '校正中 · 03', title: 'NO.03 · 静寂トレイ灯', percent: 50,
         url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
         desc: '省メモリで邪魔にならない常駐ステータス監視ツール。毎日起動したくなる心地よさを目指して調整中。',
         tasks: [
@@ -689,7 +689,7 @@
         ]
       },
       {
-        badge: '開発中 · 04', title: '作品枠 04（ショートカットランチャー）', percent: 78,
+        badge: '校正中 · 04', title: 'NO.04 · 起動コンソール', percent: 78,
         url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
         desc: 'よく使うコマンドやスクリプトをキー一発で呼び出すランチャー。機能本体は完了し、手順書を執筆中。',
         tasks: [
@@ -1058,11 +1058,11 @@
   function buildCommands() {
     var lang = getLang();
     var g = {
-      'zh-CN': { wb: '在线工作台', lang: '界面语言', theme: '氛围皮肤', fun: '交互与彩蛋', nav: '快速跳转' },
-      'zh-TW': { wb: '線上工作台', lang: '介面語言', theme: '氛圍皮膚', fun: '互動與彩蛋', nav: '快速跳轉' },
-      'en':    { wb: 'Workbench', lang: 'Language', theme: 'Theme',   fun: 'Toys',       nav: 'Navigate' },
-      'ja':    { wb: '作業台',     lang: '言語',     theme: 'テーマ',  fun: '遊び心',     nav: '移動' }
-    }[lang] || { wb: 'Workbench', lang: 'Language', theme: 'Theme', fun: 'Toys', nav: 'Navigate' };
+      'zh-CN': { wb: '在线实验台', lang: '界面语言', theme: '工业皮肤', fun: '交互与彩蛋', nav: '快速跳转' },
+      'zh-TW': { wb: '線上實驗台', lang: '介面語言', theme: '工業皮膚', fun: '互動與彩蛋', nav: '快速跳轉' },
+      'en':    { wb: 'Bench',      lang: 'Language', theme: 'Chassis',  fun: 'Toys',       nav: 'Navigate' },
+      'ja':    { wb: '実験台',     lang: '言語',     theme: 'テーマ',   fun: '遊び心',     nav: '移動' }
+    }[lang] || { wb: 'Bench', lang: 'Language', theme: 'Chassis', fun: 'Toys', nav: 'Navigate' };
 
     return [
       { group: g.wb, title: t('wb.tab.ai'), desc: t('wb.ai.empty'), keywords: 'ai lab report 检测 去味 文体', action: function () { jumpToWorkbench('ai'); } },
@@ -1074,9 +1074,9 @@
       { group: g.lang, title: 'Language: English', desc: 'Switch interface to English', keywords: 'lang language en english 英文 英语 英語', action: function () { switchLanguage('en'); } },
       { group: g.lang, title: '言語 / Language: 日本語', desc: '表示言語を日本語に切り替え', keywords: 'lang language ja jp japanese 日文 日语 日本語', action: function () { switchLanguage('ja'); } },
 
-      { group: g.theme, title: t('theme.aurora'), desc: 'Apple Dark + Aurora Glow', keywords: 'theme dark aurora 皮肤 暗色 午夜极光 テーマ', action: function () { applyTheme('aurora'); } },
-      { group: g.theme, title: t('theme.paper'), desc: 'Warm Editorial Paper & Ink', keywords: 'theme light paper 皮肤 暖纸 墨迹 和紙 テーマ', action: function () { applyTheme('paper'); } },
-      { group: g.theme, title: t('theme.terminal'), desc: 'Retro Green CRT Terminal', keywords: 'theme terminal green matrix 皮肤 绿屏 终端 レトロ', action: function () { applyTheme('terminal'); } },
+      { group: g.theme, title: t('theme.carbon'), desc: 'Matte Carbon + International Signal Orange', keywords: 'theme dark carbon orange 皮肤 暗色 曜石 信号橙 カーボン テーマ', action: function () { applyTheme('carbon'); } },
+      { group: g.theme, title: t('theme.braun'), desc: 'Dieter Rams Warm Anodized Grey + Burnt Orange', keywords: 'theme light braun grey field 皮肤 博朗 暖灰 亮色 ブラウン テーマ', action: function () { applyTheme('braun'); } },
+      { group: g.theme, title: t('theme.oscillo'), desc: 'Lab CRT Phosphor Oscilloscope Green', keywords: 'theme oscillo terminal green crt 皮肤 示波器 绿屏 オシロ テーマ', action: function () { applyTheme('oscillo'); } },
 
       {
         group: g.fun,
@@ -1272,9 +1272,9 @@
 
       if (nav) {
         nav.classList.toggle('scrolled', y > 36);
-        if (currentTheme === 'paper') {
+        if (currentTheme === 'braun') {
           nav.classList.add('nav-light');
-        } else if (currentTheme === 'terminal') {
+        } else if (currentTheme === 'oscillo') {
           nav.classList.remove('nav-light');
         } else {
           var navProbe = 58;

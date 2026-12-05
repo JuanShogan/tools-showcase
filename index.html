@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="aurora">
+<html lang="zh-CN" data-theme="carbon">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>我的工具箱 · 把电脑变得顺手一点</title>
-<meta name="description" content="个人开源工具箱与在线迷你工作台。遇到重复劳动，就写个小工具解决它。">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<title>SHOGAN LAB · 精密造物所 — 把繁琐日常，折叠成趁手器物</title>
+<meta name="description" content="SHOGAN LAB 精密造物所 · 个人开源工具与 AI 技能实验室。不堆大而全，只造小而锋利的顺手器物。">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230c0d0f'/><rect x='8' y='8' width='48' height='48' rx='7' fill='none' stroke='%23f2f1ed' stroke-opacity='.22' stroke-width='2'/><rect x='22' y='22' width='20' height='20' rx='3' fill='%23ff4f00'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,15 +19,15 @@
   <div class="nav-in">
     <a class="nav-brand" href="#top">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span data-i18n="nav.brand">工具箱</span>
+      <span data-i18n="nav.brand">SHOGAN LAB</span>
     </a>
 
     <div class="nav-links" id="navLinks">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-      <a href="#playground" data-section="playground" data-i18n="nav.playground">工作台</a>
-      <a href="#flagship" data-section="flagship" data-i18n="nav.flagship">主打作品</a>
-      <a href="#works" data-section="works" data-i18n="nav.works">作品位</a>
-      <a href="#pulse" data-section="pulse" data-i18n="nav.pulse">动态</a>
+      <a href="#playground" data-section="playground" data-i18n="nav.playground">实验台</a>
+      <a href="#flagship" data-section="flagship" data-i18n="nav.flagship">01 号主打</a>
+      <a href="#works" data-section="works" data-i18n="nav.works">造物目录</a>
+      <a href="#pulse" data-section="pulse" data-i18n="nav.pulse">工坊日志</a>
       <a href="#about" data-section="about" data-i18n="nav.about">关于</a>
     </div>
 
@@ -83,23 +83,29 @@
     <p class="eyebrow reveal">
       <span class="eyebrow-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span data-i18n="hero.badge">我的工具箱 · 已上线 1 件 · 打开即用</span>
+        <span data-i18n="hero.badge">SHOGAN LAB // NO.01 已出库 · 开源即用</span>
       </span>
     </p>
     <h1 class="hero-title reveal" style="--d:.06s">
-      <span class="line-mask"><span data-i18n="hero.line1">把电脑</span></span>
-      <span class="line-mask"><span data-i18n="hero.line2">变得顺手一点。</span></span>
+      <span class="line-mask"><span data-i18n="hero.line1">把繁琐日常，</span></span>
+      <span class="line-mask"><span data-i18n="hero.line2">折叠成趁手器物</span></span>
     </h1>
     <p class="lede reveal" style="--d:.14s" data-i18n-html="hero.lede">
-      遇到重复劳动，就写个小工具解决它。<br>
-      下面这个迷你工作台现在就能直接用，按 <kbd class="inline-kbd">Ctrl K</kbd> 还有更多彩蛋。
+      不堆大而全，只造小而锋利的开源工具与 AI 技能。<br>
+      下方实验台在浏览器里直接可用，按 <kbd class="inline-kbd">Ctrl K</kbd> 呼出控制台。
     </p>
     <div class="cta-row reveal" style="--d:.2s">
       <a class="btn-pill magnetic" href="#flagship">
-        <span data-i18n="hero.ctaPrimary">看主打作品对比</span>
+        <span data-i18n="hero.ctaPrimary">检视 01 号对比</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <button class="link-arrow" id="heroCmdBtn" type="button" data-i18n="hero.ctaCmd">打开命令面板</button>
+      <button class="link-arrow" id="heroCmdBtn" type="button" data-i18n="hero.ctaCmd">打开控制台</button>
+    </div>
+    <div class="hero-telemetry reveal" style="--d:.24s" aria-label="System Specs">
+      <span><i></i>ARCH <b>ZERO-BUILD</b></span>
+      <span>RUNTIME <b>LOCAL-ONLY</b></span>
+      <span>LOCALE <b>ZH / TW / EN / JA</b></span>
+      <span>LICENSE <b>MIT</b></span>
     </div>
   </div>
 
@@ -121,7 +127,7 @@
             ffmpeg 拼装器
           </button>
         </div>
-        <div class="wb-url" id="wbUrlLabel">toolbox://cn-lab-report/ai-smell-check</div>
+        <div class="wb-url" id="wbUrlLabel">shogan://lab/ai-smell-check</div>
       </div>
 
       <!-- 工具 1：去 AI 味体检 -->
@@ -245,7 +251,7 @@
 <!-- ═══════════ 主打作品：cn-lab-report + Before/After 拖拽幕帘 ═══════════ -->
 <section class="spotlight" id="flagship" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="flag.eyebrow">主打已上线 · v2.0.0</p>
+    <p class="eyebrow reveal" data-i18n="flag.eyebrow">NO.01 · 主打造物已出库 · v2.0.0</p>
     <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>cn-lab-report</h2>
     <p class="tagline reveal" style="--d:.1s" data-i18n="flag.tagline">只填模板，去掉 AI 味，把 Word 排版做对。</p>
     <p class="body-text reveal" style="--d:.14s" data-i18n-html="flag.body">
@@ -257,7 +263,7 @@
         <span data-i18n="flag.ctaRepo">前往 GitHub 仓库</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <a class="link-arrow" href="#works" data-i18n="flag.ctaWorks">查看全部作品位</a>
+      <a class="link-arrow" href="#works" data-i18n="flag.ctaWorks">查看造物目录</a>
     </div>
   </div>
 
@@ -368,9 +374,9 @@
 <!-- ═══════════ 作品位（亮色区） ═══════════ -->
 <section class="tiles-section" id="works" data-nav-theme="light">
   <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="works.eyebrow">展示橱窗</p>
-    <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">作品位。</h2>
-    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">第一个已经上架，剩下的位置正在一个个填满。</p>
+    <p class="eyebrow reveal" data-i18n="works.eyebrow">CATALOG // 01–04</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">造物目录。</h2>
+    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">第一件已经出库，其余三件正在工位上逐一校准。</p>
   </div>
 
   <div class="wrap">
@@ -406,10 +412,10 @@
             <span class="mock-bar"><i style="width:62%"></i></span>
             <span class="mock-pill">HD</span>
           </div>
-          <span class="dev-badge" data-i18n="works.t1Badge">开发中 · 02</span>
+          <span class="dev-badge" data-i18n="works.t1Badge">校准中 · 02</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t1Title">作品位 02</h3>
+          <h3 data-i18n="works.t1Title">NO.02 · 影音压制器</h3>
           <span class="tile-progress-tag">60%</span>
         </div>
         <p data-i18n="works.t1Desc">音视频轻量处理小工具，围绕 yt-dlp 与 ffmpeg 做顺手封装，正在精简边界异常与安装包体积。</p>
@@ -426,10 +432,10 @@
             <span class="mock-bell">🔔</span>
             <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
           </div>
-          <span class="dev-badge" data-i18n="works.t2Badge">开发中 · 03</span>
+          <span class="dev-badge" data-i18n="works.t2Badge">校准中 · 03</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t2Title">作品位 03</h3>
+          <h3 data-i18n="works.t2Title">NO.03 · 静默状态灯</h3>
           <span class="tile-progress-tag">50%</span>
         </div>
         <p data-i18n="works.t2Desc">常驻托盘的极简桌面状态提醒器。我希望放出来的每个工具都是自己愿意长期开的，所以会慢一点。</p>
@@ -447,10 +453,10 @@
             <span>K</span>
             <span class="wide">Run</span>
           </div>
-          <span class="dev-badge" data-i18n="works.t3Badge">开发中 · 04</span>
+          <span class="dev-badge" data-i18n="works.t3Badge">校准中 · 04</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t3Title">作品位 04</h3>
+          <h3 data-i18n="works.t3Title">NO.04 · 快捷指令台</h3>
           <span class="tile-progress-tag">78%</span>
         </div>
         <p data-i18n="works.t3Desc">高频快捷键与批量自动化启动器，功能本体已经能跑，正在补全使用说明和避坑指南。</p>
@@ -467,9 +473,9 @@
 <!-- ═══════════ 公开造物动态：GitHub Live Pulse + 自检流水线 ═══════════ -->
 <section class="pulse-section" id="pulse" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="pulse.eyebrow">Build in Public</p>
-    <h2 class="section-title reveal" style="--d:.04s" data-i18n="pulse.title">最近在折腾什么。</h2>
-    <p class="section-sub dark-sub reveal" style="--d:.08s" data-i18n="pulse.sub">自动同步 GitHub 公开仓库与提交动态，让工坊进度自己说话。</p>
+    <p class="eyebrow reveal" data-i18n="pulse.eyebrow">BUILD IN PUBLIC // LIVE TELEMETRY</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="pulse.title">工坊实时脉搏。</h2>
+    <p class="section-sub dark-sub reveal" style="--d:.08s" data-i18n="pulse.sub">自动同步 GitHub 公开仓库与提交记录，让打磨进度自己说话。</p>
 
     <div class="pulse-panel reveal" style="--d:.12s" data-spotlight>
       <div class="pulse-head">
@@ -500,7 +506,7 @@
       <div class="pipeline-head">
         <div class="pipeline-meta">
           <span class="dev-dot small"></span>
-          <span data-i18n="pulse.pipeHead">每件工具的上线标准</span>
+          <span data-i18n="pulse.pipeHead">每件造物的出厂自检</span>
         </div>
         <span class="pipeline-step-label" id="pipelineCounter">阶段 02 / 04</span>
       </div>
@@ -546,11 +552,11 @@
 <!-- ═══════════ 关于 ═══════════ -->
 <section class="about" id="about" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="about.eyebrow">关于这里</p>
-    <h2 class="section-title reveal" style="--d:.04s" data-i18n="about.title">关于</h2>
+    <p class="eyebrow reveal" data-i18n="about.eyebrow">ABOUT // SHOGAN LAB</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="about.title">关于造物所</h2>
     <p class="body-text big reveal" style="--d:.08s" data-i18n-html="about.body">
-      一个喜欢折腾的普通用户。<br>
-      不爱重复劳动，就把它们一个个写成工具。
+      一个讲究顺手的独立造物者。<br>
+      受不了重复劳动，就把它们拆解、打磨成趁手的器物。
     </p>
     <div class="chips reveal" style="--d:.14s" role="list" aria-label="Tech stack">
       <button type="button" class="chip" data-chip="python">Python</button>
@@ -567,7 +573,7 @@
       <button type="button" class="ghost-action" id="aboutSwarmBtn" data-i18n="about.swarm">✦ 重播多光标构建</button>
       <button type="button" class="ghost-action" id="aboutUrgeBtn" data-i18n="about.urge">⚡ 催更作者</button>
       <button type="button" class="ghost-action" id="aboutZenBtn" data-i18n="about.zen">◷ 进入禅模式时钟</button>
-      <button type="button" class="ghost-action" id="aboutThemeCycleBtn" data-i18n="about.theme">◐ 切换氛围皮肤</button>
+      <button type="button" class="ghost-action" id="aboutThemeCycleBtn" data-i18n="about.theme">◐ 切换工业皮肤</button>
     </div>
   </div>
 </section>
@@ -579,10 +585,10 @@
   <div class="wrap">
     <div class="foot-cols">
       <div>
-        <h4 data-i18n="foot.col1">作品</h4>
-        <a href="#playground" data-i18n="foot.workbench">在线工作台</a>
+        <h4 data-i18n="foot.col1">造物</h4>
+        <a href="#playground" data-i18n="foot.workbench">在线实验台</a>
         <a href="#flagship">cn-lab-report</a>
-        <a href="#works" data-i18n="foot.allWorks">全部作品位</a>
+        <a href="#works" data-i18n="foot.allWorks">全部造物目录</a>
       </div>
       <div>
         <h4 data-i18n="foot.col2">项目</h4>
@@ -597,8 +603,8 @@
       </div>
     </div>
     <p class="legal" data-i18n-html="foot.legal">
-      © <span id="year">2026</span> JuanShogan · 本站托管于 Cloudflare Pages ·
-      零依赖纯静态构建 · 按 Ctrl K 探索隐藏玩法
+      © <span id="year">2026</span> SHOGAN LAB · 托管于 Cloudflare Pages ·
+      零依赖纯静态构建 · 按 Ctrl K 呼出控制台
     </p>
   </div>
 </footer>
@@ -657,11 +663,11 @@
         <strong id="cmdSwarmCount">18</strong>
         <span id="cmdSwarmStatus">前端构建完成</span>
         <span class="swarm-dots" aria-hidden="true">
-          <i style="background:#3898ff"></i>
-          <i style="background:#30d158"></i>
-          <i style="background:#ff9f0a"></i>
-          <i style="background:#ff3b5c"></i>
-          <i style="background:#bf5af2"></i>
+          <i style="background:#ff4f00"></i>
+          <i style="background:#ff944d"></i>
+          <i style="background:#f5b82e"></i>
+          <i style="background:#22c55e"></i>
+          <i style="background:#e5e7eb"></i>
         </span>
       </div>
       <div class="swarm-hud-actions">
@@ -674,7 +680,7 @@
     <ul class="cmd-list" id="cmdList" role="listbox"></ul>
     <div class="cmd-foot">
       <span data-i18n="cmd.footHint">↑↓ 选择 · Enter 执行 · ESC 关闭</span>
-      <span id="cmdThemeIndicator">当前皮肤：午夜极光</span>
+      <span id="cmdThemeIndicator">当前皮肤：曜石信号橙</span>
     </div>
   </div>
 </div>
@@ -682,7 +688,7 @@
 <!-- ═══════════ 禅模式全屏时钟（彩蛋） ═══════════ -->
 <div class="zen-overlay" id="zenOverlay" aria-hidden="true">
   <div class="zen-inner">
-    <p class="zen-eyebrow" data-i18n="zen.eyebrow">ZEN STANDBY · 工具箱专注时钟</p>
+    <p class="zen-eyebrow" data-i18n="zen.eyebrow">SHOGAN LAB // PRECISION STANDBY CLOCK</p>
     <div class="zen-time" id="zenTime">00:00:00</div>
     <div class="zen-date" id="zenDate"></div>
     <p class="zen-quote" id="zenQuote"></p>

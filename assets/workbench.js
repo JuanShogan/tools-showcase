@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   我的工具箱 · 首屏迷你工作台 & Before/After 拖拽对比幕帘
+   SHOGAN LAB 精密造物所 · 首屏迷你实验台 & Before/After 拖拽对比幕帘
    三个纯前端真能用的小工具（支持中/繁/英/日四语联动）：
      1. 实验报告「去 AI 味」实时检测器（含对应语言的 AI 套话词库与范例）
      2. Word 代码块 84 半角当量红线尺
@@ -39,9 +39,9 @@
   var wbPanels = Array.prototype.slice.call(document.querySelectorAll('.wb-panel[data-wb-panel]'));
   var wbUrlLabel = document.getElementById('wbUrlLabel');
   var wbUrlMap = {
-    ai: 'toolbox://cn-lab-report/ai-smell-check',
-    width: 'toolbox://cn-lab-report/code-width-ruler',
-    ffmpeg: 'toolbox://media/ffmpeg-builder'
+    ai: 'shogan://lab/ai-smell-check',
+    width: 'shogan://lab/code-width-ruler',
+    ffmpeg: 'shogan://lab/ffmpeg-builder'
   };
 
   function switchWorkbenchTab(name, silent) {
