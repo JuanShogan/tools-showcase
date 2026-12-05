@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="aurora">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>我的工具箱 · 开发中</title>
-<meta name="description" content="个人工具作品集。遇到重复劳动，就写个小工具解决它。目前作品正在打磨中，敬请期待。">
+<title>我的工具箱 · 把电脑变得顺手一点</title>
+<meta name="description" content="个人开源工具箱与在线迷你工作台。遇到重复劳动，就写个小工具解决它。">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -21,11 +21,25 @@
       <span class="brand-dot" aria-hidden="true"></span>
       <span>工具箱</span>
     </a>
+
     <div class="nav-links" id="navLinks">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-      <a href="#dev" data-section="dev">开发进度</a>
+      <a href="#playground" data-section="playground">工作台</a>
+      <a href="#flagship" data-section="flagship">主打作品</a>
       <a href="#works" data-section="works">作品位</a>
+      <a href="#pulse" data-section="pulse">动态</a>
       <a href="#about" data-section="about">关于</a>
+    </div>
+
+    <div class="nav-utils">
+      <button class="util-btn cmd-pill" id="cmdTrigger" type="button" aria-label="打开命令面板" title="打开命令面板 (Ctrl+K / ⌘K)">
+        <span class="util-icon" aria-hidden="true">⌘</span>
+        <kbd id="cmdKeyHint">Ctrl K</kbd>
+      </button>
+      <button class="util-btn sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="切换机械触感音效" title="开启/关闭机械触感微音效">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">音效</span>
+      </button>
       <a class="nav-ext" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
         GitHub<span class="ext-arrow" aria-hidden="true">↗</span>
       </a>
@@ -35,8 +49,8 @@
 
 <main id="top">
 
-<!-- ═══════════ 首屏 ═══════════ -->
-<section class="hero" data-nav-theme="dark">
+<!-- ═══════════ 首屏 + 迷你工作台 ═══════════ -->
+<section class="hero" id="playground" data-nav-theme="dark">
   <div class="hero-ambient" aria-hidden="true">
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
@@ -47,7 +61,7 @@
     <p class="eyebrow reveal">
       <span class="eyebrow-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        我的工具箱 · v2 打磨中
+        我的工具箱 · 已上线 1 件 · 打开即用
       </span>
     </p>
     <h1 class="hero-title reveal" style="--d:.06s">
@@ -55,80 +69,416 @@
       <span class="line-mask"><span>变得顺手一点。</span></span>
     </h1>
     <p class="lede reveal" style="--d:.14s">
-      遇到重复劳动，就写个小工具解决它。<br>目前作品正在整理打磨，做好一个放出一个。
+      遇到重复劳动，就写个小工具解决它。<br>
+      下面这个迷你工作台现在就能直接用，按 <kbd class="inline-kbd">Ctrl K</kbd> 还有更多彩蛋。
     </p>
     <div class="cta-row reveal" style="--d:.2s">
-      <a class="btn-pill magnetic" href="#dev">
-        <span>看看开发进度</span>
+      <a class="btn-pill magnetic" href="#flagship">
+        <span>看主打作品对比</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <a class="link-arrow" href="https://github.com/JuanShogan" target="_blank" rel="noopener">访问 GitHub</a>
+      <button class="link-arrow" id="heroCmdBtn" type="button">打开命令面板</button>
     </div>
   </div>
 
-  <figure class="hero-visual reveal" style="--d:.26s" data-parallax="0.1">
-    <div class="placeholder interactive-stage" data-tilt data-spotlight>
-      <div class="stage-chrome" aria-hidden="true">
-        <div class="stage-lights">
+  <!-- 交互式迷你工具台（纯前端零后端真可用） -->
+  <div class="hero-visual reveal" style="--d:.24s">
+    <div class="workbench" data-spotlight>
+      <div class="wb-chrome">
+        <div class="stage-lights" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
-        <div class="stage-url">tools-showcase.pages.dev</div>
-        <div class="stage-status">
-          <span class="dev-dot small"></span>
-          <span>Building</span>
+        <div class="wb-tabs" role="tablist" aria-label="迷你工具切换">
+          <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="ai">
+            去 AI 味体检
+          </button>
+          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="width">
+            84 字符红线尺
+          </button>
+          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="ffmpeg">
+            ffmpeg 拼装器
+          </button>
+        </div>
+        <div class="wb-url" id="wbUrlLabel">toolbox://cn-lab-report/ai-smell-check</div>
+      </div>
+
+      <!-- 工具 1：去 AI 味体检 -->
+      <div class="wb-panel active" role="tabpanel" data-wb-panel="ai">
+        <div class="wb-split">
+          <div class="wb-pane">
+            <div class="wb-pane-head">
+              <span>粘贴实验报告段落</span>
+              <div class="wb-mini-actions">
+                <button type="button" data-ai-action="bad">反例</button>
+                <button type="button" data-ai-action="good">好范例</button>
+                <button type="button" data-ai-action="clear">清空</button>
+              </div>
+            </div>
+            <textarea class="wb-textarea" id="aiInput" rows="6" spellcheck="false" aria-label="待检测实验报告正文"></textarea>
+          </div>
+
+          <div class="wb-pane wb-result-pane">
+            <div class="wb-pane-head">
+              <span>实时体检结果</span>
+              <span class="wb-hit-badge" id="aiHitCount">0 处命中</span>
+            </div>
+            <div class="ai-meter-row">
+              <div class="ai-meter-head">
+                <span id="aiVerdict">正在检测…</span>
+                <strong id="aiScoreNum">0%</strong>
+              </div>
+              <div class="ai-meter-track">
+                <span class="ai-meter-bar" id="aiScoreBar" data-level="clean"></span>
+              </div>
+            </div>
+            <div class="ai-preview" id="aiPreview" aria-live="polite"></div>
+          </div>
         </div>
       </div>
 
-      <div class="stage-body">
-        <div class="stage-ring" aria-hidden="true">
-          <span class="ring-orbit"></span>
-          <span class="dev-dot"></span>
-        </div>
-        <p class="dev-title">作品正在打磨</p>
-        <p class="dev-sub">每一件工具都会重查边界、精简依赖、补齐文档后再放出</p>
+      <!-- 工具 2：84 字符红线尺 -->
+      <div class="wb-panel" role="tabpanel" data-wb-panel="width" hidden>
+        <div class="wb-split">
+          <div class="wb-pane">
+            <div class="wb-pane-head">
+              <span>粘贴待放入 Word 的代码</span>
+              <div class="wb-slider-inline">
+                <label for="codeLimitSlider">行宽红线</label>
+                <input id="codeLimitSlider" type="range" min="60" max="100" value="84">
+                <span id="codeLimitVal">84 单位</span>
+              </div>
+            </div>
+            <textarea class="wb-textarea mono" id="codeWidthInput" rows="6" spellcheck="false" aria-label="待测宽代码"></textarea>
+          </div>
 
-        <div class="stage-ticker" aria-live="polite">
-          <span class="ticker-prompt">$</span>
-          <span class="ticker-text" id="heroTicker">正在梳理核心交互与边界用例...</span>
-          <span class="ticker-caret" aria-hidden="true"></span>
+          <div class="wb-pane wb-result-pane">
+            <div class="wb-pane-head">
+              <span>逐行半角当量测算（汉字=2 / Tab=4）</span>
+              <span class="wb-summary-badge" id="codeRulerSummary" data-state="ok">就绪</span>
+            </div>
+            <div class="code-ruler-out" id="codeRulerOut" aria-live="polite"></div>
+          </div>
         </div>
       </div>
 
-      <div class="stage-footer">
-        <button class="stage-chip active" type="button" data-ticker-idx="0">01 代码重构</button>
-        <button class="stage-chip" type="button" data-ticker-idx="1">02 边界测试</button>
-        <button class="stage-chip" type="button" data-ticker-idx="2">03 文档补全</button>
-        <button class="stage-chip" type="button" data-ticker-idx="3">04 打包发布</button>
+      <!-- 工具 3：ffmpeg 命令拼装器 -->
+      <div class="wb-panel" role="tabpanel" data-wb-panel="ffmpeg" hidden>
+        <div class="ff-layout">
+          <div class="ff-controls">
+            <div class="ff-group">
+              <span class="ff-label">常用任务</span>
+              <div class="ff-pills">
+                <button type="button" class="ff-preset active" data-ff="compress">压小体积</button>
+                <button type="button" class="ff-preset" data-ff="gif">高质量 GIF</button>
+                <button type="button" class="ff-preset" data-ff="audio">提取 MP3</button>
+                <button type="button" class="ff-preset" data-ff="trim">无损裁剪</button>
+              </div>
+            </div>
+
+            <div class="ff-row-2">
+              <div class="ff-group">
+                <label class="ff-label" for="ffInputName">输入文件名</label>
+                <input class="ff-input" id="ffInputName" type="text" value="demo.mp4" spellcheck="false">
+              </div>
+              <div class="ff-group">
+                <span class="ff-label">分辨率缩放</span>
+                <div class="ff-pills">
+                  <button type="button" class="ff-scale active" data-scale="keep">原画</button>
+                  <button type="button" class="ff-scale" data-scale="1080">1080p</button>
+                  <button type="button" class="ff-scale" data-scale="720">720p</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ff-group">
+              <div class="ff-slider-head">
+                <label class="ff-label" for="ffQuality" id="ffQualityLabel">画质 CRF（越小越清晰）</label>
+                <strong id="ffQualityVal">23</strong>
+              </div>
+              <input class="ff-range" id="ffQuality" type="range" min="18" max="32" value="23">
+            </div>
+          </div>
+
+          <div class="ff-output-box">
+            <div class="ff-out-head">
+              <span>生成的终端命令</span>
+              <button type="button" class="ff-copy" id="ffCopyBtn">复制命令</button>
+            </div>
+            <pre class="ff-code"><code id="ffOutput"></code></pre>
+            <p class="ff-note" id="ffNote"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-foot">
+        <span>全部逻辑在浏览器本地运行，不上传任何文字或代码</span>
+        <a class="wb-foot-link" href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">
+          了解 cn-lab-report 完整版 ↗
+        </a>
       </div>
     </div>
-  </figure>
+  </div>
 </section>
 
-<!-- ═══════════ 开发进度 ═══════════ -->
-<section class="spotlight" id="dev" data-nav-theme="dark">
+<!-- ═══════════ 主打作品：cn-lab-report + Before/After 拖拽幕帘 ═══════════ -->
+<section class="spotlight" id="flagship" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal">当前状态</p>
-    <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>开发中</h2>
-    <p class="tagline reveal" style="--d:.1s">慢一点，把顺手这件事做扎实。</p>
+    <p class="eyebrow reveal">主打已上线 · v2.0.0</p>
+    <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>cn-lab-report</h2>
+    <p class="tagline reveal" style="--d:.1s">只填模板，去掉 AI 味，把 Word 排版做对。</p>
     <p class="body-text reveal" style="--d:.14s">
-      原有作品暂时下架整理。<br>
-      每一件都会重新检查、补齐文档，做好之后陆续放出。
+      专为中文实验/上机报告打造的 Agent 技能与零依赖 Word 工具集。<br>
+      原生 OMML 公式、多语言语法着色代码块、学术三线表，附带一键 <code class="inline-code">inspect</code> 探模板与 <code class="inline-code">check</code> 体检。
     </p>
     <div class="cta-row reveal" style="--d:.18s">
-      <a class="btn-pill magnetic" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
-        <span>关注 GitHub</span>
+      <a class="btn-pill magnetic" href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">
+        <span>前往 GitHub 仓库</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <a class="link-arrow" href="#works">查看作品位</a>
+      <a class="link-arrow" href="#works">查看全部作品位</a>
     </div>
   </div>
 
-  <figure class="shot reveal" style="--d:.22s" data-parallax="0.06">
-    <div class="placeholder wide pipeline-stage" data-spotlight>
+  <!-- Before / After 拖拽对比幕帘 -->
+  <figure class="shot reveal" style="--d:.22s">
+    <div class="compare-toolbar">
+      <span class="compare-hint">左右拖动中线，直观看改前 / 改后差别</span>
+      <div class="compare-snaps">
+        <button type="button" data-compare-pos="88">看改前</button>
+        <button type="button" class="active" data-compare-pos="50">50% 对比</button>
+        <button type="button" data-compare-pos="12">看改后</button>
+      </div>
+    </div>
+
+    <div class="compare-curtain" id="compareCurtain" style="--split: 50%">
+      <!-- 底层：改后（cn-lab-report 标准版） -->
+      <div class="compare-layer compare-after" aria-label="改后：cn-lab-report 标准版">
+        <div class="doc-sheet doc-good">
+          <div class="doc-badge good">改后 · cn-lab-report 标准版</div>
+          <p class="doc-sec-title">三、实验结果与分析</p>
+          <p class="doc-prose">
+            45 条测试样本里 RBF 核错 4 个，准确率 91.11%，支持向量 42 个；比线性核少错 1 个。决策函数见式（1）：
+          </p>
+          <div class="doc-omml-row">
+            <span class="doc-omml-math">
+              <i>f</i>(<b>x</b>) = sign(<b>w</b><sup>⊤</sup><b>x</b> + <i>b</i>)
+            </span>
+            <span class="doc-omml-num">（1）</span>
+          </div>
+          <div class="doc-code-good">
+            <div><span class="c-cm"># 核心评估链路（已省略 82 行绘图层）</span></div>
+            <div><span class="c-kw">def</span> eval_svm(X_te, y_te, clf):</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;acc = accuracy_score(y_te, clf.predict(X_te))</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-bi">print</span>(<span class="c-st">f"RBF acc={acc:.4f}"</span>)</div>
+          </div>
+          <p class="doc-tbl-cap">表 1 不同核函数测试集表现对比</p>
+          <table class="doc-tri-table">
+            <thead>
+              <tr><th>核函数</th><th>样本数</th><th>错分数</th><th>准确率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Linear</td><td>45</td><td>5</td><td>88.89%</td></tr>
+              <tr><td>RBF (C=1.0)</td><td>45</td><td>4</td><td>91.11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 上层（按 --split 裁切）：改前（翻车原版） -->
+      <div class="compare-layer compare-before" aria-label="改前：直接粘贴翻车版">
+        <div class="doc-sheet doc-bad">
+          <div class="doc-badge bad">改前 · 直接粘贴翻车版</div>
+          <p class="doc-sec-title">三、三、实验结果与分析</p>
+          <p class="doc-prose bad-prose">
+            <span class="bad-hi">综上所述</span>，通过本次实验我<span class="bad-hi">深刻认识到</span>了支持向量机的魅力。<span class="bad-hi">首先</span>模型<span class="bad-hi">效果良好</span>，<span class="bad-hi">具有重要意义</span>，公式为 f(x)=sign(w·x+b) 。
+          </p>
+          <div class="doc-wall-text">
+            <div>完整代码见下：import numpy as np; from sklearn.svm import SVC; clf=SVC(kernel='rbf',C=1.0,gamma='scale'); clf.fit(X_tr,y_tr) # 这里糊成一大段无边框黑字还自动折行了</div>
+            <div class="bad-term">PS D:\lab&gt; python train.py</div>
+            <div class="bad-term">Epoch 1/10 - acc: 0.91111111111111</div>
+            <div class="bad-term">precision    recall  f1-score   support</div>
+            <div class="bad-term">       0       0.93      0.88      0.90        16</div>
+            <div class="bad-term">       1       0.90      0.93      0.92        29</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 拖拽中线与手柄 -->
+      <div class="compare-divider" aria-hidden="true"></div>
+      <button
+        class="compare-handle"
+        id="compareHandle"
+        type="button"
+        role="slider"
+        aria-label="拖动对比改前与改后效果"
+        aria-valuemin="4"
+        aria-valuemax="96"
+        aria-valuenow="50"
+      >
+        <span>‹</span><span>›</span>
+      </button>
+    </div>
+    <figcaption>真实模拟 Word 页面差异：左侧为常见“模板重号 + AI 味 + 假公式 + 贴终端”，右侧为 cn-lab-report 输出</figcaption>
+  </figure>
+
+  <div class="wrap">
+    <ul class="specs">
+      <li class="spec-card reveal" data-spotlight>
+        <b><span class="count-num" data-target="1">0</span><small>个</small></b>
+        <span>当前已上线</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.07s" data-spotlight>
+        <b><span class="count-num" data-target="3">0</span><small>个</small></b>
+        <span>打磨中作品</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.14s" data-spotlight>
+        <b><span class="count-num" data-target="100">0</span><small>%</small></b>
+        <span>免费开源</span>
+      </li>
+      <li class="spec-card reveal" style="--d:.21s" data-spotlight>
+        <b class="infinity-mark">∞</b>
+        <span>持续更新</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 作品位（亮色区） ═══════════ -->
+<section class="tiles-section" id="works" data-nav-theme="light">
+  <div class="wrap">
+    <p class="eyebrow reveal">展示橱窗</p>
+    <h2 class="section-title reveal" style="--d:.04s">作品位。</h2>
+    <p class="section-sub reveal" style="--d:.08s">第一个已经上架，剩下的位置正在一个个填满。</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tile-grid">
+
+      <!-- 01：已上线作品 cn-lab-report -->
+      <article class="tile tile-shipped reveal" tabindex="0" role="button" aria-label="查看 cn-lab-report 详情" data-spotlight data-tile-id="0">
+        <div class="mock mock-shipped">
+          <div class="mock-code" aria-hidden="true">
+            <span style="width:76%"></span>
+            <span style="width:92%"></span>
+            <span style="width:62%"></span>
+            <span style="width:84%"></span>
+          </div>
+          <span class="dev-badge live">已上线 · v2.0</span>
+        </div>
+        <div class="tile-top">
+          <h3>cn-lab-report</h3>
+          <span class="tile-progress-tag live">已开源</span>
+        </div>
+        <p>中文实验报告技能与 Word 工具集：只填模板、去 AI 味、LaTeX 直转原生 OMML 公式、多语言代码块与一键自动体检。</p>
+        <div class="tile-foot">
+          <span class="soon live"><i class="soon-dot live"></i>MIT 开源可用</span>
+          <span class="tile-more">查看详情 <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="查看作品位 02 详情" data-spotlight data-tile-id="1">
+        <div class="mock mock-dev mock-preview-player">
+          <div class="mock-player" aria-hidden="true">
+            <span class="mock-dot"></span>
+            <span class="mock-bar"><i style="width:62%"></i></span>
+            <span class="mock-pill">HD</span>
+          </div>
+          <span class="dev-badge">开发中 · 02</span>
+        </div>
+        <div class="tile-top">
+          <h3>作品位 02</h3>
+          <span class="tile-progress-tag">60%</span>
+        </div>
+        <p>音视频轻量处理小工具，围绕 yt-dlp 与 ffmpeg 做顺手封装，正在精简边界异常与安装包体积。</p>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="查看作品位 03 详情" data-spotlight data-tile-id="2">
+        <div class="mock mock-dev mock-preview-notif">
+          <div class="mock-notif" aria-hidden="true">
+            <span class="mock-bell">🔔</span>
+            <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
+          </div>
+          <span class="dev-badge">开发中 · 03</span>
+        </div>
+        <div class="tile-top">
+          <h3>作品位 03</h3>
+          <span class="tile-progress-tag">50%</span>
+        </div>
+        <p>常驻托盘的极简桌面状态提醒器。我希望放出来的每个工具都是自己愿意长期开的，所以会慢一点。</p>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="查看作品位 04 详情" data-spotlight data-tile-id="3">
+        <div class="mock mock-dev mock-preview-keys">
+          <div class="mock-keys" aria-hidden="true">
+            <span>⌘</span>
+            <span>K</span>
+            <span class="wide">Run</span>
+          </div>
+          <span class="dev-badge">开发中 · 04</span>
+        </div>
+        <div class="tile-top">
+          <h3>作品位 04</h3>
+          <span class="tile-progress-tag">78%</span>
+        </div>
+        <p>高频快捷键与批量自动化启动器，功能本体已经能跑，正在补全使用说明和避坑指南。</p>
+        <div class="tile-foot">
+          <span class="soon"><i class="soon-dot"></i>即将上线</span>
+          <span class="tile-more">查看进度 <i>›</i></span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 公开造物动态：GitHub Live Pulse + 自检流水线 ═══════════ -->
+<section class="pulse-section" id="pulse" data-nav-theme="dark">
+  <div class="wrap">
+    <p class="eyebrow reveal">Build in Public</p>
+    <h2 class="section-title reveal" style="--d:.04s">最近在折腾什么。</h2>
+    <p class="section-sub dark-sub reveal" style="--d:.08s">自动同步 GitHub 公开仓库与提交动态，让工坊进度自己说话。</p>
+
+    <div class="pulse-panel reveal" style="--d:.12s" data-spotlight>
+      <div class="pulse-head">
+        <div class="pulse-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="ghStatusBadge">正在连接 GitHub 公开动态…</span>
+        </div>
+        <div class="pulse-actions">
+          <div class="pulse-heatmap" id="ghHeatmap" aria-label="近 28 天活跃点阵" title="近 28 天公开提交活跃度"></div>
+          <button class="pulse-refresh" id="ghRefreshBtn" type="button" title="刷新 GitHub 实时动态">↻ 刷新</button>
+        </div>
+      </div>
+
+      <div class="pulse-grid">
+        <div class="pulse-col">
+          <h3 class="pulse-col-title">活跃公开仓库</h3>
+          <div class="gh-repos" id="ghReposGrid"></div>
+        </div>
+        <div class="pulse-col">
+          <h3 class="pulse-col-title">最近推送记录</h3>
+          <ul class="gh-events" id="ghEventsList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 紧凑 4 阶段上线自检流水线 -->
+    <div class="placeholder wide pipeline-stage reveal" style="--d:.18s" data-spotlight>
       <div class="pipeline-head">
         <div class="pipeline-meta">
           <span class="dev-dot small"></span>
-          <span>上线前自检流水线</span>
+          <span>每件工具的上线标准</span>
         </div>
         <span class="pipeline-step-label" id="pipelineCounter">阶段 02 / 04</span>
       </div>
@@ -168,123 +518,6 @@
         <p class="pipeline-detail-desc">去掉多余依赖，统一错误处理和中文路径兼容，确保拿来就能稳定跑起来。</p>
       </div>
     </div>
-    <figcaption>点击任意节点可查看对应阶段的发布标准 · 作品完成后将替换为实机界面</figcaption>
-  </figure>
-
-  <div class="wrap">
-    <ul class="specs">
-      <li class="spec-card reveal" data-spotlight>
-        <b><span class="count-num" data-target="0">0</span><small>个</small></b>
-        <span>当前已上线</span>
-      </li>
-      <li class="spec-card reveal" style="--d:.07s" data-spotlight>
-        <b><span class="count-num" data-target="4">0</span><small>个</small></b>
-        <span>整理中作品</span>
-      </li>
-      <li class="spec-card reveal" style="--d:.14s" data-spotlight>
-        <b><span class="count-num" data-target="100">0</span><small>%</small></b>
-        <span>免费开源</span>
-      </li>
-      <li class="spec-card reveal" style="--d:.21s" data-spotlight>
-        <b class="infinity-mark">∞</b>
-        <span>持续更新</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══════════ 作品位 ═══════════ -->
-<section class="tiles-section" id="works" data-nav-theme="light">
-  <div class="wrap">
-    <p class="eyebrow reveal">展示橱窗</p>
-    <h2 class="section-title reveal" style="--d:.04s">作品位。</h2>
-    <p class="section-sub reveal" style="--d:.08s">位置都留好了，悬停可预览微交互，点击查看打磨进度。</p>
-  </div>
-
-  <div class="wrap">
-    <div class="tile-grid">
-
-      <article class="tile reveal" tabindex="0" role="button" aria-label="查看作品位 01 详情" data-spotlight data-tile-id="0">
-        <div class="mock mock-dev mock-preview-player">
-          <div class="mock-player" aria-hidden="true">
-            <span class="mock-dot"></span>
-            <span class="mock-bar"><i style="width:62%"></i></span>
-            <span class="mock-pill">HD</span>
-          </div>
-          <span class="dev-badge">开发中 · 01</span>
-        </div>
-        <div class="tile-top">
-          <h3>作品位 01</h3>
-          <span class="tile-progress-tag">65%</span>
-        </div>
-        <p>这件工具正在重新整理：检查代码、补齐文档、确认稳定性。完成后会在这里放出。</p>
-        <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
-        </div>
-      </article>
-
-      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="查看作品位 02 详情" data-spotlight data-tile-id="1">
-        <div class="mock mock-dev mock-preview-notif">
-          <div class="mock-notif" aria-hidden="true">
-            <span class="mock-bell">🔔</span>
-            <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
-          </div>
-          <span class="dev-badge">开发中 · 02</span>
-        </div>
-        <div class="tile-top">
-          <h3>作品位 02</h3>
-          <span class="tile-progress-tag">50%</span>
-        </div>
-        <p>还在打磨细节。我希望放出来的每个工具都是自己愿意长期用的，所以会慢一点。</p>
-        <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
-        </div>
-      </article>
-
-      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="查看作品位 03 详情" data-spotlight data-tile-id="2">
-        <div class="mock mock-dev mock-preview-keys">
-          <div class="mock-keys" aria-hidden="true">
-            <span>⌘</span>
-            <span>K</span>
-            <span class="wide">Run</span>
-          </div>
-          <span class="dev-badge">开发中 · 03</span>
-        </div>
-        <div class="tile-top">
-          <h3>作品位 03</h3>
-          <span class="tile-progress-tag">78%</span>
-        </div>
-        <p>功能已经能跑，正在补使用说明和注意事项，避免你装上之后不知道怎么用。</p>
-        <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
-        </div>
-      </article>
-
-      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="查看作品位 04 详情" data-spotlight data-tile-id="3">
-        <div class="mock mock-dev mock-preview-code">
-          <div class="mock-code" aria-hidden="true">
-            <span style="width:72%"></span>
-            <span style="width:90%"></span>
-            <span style="width:58%"></span>
-            <span style="width:80%"></span>
-          </div>
-          <span class="dev-badge">开发中 · 04</span>
-        </div>
-        <div class="tile-top">
-          <h3>作品位 04</h3>
-          <span class="tile-progress-tag">35%</span>
-        </div>
-        <p>这一件还在写。有想法或者想催更，欢迎到 GitHub 上找我聊。</p>
-        <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
-        </div>
-      </article>
-
-    </div>
   </div>
 </section>
 
@@ -300,12 +533,19 @@
     <div class="chips reveal" style="--d:.14s" role="list" aria-label="常用技术栈">
       <button type="button" class="chip" data-tip="日常自动化脚本、文档处理与效率小工具的主力语言">Python</button>
       <button type="button" class="chip" data-tip="零依赖浏览器交互、前端工具页与轻量桌面界面">JavaScript</button>
+      <button type="button" class="chip" data-tip="手拼原生 Word 公式与三线表 XML，彻底告别格式错乱">OMML / python-docx</button>
       <button type="button" class="chip" data-tip="用系统原生 WebView 壳子做出体积极小的 Windows 桌面工具">WebView2</button>
       <button type="button" class="chip" data-tip="多媒体素材抓取与批量下载场景的可靠底层">yt-dlp</button>
       <button type="button" class="chip" data-tip="音视频转码、裁剪与自动化批处理瑞士军刀">ffmpeg</button>
       <button type="button" class="chip" data-tip="全球边缘节点静态托管，git push 即自动部署上线">Cloudflare Pages</button>
     </div>
     <p class="chip-note" id="chipNote" aria-live="polite">点击上方技术标签，看看我常用它解决什么问题</p>
+
+    <div class="about-extras reveal" style="--d:.18s">
+      <button type="button" class="ghost-action" id="aboutUrgeBtn">⚡ 催更作者</button>
+      <button type="button" class="ghost-action" id="aboutZenBtn">◷ 进入禅模式时钟</button>
+      <button type="button" class="ghost-action" id="aboutThemeCycleBtn">◐ 切换氛围皮肤</button>
+    </div>
   </div>
 </section>
 
@@ -317,38 +557,41 @@
     <div class="foot-cols">
       <div>
         <h4>作品</h4>
-        <a href="#dev">开发进度</a>
+        <a href="#playground">在线工作台</a>
+        <a href="#flagship">cn-lab-report</a>
         <a href="#works">全部作品位</a>
       </div>
       <div>
         <h4>项目</h4>
-        <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener">tools-showcase 源码</a>
+        <a href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">cn-lab-report 仓库</a>
         <a href="https://github.com/JuanShogan/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener">部署文档</a>
       </div>
       <div>
-        <h4>联系</h4>
+        <h4>联系与玩法</h4>
         <a href="https://github.com/JuanShogan" target="_blank" rel="noopener">@JuanShogan</a>
+        <button class="foot-btn" type="button" id="footCmdBtn">打开 ⌘K / Ctrl+K 命令面板</button>
       </div>
     </div>
     <p class="legal">
       © <span id="year">2026</span> JuanShogan · 本站托管于 Cloudflare Pages ·
-      作品开发中，敬请期待
+      零依赖纯静态构建 · 按 Ctrl+K / ⌘K 探索隐藏玩法
     </p>
   </div>
 </footer>
 
-<!-- 作品位详情毛玻璃弹窗 -->
+<!-- ═══════════ 作品位详情弹窗 ═══════════ -->
 <div class="modal-backdrop" id="tileModal" aria-hidden="true">
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" type="button" id="modalClose" aria-label="关闭详情">✕</button>
-    <div class="modal-badge" id="modalBadge">开发中 · 01</div>
-    <h3 class="modal-title" id="modalTitle">作品位 01</h3>
+    <div class="modal-badge" id="modalBadge">已上线 · v2.0</div>
+    <h3 class="modal-title" id="modalTitle">cn-lab-report</h3>
     <p class="modal-desc" id="modalDesc"></p>
 
     <div class="modal-progress-box">
       <div class="modal-progress-head">
-        <span>当前打磨进度</span>
-        <strong id="modalPercent">65%</strong>
+        <span>当前完成度</span>
+        <strong id="modalPercent">100%</strong>
       </div>
       <div class="modal-progress-bar">
         <span id="modalProgressFill"></span>
@@ -358,8 +601,8 @@
     <ul class="modal-checklist" id="modalChecklist"></ul>
 
     <div class="modal-actions">
-      <a class="btn-pill magnetic" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
-        <span>去 GitHub 关注动态</span>
+      <a class="btn-pill magnetic" id="modalPrimaryBtn" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
+        <span id="modalPrimaryText">前往 GitHub 查看</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
       <button class="modal-secondary" type="button" id="modalDone">先逛逛别的</button>
@@ -367,7 +610,44 @@
   </div>
 </div>
 
-<!-- 回到顶部（带滚动进度环） -->
+<!-- ═══════════ 全局 ⌘K / Ctrl+K 命令面板 ═══════════ -->
+<div class="cmd-backdrop" id="cmdPalette" aria-hidden="true">
+  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="全局命令面板">
+    <div class="cmd-head">
+      <span class="cmd-search-icon" aria-hidden="true">⌘</span>
+      <input
+        class="cmd-input"
+        id="cmdInput"
+        type="text"
+        placeholder="输入指令或关键词：ai / ffmpeg / theme / urge / zen / gravity…"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="cmd-esc" id="cmdClose" type="button">ESC</button>
+    </div>
+    <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    <div class="cmd-foot">
+      <span>↑↓ 选择 · Enter 执行 · ESC 关闭</span>
+      <span id="cmdThemeIndicator">当前皮肤：午夜极光</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 禅模式全屏时钟（彩蛋） ═══════════ -->
+<div class="zen-overlay" id="zenOverlay" aria-hidden="true">
+  <div class="zen-inner">
+    <p class="zen-eyebrow">ZEN STANDBY · 工具箱专注时钟</p>
+    <div class="zen-time" id="zenTime">00:00:00</div>
+    <div class="zen-date" id="zenDate"></div>
+    <p class="zen-quote" id="zenQuote">少做无意义的重复劳动，把时间留给有意思的事。</p>
+    <button class="zen-exit" id="zenExit" type="button">退出禅模式 (ESC)</button>
+  </div>
+</div>
+
+<!-- ═══════════ 轻提示 Toast ═══════════ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══════════ 回到顶部（带环形阅读进度） ═══════════ -->
 <button class="back-top" id="backTop" type="button" aria-label="回到顶部">
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <circle class="ring-bg" cx="20" cy="20" r="17"></circle>
@@ -376,6 +656,8 @@
   <span class="back-top-arrow" aria-hidden="true">↑</span>
 </button>
 
+<script src="assets/sound.js"></script>
+<script src="assets/workbench.js"></script>
 <script src="assets/script.js"></script>
 </body>
 </html>
