@@ -2164,9 +2164,163 @@ html[data-theme="terminal"] .tile { border-color: var(--border); }
   .back-top { right: 14px; bottom: 14px; }
 }
 
+/* ═══════════ 多光标协同构建动画（Swarm Live Builder） ═══════════ */
+html.swarm-scrolling { scroll-behavior: auto !important; }
+
+.swarm-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.swarm-canvas.active { opacity: 1; }
+
+body.swarm-active .swarm-pending {
+  opacity: 0 !important;
+  transform: translateY(10px) scale(.985) !important;
+  filter: blur(3px) !important;
+  pointer-events: none;
+}
+.swarm-built {
+  animation: swarmSnap .48s var(--ease);
+}
+@keyframes swarmSnap {
+  0%   { opacity: .35; transform: scale(.988); filter: blur(1px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+.swarm-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 280;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 7px 10px 7px 14px;
+  border-radius: 980px;
+  background: rgba(14, 15, 20, .88);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, .15);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .52), 0 0 0 1px rgba(56, 152, 255, .15) inset;
+  font-size: 12px;
+  transition: opacity .35s var(--ease), transform .4s var(--ease), visibility .35s;
+}
+.swarm-hud.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.swarm-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.swarm-hud-left strong {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #fff;
+}
+.swarm-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 0 0 rgba(48, 209, 88, .6);
+  animation: greenPulse 1.8s infinite;
+  flex: none;
+}
+.swarm-hud.is-done .swarm-live-dot {
+  background: #3898ff;
+  animation: none;
+  box-shadow: 0 0 8px rgba(56, 152, 255, .7);
+}
+.swarm-dots {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+.swarm-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #101116;
+  margin-left: -3px;
+}
+.swarm-dots i:first-child { margin-left: 0; }
+
+.swarm-hud-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.swarm-pill-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 980px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(245, 245, 247, .82);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .12);
+  white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.swarm-pill-btn.mono { font-family: var(--mono); min-width: 34px; }
+.swarm-pill-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.swarm-pill-btn.active {
+  background: #1e88ff;
+  border-color: #5ac8fa;
+  color: #fff;
+}
+.swarm-pill-btn.primary {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+.swarm-hud.is-done .swarm-pill-btn.primary {
+  background: linear-gradient(180deg, #1683f5, #0071e3);
+  border-color: transparent;
+}
+.swarm-pill-btn[hidden] { display: none; }
+.swarm-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: rgba(245, 245, 247, .6);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color .2s, background .2s;
+}
+.swarm-close-btn:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+
+/* 底部 Toast 与构建进行中的回顶按钮避免与 Swarm HUD 重叠 */
+.toast { bottom: 76px; }
+body.swarm-active .back-top { opacity: 0 !important; pointer-events: none !important; }
+
+@media (max-width: 680px) {
+  .swarm-hud {
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    bottom: 14px;
+  }
+  .swarm-dots { display: none; }
+  #swarmAutoBtn { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .line-mask > span { opacity: 1; transform: none; filter: none; transition: none; }
-  .dev-dot, .live-dot, .orb, .giant, .sound-bars i { animation: none !important; }
+  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot { animation: none !important; }
   .tile, .btn-pill, .spec-card, .modal-sheet, .cmd-box, .back-top { transition: none; }
 }

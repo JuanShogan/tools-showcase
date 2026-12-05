@@ -149,6 +149,13 @@
       'about.urge': '⚡ 催更作者',
       'about.zen': '◷ 进入禅模式时钟',
       'about.theme': '◐ 切换氛围皮肤',
+      'about.swarm': '✦ 重播多光标构建',
+
+      'swarm.building': '协作光标构建中',
+      'swarm.complete': '前端构建完成',
+      'swarm.autoScroll': '跟随滚动',
+      'swarm.finish': '跳过',
+      'swarm.replay': '重播',
 
       'foot.col1': '作品',
       'foot.workbench': '在线工作台',
@@ -325,6 +332,13 @@
       'about.urge': '⚡ 催更作者',
       'about.zen': '◷ 進入禪模式時鐘',
       'about.theme': '◐ 切換氛圍皮膚',
+      'about.swarm': '✦ 重播多游標建置',
+
+      'swarm.building': '協作游標建置中',
+      'swarm.complete': '前端建置完成',
+      'swarm.autoScroll': '跟隨捲動',
+      'swarm.finish': '跳過',
+      'swarm.replay': '重播',
 
       'foot.col1': '作品',
       'foot.workbench': '線上工作台',
@@ -501,6 +515,13 @@
       'about.urge': '⚡ Nudge Author',
       'about.zen': '◷ Zen Standby Clock',
       'about.theme': '◐ Switch Theme',
+      'about.swarm': '✦ Replay Swarm Build',
+
+      'swarm.building': 'Live agents',
+      'swarm.complete': 'Build complete',
+      'swarm.autoScroll': 'Auto-scroll',
+      'swarm.finish': 'Finish',
+      'swarm.replay': 'Replay',
 
       'foot.col1': 'Tools',
       'foot.workbench': 'Live Workbench',
@@ -677,6 +698,13 @@
       'about.urge': '⚡ 更新をせかす',
       'about.zen': '◷ 禅クロックに入る',
       'about.theme': '◐ テーマを切り替える',
+      'about.swarm': '✦ カーソル構築を再生',
+
+      'swarm.building': '協働カーソル構築中',
+      'swarm.complete': 'フロントエンド構築完了',
+      'swarm.autoScroll': '自動スクロール',
+      'swarm.finish': 'スキップ',
+      'swarm.replay': '再生',
 
       'foot.col1': 'ツール',
       'foot.workbench': 'ミニ作業台',

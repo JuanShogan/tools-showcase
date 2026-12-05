@@ -5,6 +5,7 @@
 
 ## 核心亮点
 
+- **多光标协同构建动画（`assets/swarm-build.js`）**：纯 HiDPI Canvas 60fps 渲染，约 18 个协作光标从画布中央散开，逐块拉出 Figma 蓝线框 + 四角控制点 + 实时像素尺寸标签 + 全屏红蓝吸附参考线，将真实页面组件一块块构建显现；底部悬浮控制胶囊支持 `Auto-scroll` 跟随滚动、`1x / 2x` 倍速、瞬间跳过与随时重播
 - **首屏真可用的迷你工作台（零后端本地运行）**：
   - **去 AI 味实时体检器**：粘贴实验报告段落，实时标出八股衔接、空洞大词与假升华结尾并计算浓度（联动 `cn-lab-report`）
   - **Word 84 字符红线尺**：按汉字 = 2、Tab = 4 逐行测算半角当量，直观标出在 Word 里会折行的超宽片段
@@ -25,7 +26,8 @@ tools-showcase/
 │   ├── i18n.js           # 四语字典与无刷新切换引擎（zh-CN / zh-TW / en / ja）
 │   ├── sound.js          # 零音频文件 Web Audio 机械微音合成器
 │   ├── workbench.js      # 三大迷你工具 + Before/After 拖拽对比幕帘
-│   └── script.js         # 导航联动、GitHub 动态流、⌘K 命令面板与彩蛋
+│   ├── script.js         # 导航联动、GitHub 动态流、⌘K 命令面板与彩蛋
+│   └── swarm-build.js    # HiDPI Canvas 多光标协同构建动画引擎与 HUD 控制条
 ├── DEPLOY.md             # GitHub + Cloudflare Pages 部署指南
 ├── push-to-github.bat    # 一键推送脚本
 └── README.md

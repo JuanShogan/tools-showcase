@@ -888,6 +888,12 @@
 
   var aboutUrgeBtn = document.getElementById('aboutUrgeBtn');
   if (aboutUrgeBtn) { aboutUrgeBtn.addEventListener('click', triggerUrge); }
+  var aboutSwarmBtn = document.getElementById('aboutSwarmBtn');
+  if (aboutSwarmBtn) {
+    aboutSwarmBtn.addEventListener('click', function () {
+      if (global.ToolboxSwarm) { global.ToolboxSwarm.start({ force: true }); }
+    });
+  }
 
   var zenOverlay = document.getElementById('zenOverlay');
   var zenTime = document.getElementById('zenTime');
@@ -1025,6 +1031,7 @@
           }
         }
       },
+      { group: g.fun, title: t('about.swarm'), desc: 'Multi-cursor Figma-style live page construction animation', keywords: 'swarm build cursor agent 重播 构建 光标 动画 構築', action: function () { if (global.ToolboxSwarm) { global.ToolboxSwarm.start({ force: true }); } } },
       { group: g.fun, title: t('about.urge'), desc: 'urge / coffee', keywords: 'urge coffee nudge 催更 咖啡 せかす', action: triggerUrge },
       { group: g.fun, title: t('about.zen'), desc: 'Fullscreen Apple Standby clock', keywords: 'zen clock standby 禅 时钟 专注 時計', action: openZenMode },
       { group: g.fun, title: 'Zero Gravity (gravity)', desc: 'Float cards for 3.5 seconds', keywords: 'gravity float matrix 失重 漂浮 彩蛋 無重力', action: triggerGravity },

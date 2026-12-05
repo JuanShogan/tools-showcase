@@ -564,6 +564,7 @@
     <p class="chip-note" id="chipNote" aria-live="polite" data-i18n="about.chipDefault">点击上方技术标签，看看我常用它解决什么问题</p>
 
     <div class="about-extras reveal" style="--d:.18s">
+      <button type="button" class="ghost-action" id="aboutSwarmBtn" data-i18n="about.swarm">✦ 重播多光标构建</button>
       <button type="button" class="ghost-action" id="aboutUrgeBtn" data-i18n="about.urge">⚡ 催更作者</button>
       <button type="button" class="ghost-action" id="aboutZenBtn" data-i18n="about.zen">◷ 进入禅模式时钟</button>
       <button type="button" class="ghost-action" id="aboutThemeCycleBtn" data-i18n="about.theme">◐ 切换氛围皮肤</button>
@@ -667,6 +668,29 @@
   </div>
 </div>
 
+<!-- ═══════════ 多光标协同构建悬浮控制胶囊 ═══════════ -->
+<div class="swarm-hud" id="swarmHud" role="region" aria-label="Swarm Build Controls">
+  <div class="swarm-hud-left">
+    <span class="swarm-live-dot" aria-hidden="true"></span>
+    <strong id="swarmAgentCount">18</strong>
+    <span id="swarmStatusText">协作光标构建中</span>
+    <span class="swarm-dots" aria-hidden="true">
+      <i style="background:#3898ff"></i>
+      <i style="background:#30d158"></i>
+      <i style="background:#ff9f0a"></i>
+      <i style="background:#ff3b5c"></i>
+      <i style="background:#bf5af2"></i>
+    </span>
+  </div>
+  <div class="swarm-hud-actions">
+    <button class="swarm-pill-btn active" id="swarmAutoBtn" type="button">跟随滚动</button>
+    <button class="swarm-pill-btn mono" id="swarmSpeedBtn" type="button" title="切换速度">1x</button>
+    <button class="swarm-pill-btn" id="swarmFinishBtn" type="button">跳过</button>
+    <button class="swarm-pill-btn primary" id="swarmReplayBtn" type="button">重播</button>
+    <button class="swarm-close-btn" id="swarmCloseBtn" type="button" aria-label="Close">✕</button>
+  </div>
+</div>
+
 <!-- ═══════════ 轻提示 Toast ═══════════ -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -683,5 +707,6 @@
 <script src="assets/sound.js"></script>
 <script src="assets/workbench.js"></script>
 <script src="assets/script.js"></script>
+<script src="assets/swarm-build.js"></script>
 </body>
 </html>
