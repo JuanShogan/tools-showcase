@@ -163,6 +163,11 @@
 
   var aboutThemeCycleBtn = document.getElementById('aboutThemeCycleBtn');
   if (aboutThemeCycleBtn) { aboutThemeCycleBtn.addEventListener('click', cycleTheme); }
+  global.ShoganTheme = {
+    cycle: cycleTheme,
+    apply: applyTheme,
+    get: function () { return currentTheme; }
+  };
 
   /* ── 5. 滚动渐入与数字递增 ── */
   var reveals = document.querySelectorAll('.reveal');
@@ -1129,28 +1134,28 @@
     if (!kw || kw.indexOf('kskbl') === -1) { return []; }
     var packs = {
       'zh-CN': {
-        title: '✦ KSKBL // 解锁隐藏彩蛋档案',
-        desc: '秘密口令已命中 · 按 Enter 或点击跳转 7 张珍藏影像画廊',
+        title: '✦ KSKBL // 解锁隐藏彩蛋档案（含原声 BGM）',
+        desc: '秘密口令已命中 · 按 Enter 或点击即刻开播音频并展开 7 张珍藏影像',
         group: 'SECRET',
-        toast: '✦ 口令 KSKBL 验证通过，正在跳转机密画廊…'
+        toast: '✦ 口令 KSKBL 已解锁 · 原声 BGM 已开播'
       },
       'zh-TW': {
-        title: '✦ KSKBL // 解鎖隱藏彩蛋檔案',
-        desc: '秘密口令已命中 · 按 Enter 或點擊跳轉 7 張珍藏影像畫廊',
+        title: '✦ KSKBL // 解鎖隱藏彩蛋檔案（含原聲 BGM）',
+        desc: '秘密口令已命中 · 按 Enter 或點擊即刻開播音訊並展開 7 張珍藏影像',
         group: 'SECRET',
-        toast: '✦ 口令 KSKBL 驗證通過，正在跳轉機密畫廊…'
+        toast: '✦ 口令 KSKBL 已解鎖 · 原聲 BGM 已開播'
       },
       'en': {
-        title: '✦ KSKBL // Unlock Secret Easter-Egg Vault',
-        desc: 'Passcode matched · Press Enter or click to open the 7-photo archive',
+        title: '✦ KSKBL // Unlock Secret Vault (+ BGM)',
+        desc: 'Passcode matched · Press Enter or click to play BGM & open 7 photos',
         group: 'SECRET',
-        toast: '✦ Passcode KSKBL accepted — opening vault…'
+        toast: '✦ Passcode KSKBL accepted · BGM playing'
       },
       'ja': {
-        title: '✦ KSKBL // 隠しアーカイブを解錠',
-        desc: 'パスコード一致 · Enter またはクリックで秘蔵ギャラリーへ移動',
+        title: '✦ KSKBL // 隠しアーカイブ解錠（BGM付き）',
+        desc: 'パスコード一致 · Enter またはクリックでBGM再生＆7枚の秘蔵画廊へ',
         group: 'SECRET',
-        toast: '✦ KSKBL 認証完了 — 隠しギャラリーへ移動中…'
+        toast: '✦ KSKBL 認証完了 · BGM 再生中'
       }
     };
     var copy = packs[getLang()] || packs['zh-CN'];
@@ -1161,11 +1166,13 @@
       desc: copy.desc,
       keywords: 'kskbl',
       action: function () {
-        sound('success');
-        showToast(copy.toast);
-        window.setTimeout(function () {
-          window.location.href = 'kskbl.html';
-        }, 260);
+        if (global.ShoganVault && typeof global.ShoganVault.open === 'function') {
+          global.ShoganVault.open({ autoPlay: true, standalone: false });
+          showToast(copy.toast);
+        } else {
+          sound('success');
+          global.location.href = 'kskbl.html';
+        }
       }
     }];
   }
@@ -1258,11 +1265,17 @@
       if (cmdPalette && cmdPalette.classList.contains('open')) {
         closeCmdPalette();
       } else {
+        if (global.ShoganVault && global.ShoganVault.isOpen && global.ShoganVault.isOpen()) {
+          global.ShoganVault.close();
+        }
         closeTileModal();
         closeZenMode();
         openCmdPalette();
       }
     } else if (e.key === 'Escape') {
+      if (global.ShoganVault && global.ShoganVault.isOpen && global.ShoganVault.isOpen()) {
+        return;
+      }
       setLangMenuOpen(false);
       closeCmdPalette();
       closeTileModal();
