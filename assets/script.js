@@ -1,10 +1,9 @@
 /* ═══════════════════════════════════════════════════════════
-   我的工具箱 · 主交互脚本（零依赖原生 JS）
-   - 滚动渐入、阅读进度条、明暗导航自适应与滑动高亮胶囊
-   - 机械触感音效开关联动
-   - GitHub 实时公开动态流（带 localStorage 缓存与离线/限流优雅降级）
-   - 全局 ⌘K / Ctrl+K 命令面板（导航、迷你工具直达、3 套氛围皮肤、催更/禅时钟/失重彩蛋）
-   - 作品位详情弹窗、4 阶段流水线、规格数字递增、技术栈说明
+   我的工具箱 · 主交互脚本（零依赖原生 JS，完整联动四语 i18n）
+   - 顶栏语言切换下拉菜单 + 命令面板切语言 + 导航胶囊自适应重测
+   - 滚动渐入、阅读进度条、明暗导航自适应、机械触感音效开关
+   - GitHub 实时公开动态流（15 分钟缓存 + 离线兜底）
+   - 全局 ⌘K / Ctrl+K 命令面板、3 套氛围皮肤、催更/禅时钟/失重彩蛋
    ═══════════════════════════════════════════════════════════ */
 
 (function (global) {
@@ -21,6 +20,14 @@
     }
   }
 
+  function t(key, vars) {
+    return global.ToolboxI18n ? global.ToolboxI18n.t(key, vars) : key;
+  }
+
+  function getLang() {
+    return global.ToolboxI18n ? global.ToolboxI18n.getLang() : 'zh-CN';
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -29,18 +36,11 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* ── 1. 页脚年份 & 平台快捷键文案 ── */
-  var yearEl = document.getElementById('year');
-  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
-
+  /* ── 1. 平台快捷键文案与轻量全局 Toast ── */
   var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
   var cmdKeyHint = document.getElementById('cmdKeyHint');
   if (cmdKeyHint) { cmdKeyHint.textContent = isMac ? '⌘K' : 'Ctrl K'; }
-  document.querySelectorAll('.inline-kbd').forEach(function (el) {
-    el.textContent = isMac ? '⌘K' : 'Ctrl K';
-  });
 
-  /* ── 2. 轻量全局 Toast ── */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   function showToast(msg) {
@@ -52,6 +52,48 @@
       toastEl.classList.remove('show');
     }, 2600);
   }
+
+  /* ── 2. 顶栏语言切换下拉菜单 ── */
+  var langWrap = document.getElementById('langWrap');
+  var langTrigger = document.getElementById('langTrigger');
+  var langDropdown = document.getElementById('langDropdown');
+
+  function setLangMenuOpen(open) {
+    if (!langWrap || !langTrigger || !langDropdown) { return; }
+    langWrap.classList.toggle('open', open);
+    langTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    langDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  function switchLanguage(code, silent) {
+    if (!global.ToolboxI18n) { return; }
+    var next = global.ToolboxI18n.setLang(code, silent);
+    setLangMenuOpen(false);
+    if (!silent) {
+      sound('pop');
+      var info = global.ToolboxI18n.getLangInfo(next);
+      showToast(t('toast.lang', { name: info.label }));
+    }
+  }
+
+  if (langTrigger) {
+    langTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      sound('click');
+      setLangMenuOpen(!langWrap.classList.contains('open'));
+    });
+  }
+  document.querySelectorAll('.lang-option[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      switchLanguage(btn.getAttribute('data-lang'), false);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (langWrap && langWrap.classList.contains('open') && !langWrap.contains(e.target)) {
+      setLangMenuOpen(false);
+    }
+  });
 
   /* ── 3. 机械触感音效开关 ── */
   var soundToggle = document.getElementById('soundToggle');
@@ -66,32 +108,43 @@
     soundToggle.addEventListener('click', function () {
       var on = global.ToolboxSound.toggle();
       syncSoundUI();
-      showToast(on ? '机械触感音效已开启（可体验滑块与按钮微音）' : '机械触感音效已静音');
+      showToast(on ? t('toast.soundOn') : t('toast.soundOff'));
     });
   }
 
   /* ── 4. 三套氛围皮肤系统（午夜极光 / 暖纸墨迹 / 复古绿屏） ── */
   var THEME_KEY = 'toolbox_theme_v1';
   var THEMES = [
-    { id: 'aurora', name: '午夜极光', meta: '#000000' },
-    { id: 'paper', name: '暖纸墨迹', meta: '#f6f3ec' },
-    { id: 'terminal', name: '复古绿屏', meta: '#040b06' }
+    { id: 'aurora',   nameKey: 'theme.aurora',   meta: '#000000' },
+    { id: 'paper',    nameKey: 'theme.paper',    meta: '#f6f3ec' },
+    { id: 'terminal', nameKey: 'theme.terminal', meta: '#040b06' }
   ];
   var currentTheme = 'aurora';
   var cmdThemeIndicator = document.getElementById('cmdThemeIndicator');
 
+  function getThemeName(id) {
+    var found = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
+    return t(found.nameKey);
+  }
+
+  function updateThemeIndicator() {
+    if (cmdThemeIndicator) {
+      cmdThemeIndicator.textContent = t('cmd.themeNow', { name: getThemeName(currentTheme) });
+    }
+  }
+
   function applyTheme(id, silent) {
-    var found = THEMES.filter(function (t) { return t.id === id; })[0] || THEMES[0];
+    var found = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
     currentTheme = found.id;
     document.documentElement.setAttribute('data-theme', found.id);
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) { metaTheme.setAttribute('content', found.meta); }
-    if (cmdThemeIndicator) { cmdThemeIndicator.textContent = '当前皮肤：' + found.name; }
+    updateThemeIndicator();
     try { localStorage.setItem(THEME_KEY, found.id); } catch (_) {}
     onScroll();
     if (!silent) {
       sound('pop');
-      showToast('已切换氛围皮肤：' + found.name);
+      showToast(t('toast.theme', { name: getThemeName(found.id) }));
     }
   }
 
@@ -109,11 +162,9 @@
   }
 
   var aboutThemeCycleBtn = document.getElementById('aboutThemeCycleBtn');
-  if (aboutThemeCycleBtn) {
-    aboutThemeCycleBtn.addEventListener('click', cycleTheme);
-  }
+  if (aboutThemeCycleBtn) { aboutThemeCycleBtn.addEventListener('click', cycleTheme); }
 
-  /* ── 5. 滚动渐入 ── */
+  /* ── 5. 滚动渐入与数字递增 ── */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var revealIO = new IntersectionObserver(function (entries) {
@@ -129,14 +180,10 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ── 6. 规格数字缓动递增 ── */
   var countEls = document.querySelectorAll('.count-num');
   function animateCount(el) {
     var target = parseInt(el.getAttribute('data-target'), 10) || 0;
-    if (reduceMotion || target === 0) {
-      el.textContent = String(target);
-      return;
-    }
+    if (reduceMotion || target === 0) { el.textContent = String(target); return; }
     var duration = 1000;
     var start = null;
     function step(ts) {
@@ -148,7 +195,6 @@
     }
     window.requestAnimationFrame(step);
   }
-
   if ('IntersectionObserver' in window && !reduceMotion) {
     var countIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -160,12 +206,10 @@
     }, { threshold: 0.35 });
     countEls.forEach(function (el) { countIO.observe(el); });
   } else {
-    countEls.forEach(function (el) {
-      el.textContent = el.getAttribute('data-target') || '0';
-    });
+    countEls.forEach(function (el) { el.textContent = el.getAttribute('data-target') || '0'; });
   }
 
-  /* ── 7. 鼠标聚光与磁性按钮 ── */
+  /* ── 6. 鼠标聚光与磁性按钮 ── */
   if (canHover && !reduceMotion) {
     document.querySelectorAll('[data-spotlight]').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
@@ -193,68 +237,80 @@
     });
   }
 
-  /* ── 8. 开发标准 4 阶段流水线 ── */
+  /* ── 7. 4 阶段上线自检流水线（多语言） ── */
   var pipelineNodes = Array.prototype.slice.call(document.querySelectorAll('.pipeline-node'));
   var pipelineFill = document.getElementById('pipelineFill');
   var pipelineCounter = document.getElementById('pipelineCounter');
   var pipelineDetail = document.getElementById('pipelineDetail');
+  var activePipelineIdx = 1;
 
-  var pipelineStages = [
-    {
-      fill: '0%',
-      step: '阶段 01 / 04',
-      title: '已完成 · 核心功能与场景定型',
-      desc: '针对日常高频重复劳动完成原型验证，确认每个工具只聚焦解决一件痛点，不堆砌多余功能。'
-    },
-    {
-      fill: '34%',
-      step: '阶段 02 / 04',
-      title: '正在进行 · 代码打磨与边界修复',
-      desc: '去掉多余依赖，统一错误处理和中文路径兼容，确保拿来就能稳定跑起来。'
-    },
-    {
-      fill: '68%',
-      step: '阶段 03 / 04',
-      title: '待开始 · 补齐文档与上手示例',
-      desc: '补全安装方式、运行截图与常见避坑说明，尽量做到看两眼 README 就能用上手。'
-    },
-    {
-      fill: '100%',
-      step: '阶段 04 / 04',
-      title: '最终目标 · 免费开源与上架展示',
-      desc: '整理 Release 与源码仓库，替换掉本页占位模块，开放下载并持续维护。'
+  var PIPELINE_I18N = {
+    'zh-CN': [
+      { fill: '0%',   title: '已完成 · 核心功能与场景定型', desc: '针对日常高频重复劳动完成原型验证，确认每个工具只聚焦解决一件痛点，不堆砌多余功能。' },
+      { fill: '34%',  title: '正在进行 · 代码打磨与边界修复', desc: '去掉多余依赖，统一错误处理和中文路径兼容，确保拿来就能稳定跑起来。' },
+      { fill: '68%',  title: '待开始 · 补齐文档与上手示例', desc: '补全安装方式、运行截图与常见避坑说明，尽量做到看两眼 README 就能用上手。' },
+      { fill: '100%', title: '最终目标 · 免费开源与上架展示', desc: '整理 Release 与源码仓库，替换掉本页占位模块，开放下载并持续维护。' }
+    ],
+    'zh-TW': [
+      { fill: '0%',   title: '已完成 · 核心功能與場景定型', desc: '針對日常高頻重複勞動完成原型驗證，確認每個工具只聚焦解決一件痛點，不堆砌多餘功能。' },
+      { fill: '34%',  title: '正在進行 · 程式打磨與邊界修復', desc: '去掉多餘依賴，統一錯誤處理與中文路徑相容，確保拿來就能穩定跑起來。' },
+      { fill: '68%',  title: '待開始 · 補齊文件與上手範例', desc: '補全安裝方式、執行截圖與常見避坑說明，盡量做到看兩眼 README 就能上手。' },
+      { fill: '100%', title: '最終目標 · 免費開源與上架展示', desc: '整理 Release 與原始碼倉庫，替換本頁佔位模組，開放下載並持續維護。' }
+    ],
+    'en': [
+      { fill: '0%',   title: 'Done · Core Scope & Use-Case Lock', desc: 'Prototype validated against real repetitive pain points—each tool stays laser-focused on one job.' },
+      { fill: '34%',  title: 'In Progress · Edge Cases & Polish', desc: 'Trim unnecessary dependencies, harden error handling and CJK path safety so it runs rock-solid.' },
+      { fill: '68%',  title: 'Next · Clear Docs & Examples', desc: 'Write concise install guides, runnable examples, and gotcha notes so anyone starts in 2 minutes.' },
+      { fill: '100%', title: 'Goal · Open-Source Release', desc: 'Tag a clean release, replace the showcase slot, and keep iterating in public.' }
+    ],
+    'ja': [
+      { fill: '0%',   title: '完了 · コア機能と用途の確定', desc: '日々の反復作業に対してプロトタイプを検証し、1ツール1課題に絞って設計。' },
+      { fill: '34%',  title: '進行中 · コード磨きと例外対策', desc: '不要な依存を外し、日本語・中国語パスやエラー処理を整えて安定動作させる。' },
+      { fill: '68%',  title: '予定 · ドキュメントと手順整備', desc: '導入方法・実行例・つまずき対策をまとめ、READMEを見てすぐ使える状態に。' },
+      { fill: '100%', title: '目標 · OSS公開とサイト掲載', desc: 'リリースとリポジトリを整えて本サイトへ正式掲載し、継続メンテナンス。' }
+    ]
+  };
+
+  function renderPipeline(idx, animate) {
+    activePipelineIdx = idx;
+    var stages = PIPELINE_I18N[getLang()] || PIPELINE_I18N['zh-CN'];
+    var data = stages[idx] || stages[0];
+    pipelineNodes.forEach(function (n, i) {
+      n.classList.toggle('done', i < idx);
+      n.classList.toggle('active', i === idx);
+      n.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      var icon = n.querySelector('.node-dot i');
+      if (icon) { icon.textContent = i < idx ? '✓' : String(i + 1); }
+    });
+    if (pipelineFill) { pipelineFill.style.width = data.fill; }
+    if (pipelineCounter) { pipelineCounter.textContent = t('pulse.pipeStep', { n: idx + 1 }); }
+    if (!pipelineDetail) { return; }
+
+    var applyText = function () {
+      var titleEl = pipelineDetail.querySelector('.pipeline-detail-title');
+      var descEl = pipelineDetail.querySelector('.pipeline-detail-desc');
+      if (titleEl) { titleEl.textContent = data.title; }
+      if (descEl) { descEl.textContent = data.desc; }
+    };
+    if (animate) {
+      pipelineDetail.classList.add('swapping');
+      window.setTimeout(function () {
+        applyText();
+        pipelineDetail.classList.remove('swapping');
+      }, 140);
+    } else {
+      applyText();
     }
-  ];
+  }
 
   pipelineNodes.forEach(function (node) {
     node.addEventListener('click', function () {
-      var idx = parseInt(node.getAttribute('data-stage'), 10) || 0;
-      var data = pipelineStages[idx];
-      if (!data) { return; }
       sound('click');
-      pipelineNodes.forEach(function (n, i) {
-        n.classList.toggle('done', i < idx);
-        n.classList.toggle('active', i === idx);
-        n.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-        var icon = n.querySelector('.node-dot i');
-        if (icon) { icon.textContent = i < idx ? '✓' : String(i + 1); }
-      });
-      if (pipelineFill) { pipelineFill.style.width = data.fill; }
-      if (pipelineCounter) { pipelineCounter.textContent = data.step; }
-      if (pipelineDetail) {
-        pipelineDetail.classList.add('swapping');
-        window.setTimeout(function () {
-          var t = pipelineDetail.querySelector('.pipeline-detail-title');
-          var d = pipelineDetail.querySelector('.pipeline-detail-desc');
-          if (t) { t.textContent = data.title; }
-          if (d) { d.textContent = data.desc; }
-          pipelineDetail.classList.remove('swapping');
-        }, 150);
-      }
+      renderPipeline(parseInt(node.getAttribute('data-stage'), 10) || 0, true);
     });
   });
 
-  /* ── 9. GitHub 实时公开动态流（15 分钟本地缓存 + 离线/限流兜底） ── */
+  /* ── 8. GitHub 实时公开动态流（15 分钟缓存 + 离线兜底 + 多语言时间） ── */
   var GH_USER = 'JuanShogan';
   var GH_CACHE_KEY = 'toolbox_gh_pulse_v1';
   var GH_CACHE_TTL = 15 * 60 * 1000;
@@ -264,68 +320,84 @@
   var ghEventsList = document.getElementById('ghEventsList');
   var ghHeatmap = document.getElementById('ghHeatmap');
   var ghRefreshBtn = document.getElementById('ghRefreshBtn');
+  var lastGhPayload = null;
 
   var LANG_COLORS = {
-    Python: '#3572A5',
-    JavaScript: '#f1e05a',
-    HTML: '#e34c26',
-    CSS: '#563d7c',
-    TypeScript: '#3178c6',
-    Shell: '#89e051'
+    Python: '#3572A5', JavaScript: '#f1e05a', HTML: '#e34c26',
+    CSS: '#563d7c', TypeScript: '#3178c6', Shell: '#89e051'
   };
 
-  var FALLBACK_GH = {
-    live: false,
-    repos: [
-      {
-        name: 'cn-lab-report',
-        html_url: 'https://github.com/JuanShogan/cn-lab-report',
-        description: '中文实验报告技能与零依赖 Word/OMML 排版工具集：只填模板 / 去 AI 味 / 公式编辑器 / 多语言代码块 / 三线表',
-        language: 'Python',
-        stargazers_count: 1,
-        pushed_at: new Date().toISOString()
+  function getFallbackGh() {
+    var lang = getLang();
+    var copy = {
+      'zh-CN': {
+        r1: '中文实验报告技能与零依赖 Word/OMML 排版工具集：只填模板 / 去 AI 味 / 公式编辑器 / 多语言代码块 / 三线表',
+        r2: '个人开源工具展示站与在线迷你工作台，纯静态零构建，支持四语切换与多套氛围皮肤',
+        e1: '新增简体/繁体/英文/日文多语言切换与本地化 AI 味检测词库',
+        e2: '升级交互工作台、Before/After 拖拽对比、命令面板与机械音效',
+        e3: 'v2.0.0：新增多语言高亮、LaTeX 直转原生 OMML 与 inspect/check CLI'
       },
-      {
-        name: 'tools-showcase',
-        html_url: 'https://github.com/JuanShogan/tools-showcase',
-        description: '个人开源工具展示站与在线迷你工作台，纯静态零构建，托管于 Cloudflare Pages',
-        language: 'JavaScript',
-        stargazers_count: 1,
-        pushed_at: new Date().toISOString()
+      'zh-TW': {
+        r1: '中文實驗報告技能與零依賴 Word/OMML 排版工具集：只填範本 / 去 AI 味 / 公式編輯器 / 多語言程式碼區塊 / 三線表',
+        r2: '個人開源工具展示站與線上迷你工作台，純靜態零建置，支援四語切換與多套氛圍皮膚',
+        e1: '新增簡體／繁體／英文／日文多語言切換與在地化 AI 味詞庫',
+        e2: '升級互動工作台、Before/After 拖曳對比、命令面板與機械音效',
+        e3: 'v2.0.0：新增多語言著色、LaTeX 直轉原生 OMML 與 inspect/check CLI'
+      },
+      'en': {
+        r1: 'Chinese lab-report skill & zero-dep Word/OMML toolkit: template-safe filling, de-AI prose, native equations, multi-lang code & three-line tables',
+        r2: 'Personal open-source showcase & live browser workbench — pure static craft with 4 languages and 3 themes',
+        e1: 'Add 4-language i18n switcher (ZH/TW/EN/JA) with localized workbench detectors',
+        e2: 'Launch interactive mini workbench, Before/After drag curtain, ⌘K palette & tactile sound',
+        e3: 'v2.0.0: Multi-language highlighting, pure-Python LaTeX→OMML & inspect/check CLI'
+      },
+      'ja': {
+        r1: '実験レポート向けスキル＆依存最小限 Word/OMML ツール集：テンプレ保護・脱AI文体・ネイティブ数式・三線表',
+        r2: '個人のOSS作品展示＆ブラウザ内ミニ作業台（4言語切替・3テーマ・ビルド不要）',
+        e1: '4言語切替（簡体字・繁体字・英語・日本語）と多言語AI文体チェックを追加',
+        e2: 'ミニ作業台、Before/After 比較カーテン、⌘K パレット、メカニカル効果音を実装',
+        e3: 'v2.0.0：多言語ハイライト、LaTeX→OMML 変換、inspect/check CLI を追加'
       }
-    ],
-    events: [
-      {
-        repo: 'JuanShogan/tools-showcase',
-        url: 'https://github.com/JuanShogan/tools-showcase',
-        msg: '升级交互工作台、Before/After 拖拽对比、命令面板与机械音效',
-        date: new Date().toISOString()
-      },
-      {
-        repo: 'JuanShogan/cn-lab-report',
-        url: 'https://github.com/JuanShogan/cn-lab-report',
-        msg: 'v2.0.0：新增多语言高亮、LaTeX 直转原生 OMML 与 inspect/check CLI',
-        date: new Date(Date.now() - 2 * 86400000).toISOString()
-      },
-      {
-        repo: 'JuanShogan/tools-showcase',
-        url: 'https://github.com/JuanShogan/tools-showcase',
-        msg: '前端视觉与交互动画升级（自适应明暗导航、流水线与详情弹窗）',
-        date: new Date(Date.now() - 4 * 86400000).toISOString()
-      }
-    ]
-  };
+    }[lang] || {};
+
+    return {
+      live: false,
+      repos: [
+        {
+          name: 'cn-lab-report',
+          html_url: 'https://github.com/JuanShogan/cn-lab-report',
+          description: copy.r1,
+          language: 'Python',
+          stargazers_count: 1,
+          pushed_at: new Date().toISOString()
+        },
+        {
+          name: 'tools-showcase',
+          html_url: 'https://github.com/JuanShogan/tools-showcase',
+          description: copy.r2,
+          language: 'JavaScript',
+          stargazers_count: 1,
+          pushed_at: new Date().toISOString()
+        }
+      ],
+      events: [
+        { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e1, date: new Date().toISOString() },
+        { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e2, date: new Date(Date.now() - 86400000).toISOString() },
+        { repo: 'JuanShogan/cn-lab-report',  url: 'https://github.com/JuanShogan/cn-lab-report',  msg: copy.e3, date: new Date(Date.now() - 3 * 86400000).toISOString() }
+      ]
+    };
+  }
 
   function relativeTime(iso) {
     var ts = Date.parse(iso);
-    if (!ts) { return '近期'; }
+    if (!ts) { return t('time.recent'); }
     var diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (diffSec < 60) { return '刚刚'; }
-    if (diffSec < 3600) { return Math.floor(diffSec / 60) + ' 分钟前'; }
-    if (diffSec < 86400) { return Math.floor(diffSec / 3600) + ' 小时前'; }
+    if (diffSec < 60) { return t('time.justNow'); }
+    if (diffSec < 3600) { return t('time.minAgo', { n: Math.floor(diffSec / 60) }); }
+    if (diffSec < 86400) { return t('time.hourAgo', { n: Math.floor(diffSec / 3600) }); }
     var days = Math.floor(diffSec / 86400);
-    if (days < 30) { return days + ' 天前'; }
-    return Math.floor(days / 30) + ' 个月前';
+    if (days < 30) { return t('time.dayAgo', { n: days }); }
+    return t('time.monthAgo', { n: Math.floor(days / 30) });
   }
 
   function renderHeatmap(events) {
@@ -336,24 +408,20 @@
       var ts = Date.parse(ev.date);
       if (!ts) { return; }
       var dayAgo = Math.floor((now - ts) / 86400000);
-      if (dayAgo >= 0 && dayAgo < 28) {
-        counts[27 - dayAgo] += 1;
-      }
+      if (dayAgo >= 0 && dayAgo < 28) { counts[27 - dayAgo] += 1; }
     });
-    // 如果 API 事件稀少，用轻度节奏点缀视觉而非死黑
-    var hasAny = counts.some(function (c) { return c > 0; });
-    if (!hasAny) { counts[27] = 2; counts[24] = 1; counts[20] = 1; }
+    if (!counts.some(function (c) { return c > 0; })) { counts[27] = 2; counts[24] = 1; counts[20] = 1; }
     ghHeatmap.innerHTML = counts.map(function (c) {
-      var lvl = c === 0 ? 0 : (c === 1 ? 1 : (c === 2 ? 2 : 3));
-      return '<i data-lvl="' + lvl + '"></i>';
+      return '<i data-lvl="' + (c === 0 ? 0 : (c === 1 ? 1 : (c === 2 ? 2 : 3))) + '"></i>';
     }).join('');
   }
 
   function renderGithubPulse(payload) {
+    lastGhPayload = payload;
     if (ghStatusBadge) {
       ghStatusBadge.textContent = payload.live
-        ? '已实时同步 @' + GH_USER + ' · GitHub 公开动态'
-        : '@' + GH_USER + ' · 本地工坊快照（离线或接口限流自动兜底）';
+        ? t('pulse.live', { user: GH_USER })
+        : t('pulse.snapshot', { user: GH_USER });
     }
     if (ghReposGrid) {
       ghReposGrid.innerHTML = payload.repos.slice(0, 4).map(function (r) {
@@ -365,7 +433,7 @@
               '<strong>' + escapeHtml(r.name) + '</strong>' +
               '<span class="gh-repo-time">' + escapeHtml(relativeTime(r.pushed_at)) + '</span>' +
             '</div>' +
-            '<p>' + escapeHtml(r.description || '持续整理打磨中的开源工具仓库。') + '</p>' +
+            '<p>' + escapeHtml(r.description || '') + '</p>' +
             '<div class="gh-repo-meta">' +
               '<span><i style="background:' + dot + '"></i>' + escapeHtml(lang) + '</span>' +
               '<span>★ ' + (r.stargazers_count || 0) + '</span>' +
@@ -405,8 +473,7 @@
       } catch (_) {}
     }
 
-    // 先渲染兜底数据避免空白闪烁，再异步尝试拉取真实 GitHub 公开动态
-    renderGithubPulse(FALLBACK_GH);
+    renderGithubPulse(getFallbackGh());
     if (!global.fetch) { return; }
 
     var headers = { Accept: 'application/vnd.github+json' };
@@ -420,53 +487,25 @@
       var repos = Array.isArray(results[0]) ? results[0] : [];
       var rawEvents = Array.isArray(results[1]) ? results[1] : [];
       if (!repos.length) { return; }
-
       var events = [];
       rawEvents.forEach(function (ev) {
         var repoName = ev.repo ? ev.repo.name : GH_USER;
         var repoUrl = 'https://github.com/' + repoName;
         if (ev.type === 'PushEvent' && ev.payload && Array.isArray(ev.payload.commits) && ev.payload.commits.length) {
           var headCommit = ev.payload.commits[ev.payload.commits.length - 1];
-          events.push({
-            repo: repoName,
-            url: repoUrl,
-            msg: (headCommit.message || '').split('\n')[0],
-            date: ev.created_at
-          });
+          events.push({ repo: repoName, url: repoUrl, msg: (headCommit.message || '').split('\n')[0], date: ev.created_at });
         } else if (ev.type === 'CreateEvent') {
-          events.push({
-            repo: repoName,
-            url: repoUrl,
-            msg: '新建 ' + (ev.payload && ev.payload.ref_type ? ev.payload.ref_type : '仓库'),
-            date: ev.created_at
-          });
+          events.push({ repo: repoName, url: repoUrl, msg: 'Create ' + (ev.payload && ev.payload.ref_type ? ev.payload.ref_type : 'repo'), date: ev.created_at });
         } else if (ev.type === 'ReleaseEvent') {
-          events.push({
-            repo: repoName,
-            url: repoUrl,
-            msg: '发布新版本 ' + (ev.payload && ev.payload.release ? ev.payload.release.tag_name : ''),
-            date: ev.created_at
-          });
+          events.push({ repo: repoName, url: repoUrl, msg: 'Release ' + (ev.payload && ev.payload.release ? ev.payload.release.tag_name : ''), date: ev.created_at });
         }
       });
-
-      var liveData = {
-        live: true,
-        repos: repos,
-        events: events.length ? events : FALLBACK_GH.events
-      };
+      var liveData = { live: true, repos: repos, events: events.length ? events : getFallbackGh().events };
       renderGithubPulse(liveData);
-      try {
-        localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: liveData }));
-      } catch (_) {}
-      if (forceRefresh) {
-        sound('success');
-        showToast('GitHub 公开动态已刷新');
-      }
+      try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: liveData })); } catch (_) {}
+      if (forceRefresh) { sound('success'); showToast(t('toast.ghOk')); }
     }).catch(function () {
-      if (forceRefresh) {
-        showToast('GitHub 接口暂时限流或离线，已展示本地快照');
-      }
+      if (forceRefresh) { showToast(t('toast.ghFail')); }
     });
   }
 
@@ -476,9 +515,8 @@
       fetchGithubPulse(true);
     });
   }
-  fetchGithubPulse(false);
 
-  /* ── 10. 作品位详情毛玻璃弹窗 ── */
+  /* ── 9. 作品位详情毛玻璃弹窗（多语言） ── */
   var tileModal = document.getElementById('tileModal');
   var modalClose = document.getElementById('modalClose');
   var modalDone = document.getElementById('modalDone');
@@ -490,68 +528,184 @@
   var modalChecklist = document.getElementById('modalChecklist');
   var modalPrimaryBtn = document.getElementById('modalPrimaryBtn');
   var modalPrimaryText = document.getElementById('modalPrimaryText');
+  var activeModalIdx = null;
 
-  var tileMeta = [
-    {
-      badge: '已上线 · v2.0.0',
-      title: 'cn-lab-report',
-      percent: 100,
-      url: 'https://github.com/JuanShogan/cn-lab-report',
-      cta: '前往 cn-lab-report 仓库',
-      desc: '中文实验/上机报告写作技能与零依赖 Word 工具集。支持 Antigravity、Claude Code、Codex、DSH 及纯对话提示词，内置模板 inspect 与六条红线 check 体检。',
-      tasks: [
-        { state: 'done', text: '零依赖 LaTeX → Word 原生 OMML 公式编辑器对象' },
-        { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多语言高亮代码块' },
-        { state: 'done', text: '表格式模板单元格尾段防损坏 + 17 项回归测试全绿' }
-      ]
-    },
-    {
-      badge: '开发中 · 02',
-      title: '作品位 02（音视频轻量工具）',
-      percent: 60,
-      url: 'https://github.com/JuanShogan',
-      cta: '去 GitHub 关注动态',
-      desc: '围绕 yt-dlp 与 ffmpeg 的轻量图形化封装，主打单文件低占用、中文文件名安全处理和一键压体积。',
-      tasks: [
-        { state: 'done', text: '核心下载与转码链路在本地跑通' },
-        { state: 'doing', text: '排查异常文件名与中文路径边界' },
-        { state: 'todo', text: '补充图文上手指南与打包发布' }
-      ]
-    },
-    {
-      badge: '开发中 · 03',
-      title: '作品位 03（桌面轻量提醒器）',
-      percent: 50,
-      url: 'https://github.com/JuanShogan',
-      cta: '去 GitHub 关注动态',
-      desc: '低内存占用、零打扰的托盘状态监测与提醒工具，目标是做一件自己愿意长期常驻后台的小软件。',
-      tasks: [
-        { state: 'done', text: '基础轮询与系统原生通知验证' },
-        { state: 'doing', text: '打磨配置界面与静默免打扰规则' },
-        { state: 'todo', text: '完成多 DPI 分辨率实机测试' }
-      ]
-    },
-    {
-      badge: '开发中 · 04',
-      title: '作品位 04（快捷指令启动器）',
-      percent: 78,
-      url: 'https://github.com/JuanShogan',
-      cta: '去 GitHub 关注动态',
-      desc: '把日常重复命令、脚本与路径收进快捷键面板，功能本体已基本完成，正在完善默认配置与文档。',
-      tasks: [
-        { state: 'done', text: '核心快捷键与模糊匹配链路完成' },
-        { state: 'done', text: '完成常见异常场景自检' },
-        { state: 'doing', text: '整理使用文档与开箱预设' }
-      ]
-    }
-  ];
+  var TILE_META_I18N = {
+    'zh-CN': [
+      {
+        badge: '已上线 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 仓库',
+        desc: '中文实验/上机报告写作技能与零依赖 Word 工具集。支持 Antigravity、Claude Code、Codex、DSH 及纯对话提示词，内置模板 inspect 与六条红线 check 体检。',
+        tasks: [
+          { state: 'done', text: '零依赖 LaTeX → Word 原生 OMML 公式编辑器对象' },
+          { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多语言高亮代码块' },
+          { state: 'done', text: '表格式模板单元格尾段防损坏 + 17 项回归测试全绿' }
+        ]
+      },
+      {
+        badge: '开发中 · 02', title: '作品位 02（音视频轻量工具）', percent: 60,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
+        desc: '围绕 yt-dlp 与 ffmpeg 的轻量图形化封装，主打单文件低占用、中文文件名安全处理和一键压体积。',
+        tasks: [
+          { state: 'done', text: '核心下载与转码链路在本地跑通' },
+          { state: 'doing', text: '排查异常文件名与中文路径边界' },
+          { state: 'todo', text: '补充图文上手指南与打包发布' }
+        ]
+      },
+      {
+        badge: '开发中 · 03', title: '作品位 03（桌面轻量提醒器）', percent: 50,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
+        desc: '低内存占用、零打扰的托盘状态监测与提醒工具，目标是做一件自己愿意长期常驻后台的小软件。',
+        tasks: [
+          { state: 'done', text: '基础轮询与系统原生通知验证' },
+          { state: 'doing', text: '打磨配置界面与静默免打扰规则' },
+          { state: 'todo', text: '完成多 DPI 分辨率实机测试' }
+        ]
+      },
+      {
+        badge: '开发中 · 04', title: '作品位 04（快捷指令启动器）', percent: 78,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
+        desc: '把日常重复命令、脚本与路径收进快捷键面板，功能本体已基本完成，正在完善默认配置与文档。',
+        tasks: [
+          { state: 'done', text: '核心快捷键与模糊匹配链路完成' },
+          { state: 'done', text: '完成常见异常场景自检' },
+          { state: 'doing', text: '整理使用文档与开箱预设' }
+        ]
+      }
+    ],
+    'zh-TW': [
+      {
+        badge: '已上線 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 倉庫',
+        desc: '中文實驗／上機報告寫作技能與零依賴 Word 工具集。支援 Antigravity、Claude Code、Codex、DSH 及純對話提示詞，內建範本 inspect 與六條紅線 check 體檢。',
+        tasks: [
+          { state: 'done', text: '零依賴 LaTeX → Word 原生 OMML 公式編輯器物件' },
+          { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多語言高亮程式碼區塊' },
+          { state: 'done', text: '表格式範本儲存格尾段防損壞 + 17 項回歸測試全綠' }
+        ]
+      },
+      {
+        badge: '開發中 · 02', title: '作品位 02（影音輕量工具）', percent: 60,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
+        desc: '圍繞 yt-dlp 與 ffmpeg 的輕量圖形化封裝，主打單檔低佔用、中文檔名安全處理與一鍵壓體積。',
+        tasks: [
+          { state: 'done', text: '核心下載與轉檔鏈路已於本機跑通' },
+          { state: 'doing', text: '排查異常檔名與中文路徑邊界' },
+          { state: 'todo', text: '補充圖文上手指南與打包發布' }
+        ]
+      },
+      {
+        badge: '開發中 · 03', title: '作品位 03（桌面輕量提醒器）', percent: 50,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
+        desc: '低記憶體佔用、零打擾的系統匣狀態監測與提醒工具，目標是做一件自己願意長期常駐背景的小軟體。',
+        tasks: [
+          { state: 'done', text: '基礎輪詢與系統原生通知驗證' },
+          { state: 'doing', text: '打磨設定介面與靜默免打擾規則' },
+          { state: 'todo', text: '完成多 DPI 解析度實機測試' }
+        ]
+      },
+      {
+        badge: '開發中 · 04', title: '作品位 04（快捷指令啟動器）', percent: 78,
+        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
+        desc: '把日常重複指令、腳本與路徑收進快捷鍵面板，功能本體已基本完成，正在完善預設配置與文件。',
+        tasks: [
+          { state: 'done', text: '核心快捷鍵與模糊比對鏈路完成' },
+          { state: 'done', text: '完成常見異常場景自檢' },
+          { state: 'doing', text: '整理使用文件與開箱預設' }
+        ]
+      }
+    ],
+    'en': [
+      {
+        badge: 'Live · v2.0.0', title: 'cn-lab-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'Open cn-lab-report Repo',
+        desc: 'Agent skill & zero-dep Python Word toolkit for Chinese lab reports. Works with Antigravity, Claude Code, Codex, DSH, or plain chat prompts, complete with inspect & check CLI.',
+        tasks: [
+          { state: 'done', text: 'Zero-dep LaTeX → native editable Word OMML equations' },
+          { state: 'done', text: 'Multi-language syntax highlighting (Python 3.12+, C/C++, Java, SQL)' },
+          { state: 'done', text: 'Table-cell corruption guard + 17 automated pytest checks passing' }
+        ]
+      },
+      {
+        badge: 'WIP · 02', title: 'Slot 02 (Lightweight Media Helper)', percent: 60,
+        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
+        desc: 'Clean desktop wrapper over yt-dlp and ffmpeg focused on compact size, safe filenames, and one-click shrinking.',
+        tasks: [
+          { state: 'done', text: 'Core download & transcode pipeline running locally' },
+          { state: 'doing', text: 'Hardening special-character filenames & edge paths' },
+          { state: 'todo', text: 'Write quick-start guide & package release' }
+        ]
+      },
+      {
+        badge: 'WIP · 03', title: 'Slot 03 (Quiet Tray Notifier)', percent: 50,
+        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
+        desc: 'Low-RAM, zero-nag system tray monitor designed to stay quietly open in the background all day.',
+        tasks: [
+          { state: 'done', text: 'Background polling & native OS toast verified' },
+          { state: 'doing', text: 'Polishing settings panel & quiet-hours rules' },
+          { state: 'todo', text: 'Multi-DPI display testing on Windows' }
+        ]
+      },
+      {
+        badge: 'WIP · 04', title: 'Slot 04 (Hotkey Script Launcher)', percent: 78,
+        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
+        desc: 'Keep repetitive commands, scripts, and folders behind one fast keyboard shortcut. Core is done; polishing docs.',
+        tasks: [
+          { state: 'done', text: 'Global hotkey & fuzzy command matching finished' },
+          { state: 'done', text: 'Error-handling self-checks completed' },
+          { state: 'doing', text: 'Writing docs and starter presets' }
+        ]
+      }
+    ],
+    'ja': [
+      {
+        badge: '公開中 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'GitHub リポジトリへ',
+        desc: '実験レポート向けの Agent スキル＆Word ツール集。Antigravity・Claude Code・Codex・DSH に対応し、inspect / check CLI を内蔵。',
+        tasks: [
+          { state: 'done', text: '外部ツール不要の LaTeX → Word ネイティブ OMML 数式変換' },
+          { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多言語シンタックス着色' },
+          { state: 'done', text: '表セル破損ガード＋17件の自動テスト全通過' }
+        ]
+      },
+      {
+        badge: '開発中 · 02', title: '作品枠 02（軽量メディアツール）', percent: 60,
+        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
+        desc: 'yt-dlp と ffmpeg をシンプルに包んだ軽量GUI。安全なファイル名処理とワンクリック圧縮が目標。',
+        tasks: [
+          { state: 'done', text: '主要な取得・変換フローの動作確認完了' },
+          { state: 'doing', text: '特殊ファイル名・日本語パスの例外対策' },
+          { state: 'todo', text: '手順書とリリースパッケージ整備' }
+        ]
+      },
+      {
+        badge: '開発中 · 03', title: '作品枠 03（軽量トレイ通知ツール）', percent: 50,
+        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
+        desc: '省メモリで邪魔にならない常駐ステータス監視ツール。毎日起動したくなる心地よさを目指して調整中。',
+        tasks: [
+          { state: 'done', text: '定期監視と OS ネイティブ通知の検証完了' },
+          { state: 'doing', text: '設定画面とおやすみモードの調整' },
+          { state: 'todo', text: '高DPI環境での実機検証' }
+        ]
+      },
+      {
+        badge: '開発中 · 04', title: '作品枠 04（ショートカットランチャー）', percent: 78,
+        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
+        desc: 'よく使うコマンドやスクリプトをキー一発で呼び出すランチャー。機能本体は完了し、手順書を執筆中。',
+        tasks: [
+          { state: 'done', text: 'ショートカット起動とあいまい検索を実装' },
+          { state: 'done', text: '主な異常系の自己チェック完了' },
+          { state: 'doing', text: 'ドキュメントと初期プリセット整備' }
+        ]
+      }
+    ]
+  };
 
   var lastTriggerEl = null;
-  function openTileModal(idx, triggerEl) {
-    var item = tileMeta[idx];
-    if (!item || !tileModal) { return; }
-    sound('pop');
-    lastTriggerEl = triggerEl || null;
+  function populateTileModal(idx, animateBar) {
+    var list = TILE_META_I18N[getLang()] || TILE_META_I18N['zh-CN'];
+    var item = list[idx];
+    if (!item) { return; }
     if (modalBadge) { modalBadge.textContent = item.badge; }
     if (modalTitle) { modalTitle.textContent = item.title; }
     if (modalDesc) { modalDesc.textContent = item.desc; }
@@ -559,19 +713,31 @@
     if (modalPrimaryBtn) { modalPrimaryBtn.href = item.url; }
     if (modalPrimaryText) { modalPrimaryText.textContent = item.cta; }
     if (modalProgressFill) {
-      modalProgressFill.style.width = '0%';
-      window.requestAnimationFrame(function () {
+      if (animateBar) {
+        modalProgressFill.style.width = '0%';
         window.requestAnimationFrame(function () {
-          modalProgressFill.style.width = item.percent + '%';
+          window.requestAnimationFrame(function () {
+            modalProgressFill.style.width = item.percent + '%';
+          });
         });
-      });
+      } else {
+        modalProgressFill.style.width = item.percent + '%';
+      }
     }
     if (modalChecklist) {
-      modalChecklist.innerHTML = item.tasks.map(function (t) {
-        var mark = t.state === 'done' ? '✓' : (t.state === 'doing' ? '•' : '○');
-        return '<li class="' + t.state + '"><i>' + mark + '</i><span>' + escapeHtml(t.text) + '</span></li>';
+      modalChecklist.innerHTML = item.tasks.map(function (tk) {
+        var mark = tk.state === 'done' ? '✓' : (tk.state === 'doing' ? '•' : '○');
+        return '<li class="' + tk.state + '"><i>' + mark + '</i><span>' + escapeHtml(tk.text) + '</span></li>';
       }).join('');
     }
+  }
+
+  function openTileModal(idx, triggerEl) {
+    if (!tileModal) { return; }
+    activeModalIdx = idx;
+    sound('pop');
+    lastTriggerEl = triggerEl || null;
+    populateTileModal(idx, true);
     tileModal.classList.add('open');
     tileModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -580,6 +746,7 @@
 
   function closeTileModal() {
     if (!tileModal || !tileModal.classList.contains('open')) { return; }
+    activeModalIdx = null;
     tileModal.classList.remove('open');
     tileModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
@@ -605,32 +772,83 @@
     });
   }
 
-  /* ── 11. 关于区技术栈胶囊 & 快捷彩蛋按钮 ── */
+  /* ── 10. 关于区技术栈胶囊（多语言解释） ── */
   var chipBtns = Array.prototype.slice.call(document.querySelectorAll('.chips .chip'));
   var chipNote = document.getElementById('chipNote');
+  var activeChipKey = null;
+
+  var CHIP_TIPS = {
+    'zh-CN': {
+      python: '日常自动化脚本、文档处理与效率小工具的主力语言',
+      js: '零依赖浏览器交互、前端工具页与轻量桌面界面',
+      omml: '手拼原生 Word 公式与三线表 XML，彻底告别格式错乱',
+      webview2: '用系统原生 WebView 壳子做出体积极小的 Windows 桌面工具',
+      ytdlp: '多媒体素材抓取与批量下载场景的可靠底层',
+      ffmpeg: '音视频转码、裁剪与自动化批处理瑞士军刀',
+      cf: '全球边缘节点静态托管，git push 即自动部署上线'
+    },
+    'zh-TW': {
+      python: '日常自動化腳本、文件處理與效率小工具的主力語言',
+      js: '零依賴瀏覽器互動、前端工具頁與輕量桌面介面',
+      omml: '手拼原生 Word 公式與三線表 XML，徹底告別格式錯亂',
+      webview2: '用系統原生 WebView 殼子做出體積極小的 Windows 桌面工具',
+      ytdlp: '多媒體素材抓取與批次下載場景的可靠底層',
+      ffmpeg: '影音轉檔、裁剪與自動化批次處理瑞士刀',
+      cf: '全球邊緣節點靜態託管，git push 即自動部署上線'
+    },
+    'en': {
+      python: 'Go-to language for automation scripts, document tools, and quick utilities',
+      js: 'Zero-dependency browser interactivity, live playgrounds, and clean UIs',
+      omml: 'Hand-crafted native Word math & three-line table XML with zero pandoc needed',
+      webview2: 'Tiny Windows desktop shells powered by the built-in OS WebView',
+      ytdlp: 'Battle-tested backbone for media fetching and batch downloads',
+      ffmpeg: 'Swiss-army knife for video compression, GIFs, trimming, and audio extraction',
+      cf: 'Edge-hosted static delivery—every git push deploys live automatically'
+    },
+    'ja': {
+      python: '自動化スクリプトや文書整形、日常ツールの主力言語',
+      js: '依存ゼロのブラウザインタラクションと軽量フロントエンド',
+      omml: 'pandoc不要で Word ネイティブ数式と三線表 XML を直接生成',
+      webview2: 'OS標準の WebView を使った超軽量 Windows デスクトップアプリ',
+      ytdlp: 'メディア取得と一括ダウンロードの頼れる基盤',
+      ffmpeg: '動画圧縮・GIF生成・音声抽出をこなす万能ツール',
+      cf: 'エッジ配信の静的ホスティング。git push するだけで自動公開'
+    }
+  };
+
+  function renderChipNote(animate) {
+    if (!chipNote) { return; }
+    var apply = function () {
+      if (!activeChipKey) {
+        chipNote.textContent = t('about.chipDefault');
+        chipNote.classList.remove('highlight');
+        return;
+      }
+      var btn = chipBtns.filter(function (c) { return c.getAttribute('data-chip') === activeChipKey; })[0];
+      var tips = CHIP_TIPS[getLang()] || CHIP_TIPS['zh-CN'];
+      chipNote.textContent = (btn ? btn.textContent : activeChipKey) + ' — ' + (tips[activeChipKey] || '');
+      chipNote.classList.add('highlight');
+    };
+    if (animate) {
+      chipNote.classList.add('fading');
+      window.setTimeout(function () { apply(); chipNote.classList.remove('fading'); }, 130);
+    } else {
+      apply();
+    }
+  }
 
   chipBtns.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var isSame = chip.classList.contains('active');
-      chipBtns.forEach(function (c) { c.classList.remove('active'); });
+      var key = chip.getAttribute('data-chip');
+      var isSame = activeChipKey === key;
+      activeChipKey = isSame ? null : key;
+      chipBtns.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-chip') === activeChipKey); });
       sound('pop');
-      if (!chipNote) { return; }
-      chipNote.classList.add('fading');
-      window.setTimeout(function () {
-        if (isSame) {
-          chipNote.textContent = '点击上方技术标签，看看我常用它解决什么问题';
-          chipNote.classList.remove('highlight');
-        } else {
-          chip.classList.add('active');
-          chipNote.textContent = chip.textContent + ' — ' + (chip.getAttribute('data-tip') || '');
-          chipNote.classList.add('highlight');
-        }
-        chipNote.classList.remove('fading');
-      }, 140);
+      renderChipNote(true);
     });
   });
 
-  /* ── 12. 趣味彩蛋：催更计数器 / 禅模式全屏时钟 / 卡片失重漂浮 ── */
+  /* ── 11. 彩蛋：催更计数器 / 禅模式时钟 / 失重漂浮（多语言） ── */
   var URGE_KEY = 'toolbox_urge_count';
   function triggerUrge() {
     var cnt = 0;
@@ -638,30 +856,53 @@
     cnt += 1;
     try { localStorage.setItem(URGE_KEY, String(cnt)); } catch (_) {}
     sound('success');
-    var msgs = [
-      '收到第 1 次催更！键盘已经开始冒火星了 ⌨️',
-      '收到第 2 次催更！正在疯狂修最后一个边界 Bug…',
-      '收到第 3 次催更！咖啡已续杯，马上写完文档 ☕',
-      '已经催更 ' + cnt + ' 次啦！欢迎直接去 GitHub 提 Issue 一起折腾 🚀'
-    ];
+    var packs = {
+      'zh-CN': [
+        '收到第 1 次催更！键盘已经开始冒火星了 ⌨️',
+        '收到第 2 次催更！正在疯狂修最后一个边界 Bug…',
+        '收到第 3 次催更！咖啡已续杯，马上写完文档 ☕',
+        '已经催更 ' + cnt + ' 次啦！欢迎直接去 GitHub 提 Issue 一起折腾 🚀'
+      ],
+      'zh-TW': [
+        '收到第 1 次催更！鍵盤已經開始冒火星了 ⌨️',
+        '收到第 2 次催更！正在瘋狂修最後一個邊界 Bug…',
+        '收到第 3 次催更！咖啡已續杯，馬上寫完文件 ☕',
+        '已經催更 ' + cnt + ' 次啦！歡迎直接去 GitHub 開 Issue 一起折騰 🚀'
+      ],
+      'en': [
+        'Nudge #1 received! Keyboard is heating up ⌨️',
+        'Nudge #2 received! Squashing the last edge-case bug…',
+        'Nudge #3 received! Coffee refilled, finishing the docs ☕',
+        'Nudged ' + cnt + ' times! Drop an Issue on GitHub to say hi 🚀'
+      ],
+      'ja': [
+        '1回目の催促を受信！キーボードが熱を帯びてきました ⌨️',
+        '2回目の催促！最後のエッジケースを全力修正中…',
+        '3回目の催促！コーヒーおかわり完了、まもなく文書完成 ☕',
+        cnt + '回目の催促ありがとう！GitHub Issue でも気軽にどうぞ 🚀'
+      ]
+    };
+    var msgs = packs[getLang()] || packs['zh-CN'];
     showToast(msgs[Math.min(cnt - 1, msgs.length - 1)]);
   }
 
   var aboutUrgeBtn = document.getElementById('aboutUrgeBtn');
   if (aboutUrgeBtn) { aboutUrgeBtn.addEventListener('click', triggerUrge); }
 
-  // 禅模式时钟
   var zenOverlay = document.getElementById('zenOverlay');
   var zenTime = document.getElementById('zenTime');
   var zenDate = document.getElementById('zenDate');
   var zenQuote = document.getElementById('zenQuote');
   var zenExit = document.getElementById('zenExit');
   var zenTimer = null;
-  var ZEN_QUOTES = [
-    '少做无意义的重复劳动，把时间留给有意思的事。',
-    '好工具应该安静、克制、拿起来就顺手。',
-    '慢一点打磨边界，胜过急着放出半成品。'
-  ];
+  var zenQuoteIdx = 0;
+
+  var ZEN_QUOTES_I18N = {
+    'zh-CN': ['少做无意义的重复劳动，把时间留给有意思的事。', '好工具应该安静、克制、拿起来就顺手。', '慢一点打磨边界，胜过急着放出半成品。'],
+    'zh-TW': ['少做無意義的重複勞動，把時間留給有意思的事。', '好工具應該安靜、克制、拿起來就順手。', '慢一點打磨邊界，勝過急著放出半成品。'],
+    'en': ['Automate the boring stuff; save your energy for fun things.', 'Great tools stay quiet, restrained, and effortless in hand.', 'Polishing edge cases beats shipping half-baked demos.'],
+    'ja': ['退屈な反復はツールに任せて、面白いことに時間を使おう。', '良いツールは静かで控えめ、手に取った瞬間しっくり来る。', '急いで未完成品を出すより、細部を丁寧に磨く方が気持ちいい。']
+  };
 
   function updateZenClock() {
     var d = new Date();
@@ -670,18 +911,29 @@
       zenTime.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
     if (zenDate) {
-      var days = ['日', '一', '二', '三', '四', '五', '六'];
-      zenDate.textContent = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' +
-        d.getDate() + ' 日 · 星期' + days[d.getDay()];
+      var lang = getLang();
+      if (lang === 'en') {
+        try {
+          zenDate.textContent = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (_) { zenDate.textContent = d.toDateString(); }
+      } else if (lang === 'ja') {
+        var jDays = ['日', '月', '火', '水', '木', '金', '土'];
+        zenDate.textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + jDays[d.getDay()] + '）';
+      } else {
+        var cDays = ['日', '一', '二', '三', '四', '五', '六'];
+        zenDate.textContent = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · 星期' + cDays[d.getDay()];
+      }
+    }
+    if (zenQuote) {
+      var list = ZEN_QUOTES_I18N[getLang()] || ZEN_QUOTES_I18N['zh-CN'];
+      zenQuote.textContent = list[zenQuoteIdx % list.length];
     }
   }
 
   function openZenMode() {
     if (!zenOverlay) { return; }
     sound('pop');
-    if (zenQuote) {
-      zenQuote.textContent = ZEN_QUOTES[Math.floor(Math.random() * ZEN_QUOTES.length)];
-    }
+    zenQuoteIdx = Math.floor(Math.random() * 3);
     updateZenClock();
     zenOverlay.classList.add('open');
     zenOverlay.setAttribute('aria-hidden', 'false');
@@ -707,23 +959,19 @@
     });
   }
 
-  // 失重漂浮彩蛋
   var gravityTimer = null;
   function triggerGravity() {
-    if (reduceMotion) {
-      showToast('已检测到系统“减少动态效果”，跳过失重漂浮');
-      return;
-    }
+    if (reduceMotion) { showToast(t('toast.gravitySkip')); return; }
     sound('pop');
     document.body.classList.add('zero-gravity');
-    showToast('失重模式启动 3.5 秒 — 卡片飘起来了 ✦');
+    showToast(t('toast.gravityOn'));
     window.clearTimeout(gravityTimer);
     gravityTimer = window.setTimeout(function () {
       document.body.classList.remove('zero-gravity');
     }, 3500);
   }
 
-  /* ── 13. 全局 ⌘K / Ctrl+K 命令面板 ── */
+  /* ── 12. 全局 ⌘K / Ctrl+K 命令面板（含多语言切换命令） ── */
   var cmdPalette = document.getElementById('cmdPalette');
   var cmdInput = document.getElementById('cmdInput');
   var cmdList = document.getElementById('cmdList');
@@ -736,119 +984,64 @@
     var el = document.getElementById(id);
     if (el) { el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
   }
-
   function jumpToWorkbench(tabKey) {
     if (global.ToolboxWorkbench) { global.ToolboxWorkbench.switchTab(tabKey, false); }
     scrollToId('playground');
   }
 
-  var COMMANDS = [
-    {
-      group: '在线工作台',
-      title: '去 AI 味实时体检器',
-      desc: '检测实验报告里的套话衔接与空洞大词',
-      keywords: 'ai lab report 检测 去味',
-      action: function () { jumpToWorkbench('ai'); }
-    },
-    {
-      group: '在线工作台',
-      title: 'Word 84 字符红线尺',
-      desc: '逐行测算代码半角当量，防止粘进 Word 折行',
-      keywords: 'code width 84 代码 红线 折行',
-      action: function () { jumpToWorkbench('width'); }
-    },
-    {
-      group: '在线工作台',
-      title: 'ffmpeg 常用命令拼装器',
-      desc: '压体积 / 转 GIF / 抽 MP3 / 无损裁剪一键生成',
-      keywords: 'ffmpeg video gif mp3 视频 压缩',
-      action: function () { jumpToWorkbench('ffmpeg'); }
-    },
-    {
-      group: '氛围皮肤',
-      title: '皮肤：午夜极光（默认）',
-      desc: '苹果深空黑 + 冰蓝极光 + 亮色作品画廊',
-      keywords: 'theme dark aurora 皮肤 暗色 默认',
-      action: function () { applyTheme('aurora'); }
-    },
-    {
-      group: '氛围皮肤',
-      title: '皮肤：暖纸墨迹',
-      desc: '温润米白纸张与炭墨排版，像一份排版考究的实验报告',
-      keywords: 'theme light paper 皮肤 亮色 纸张 墨迹',
-      action: function () { applyTheme('paper'); }
-    },
-    {
-      group: '氛围皮肤',
-      title: '皮肤：复古绿屏终端',
-      desc: '经典 CRT 荧光绿极客终端质感',
-      keywords: 'theme terminal green matrix hacker 皮肤 终端 绿屏',
-      action: function () { applyTheme('terminal'); }
-    },
-    {
-      group: '交互与彩蛋',
-      title: '开启 / 关闭机械触感微音效',
-      desc: '原生 Web Audio 合成机械轴轻响与棘轮刻度声',
-      keywords: 'sound audio mute 音效 声音 机械',
-      action: function () {
-        if (global.ToolboxSound) {
-          var on = global.ToolboxSound.toggle();
-          syncSoundUI();
-          showToast(on ? '机械触感音效已开启' : '机械触感音效已静音');
-        }
-      }
-    },
-    {
-      group: '交互与彩蛋',
-      title: '催更作者 (urge)',
-      desc: '给工具箱作者递一杯虚拟冰美式并记录催更次数',
-      keywords: 'urge coffee 催更 咖啡',
-      action: triggerUrge
-    },
-    {
-      group: '交互与彩蛋',
-      title: '进入禅模式全屏时钟 (zen)',
-      desc: '极简 Apple Standby 风格全屏专注时钟',
-      keywords: 'zen clock standby 禅 时钟 专注',
-      action: openZenMode
-    },
-    {
-      group: '交互与彩蛋',
-      title: '触发失重漂浮彩蛋 (gravity)',
-      desc: '让页面上的卡片轻盈漂浮 3.5 秒',
-      keywords: 'gravity float matrix 失重 漂浮 彩蛋',
-      action: triggerGravity
-    },
-    {
-      group: '快速跳转',
-      title: '查看 cn-lab-report 改前/改后对比',
-      desc: '拖动幕帘直观对比实验报告排版前后效果',
-      keywords: 'flagship compare before after 对比 主打',
-      action: function () { scrollToId('flagship'); }
-    },
-    {
-      group: '快速跳转',
-      title: '刷新 GitHub 实时公开动态',
-      desc: '跳到 Build in Public 专区并重新拉取动态',
-      keywords: 'github pulse live 动态 仓库',
-      action: function () { scrollToId('pulse'); fetchGithubPulse(true); }
-    },
-    {
-      group: '快速跳转',
-      title: '访问 @JuanShogan 的 GitHub 主页',
-      desc: '在新标签页打开 github.com/JuanShogan',
-      keywords: 'github open repo 主页',
-      action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); }
-    }
-  ];
+  function buildCommands() {
+    var lang = getLang();
+    var g = {
+      'zh-CN': { wb: '在线工作台', lang: '界面语言', theme: '氛围皮肤', fun: '交互与彩蛋', nav: '快速跳转' },
+      'zh-TW': { wb: '線上工作台', lang: '介面語言', theme: '氛圍皮膚', fun: '互動與彩蛋', nav: '快速跳轉' },
+      'en':    { wb: 'Workbench', lang: 'Language', theme: 'Theme',   fun: 'Toys',       nav: 'Navigate' },
+      'ja':    { wb: '作業台',     lang: '言語',     theme: 'テーマ',  fun: '遊び心',     nav: '移動' }
+    }[lang] || { wb: 'Workbench', lang: 'Language', theme: 'Theme', fun: 'Toys', nav: 'Navigate' };
 
-  var filteredCommands = COMMANDS.slice();
+    return [
+      { group: g.wb, title: t('wb.tab.ai'), desc: t('wb.ai.empty'), keywords: 'ai lab report 检测 去味 文体', action: function () { jumpToWorkbench('ai'); } },
+      { group: g.wb, title: t('wb.tab.width'), desc: t('wb.width.resultHead'), keywords: 'code width 84 代码 红线 折行 ruler 桁', action: function () { jumpToWorkbench('width'); } },
+      { group: g.wb, title: t('wb.tab.ffmpeg'), desc: t('wb.ff.noteCompress'), keywords: 'ffmpeg video gif mp3 视频 压缩', action: function () { jumpToWorkbench('ffmpeg'); } },
+
+      { group: g.lang, title: '语言 / Language: 简体中文', desc: '切换至简体中文界面', keywords: 'lang language zh-cn 简体 中文 chinese', action: function () { switchLanguage('zh-CN'); } },
+      { group: g.lang, title: '語言 / Language: 繁體中文', desc: '切換至繁體中文介面', keywords: 'lang language zh-tw 繁體 繁体 中文 traditional', action: function () { switchLanguage('zh-TW'); } },
+      { group: g.lang, title: 'Language: English', desc: 'Switch interface to English', keywords: 'lang language en english 英文 英语 英語', action: function () { switchLanguage('en'); } },
+      { group: g.lang, title: '言語 / Language: 日本語', desc: '表示言語を日本語に切り替え', keywords: 'lang language ja jp japanese 日文 日语 日本語', action: function () { switchLanguage('ja'); } },
+
+      { group: g.theme, title: t('theme.aurora'), desc: 'Apple Dark + Aurora Glow', keywords: 'theme dark aurora 皮肤 暗色 午夜极光 テーマ', action: function () { applyTheme('aurora'); } },
+      { group: g.theme, title: t('theme.paper'), desc: 'Warm Editorial Paper & Ink', keywords: 'theme light paper 皮肤 暖纸 墨迹 和紙 テーマ', action: function () { applyTheme('paper'); } },
+      { group: g.theme, title: t('theme.terminal'), desc: 'Retro Green CRT Terminal', keywords: 'theme terminal green matrix 皮肤 绿屏 终端 レトロ', action: function () { applyTheme('terminal'); } },
+
+      {
+        group: g.fun,
+        title: t('nav.soundAria'),
+        desc: 'Web Audio API mechanical click & ratchet feedback',
+        keywords: 'sound audio mute 音效 声音 机械 効果音',
+        action: function () {
+          if (global.ToolboxSound) {
+            var on = global.ToolboxSound.toggle();
+            syncSoundUI();
+            showToast(on ? t('toast.soundOn') : t('toast.soundOff'));
+          }
+        }
+      },
+      { group: g.fun, title: t('about.urge'), desc: 'urge / coffee', keywords: 'urge coffee nudge 催更 咖啡 せかす', action: triggerUrge },
+      { group: g.fun, title: t('about.zen'), desc: 'Fullscreen Apple Standby clock', keywords: 'zen clock standby 禅 时钟 专注 時計', action: openZenMode },
+      { group: g.fun, title: 'Zero Gravity (gravity)', desc: 'Float cards for 3.5 seconds', keywords: 'gravity float matrix 失重 漂浮 彩蛋 無重力', action: triggerGravity },
+
+      { group: g.nav, title: 'cn-lab-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
+      { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
+      { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
+    ];
+  }
+
+  var filteredCommands = [];
   var selectedCmdIdx = 0;
 
   function renderCmdList() {
     if (!cmdList) { return; }
     if (!filteredCommands.length) {
-      cmdList.innerHTML = '<li class="cmd-empty">没有匹配到指令，试试输入 theme / ai / ffmpeg / zen</li>';
+      cmdList.innerHTML = '<li class="cmd-empty">' + escapeHtml(t('cmd.empty')) + '</li>';
       return;
     }
     cmdList.innerHTML = filteredCommands.map(function (item, idx) {
@@ -865,22 +1058,20 @@
   }
 
   function filterCommands(q) {
+    var all = buildCommands();
     var kw = (q || '').trim().toLowerCase();
-    if (!kw) {
-      filteredCommands = COMMANDS.slice();
-    } else {
-      filteredCommands = COMMANDS.filter(function (c) {
-        var hay = (c.title + ' ' + c.desc + ' ' + c.keywords + ' ' + c.group).toLowerCase();
-        return hay.indexOf(kw) !== -1;
-      });
-    }
+    filteredCommands = !kw ? all : all.filter(function (c) {
+      return (c.title + ' ' + c.desc + ' ' + c.keywords + ' ' + c.group).toLowerCase().indexOf(kw) !== -1;
+    });
     selectedCmdIdx = 0;
     renderCmdList();
   }
 
   function openCmdPalette() {
     if (!cmdPalette) { return; }
+    setLangMenuOpen(false);
     sound('pop');
+    updateThemeIndicator();
     cmdPalette.classList.add('open');
     cmdPalette.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -915,9 +1106,7 @@
     });
   }
   if (cmdInput) {
-    cmdInput.addEventListener('input', function () {
-      filterCommands(cmdInput.value);
-    });
+    cmdInput.addEventListener('input', function () { filterCommands(cmdInput.value); });
     cmdInput.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -958,13 +1147,14 @@
         openCmdPalette();
       }
     } else if (e.key === 'Escape') {
+      setLangMenuOpen(false);
       closeCmdPalette();
       closeTileModal();
       closeZenMode();
     }
   });
 
-  /* ── 14. 滚动主循环：进度条 / 导航明暗自适应 / 滑动指示器 / 巨字微缩放 / 回顶环 ── */
+  /* ── 13. 滚动主循环 ── */
   var nav = document.getElementById('nav');
   var navLinksBox = document.getElementById('navLinks');
   var navIndicator = document.getElementById('navIndicator');
@@ -987,15 +1177,11 @@
 
   function updateNavIndicator(activeLink) {
     if (!navIndicator || !navLinksBox) { return; }
-    if (!activeLink) {
-      navIndicator.classList.remove('visible');
-      return;
-    }
+    if (!activeLink) { navIndicator.classList.remove('visible'); return; }
     var boxRect = navLinksBox.getBoundingClientRect();
     var linkRect = activeLink.getBoundingClientRect();
-    var x = linkRect.left - boxRect.left;
     navIndicator.style.width = linkRect.width + 'px';
-    navIndicator.style.transform = 'translate3d(' + x.toFixed(1) + 'px, -50%, 0)';
+    navIndicator.style.transform = 'translate3d(' + (linkRect.left - boxRect.left).toFixed(1) + 'px, -50%, 0)';
     navIndicator.classList.add('visible');
   }
 
@@ -1008,10 +1194,7 @@
       var docH = document.documentElement.scrollHeight - window.innerHeight;
       var progress = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
 
-      if (scrollProgress) {
-        scrollProgress.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-      }
-
+      if (scrollProgress) { scrollProgress.style.transform = 'scaleX(' + progress.toFixed(4) + ')'; }
       if (backTop) {
         backTop.classList.toggle('visible', y > 420);
         if (backTopRing) {
@@ -1045,14 +1228,10 @@
         var sec = document.getElementById(link.getAttribute('data-section'));
         if (sec) {
           var r = sec.getBoundingClientRect();
-          if (r.top <= triggerY && r.bottom > 90) {
-            activeLink = link;
-          }
+          if (r.top <= triggerY && r.bottom > 90) { activeLink = link; }
         }
       });
-      navSectionLinks.forEach(function (link) {
-        link.classList.toggle('active', link === activeLink);
-      });
+      navSectionLinks.forEach(function (link) { link.classList.toggle('active', link === activeLink); });
       updateNavIndicator(activeLink);
 
       if (!reduceMotion && scaleTargets.length) {
@@ -1060,10 +1239,8 @@
         scaleTargets.forEach(function (el) {
           if (!el.classList.contains('in')) { return; }
           var rect = el.getBoundingClientRect();
-          var center = rect.top + rect.height / 2;
-          var dist = Math.abs(center - vh / 2) / vh;
-          var scale = Math.max(0.94, 1.03 - dist * 0.14).toFixed(3);
-          el.style.transform = 'scale(' + scale + ')';
+          var dist = Math.abs((rect.top + rect.height / 2) - vh / 2) / vh;
+          el.style.transform = 'scale(' + Math.max(0.94, 1.03 - dist * 0.14).toFixed(3) + ')';
         });
       }
 
@@ -1073,5 +1250,30 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+
+  /* ── 14. 订阅语言变化 + 启动初始化 ── */
+  function syncAllLocalizedModules() {
+    renderPipeline(activePipelineIdx, false);
+    renderChipNote(false);
+    updateThemeIndicator();
+    updateZenClock();
+    if (activeModalIdx !== null) { populateTileModal(activeModalIdx, false); }
+    if (lastGhPayload) {
+      renderGithubPulse(lastGhPayload.live ? lastGhPayload : getFallbackGh());
+    }
+    if (cmdPalette && cmdPalette.classList.contains('open')) {
+      filterCommands(cmdInput ? cmdInput.value : '');
+    }
+    // 语言切换后导航文字宽度变化，立即重测滑动高亮胶囊位置
+    window.requestAnimationFrame(onScroll);
+  }
+
+  if (global.ToolboxI18n) {
+    global.ToolboxI18n.onChange(syncAllLocalizedModules);
+    global.ToolboxI18n.apply();
+  }
+
+  syncAllLocalizedModules();
+  fetchGithubPulse(false);
   onScroll();
 })(window);

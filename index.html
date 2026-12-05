@@ -19,26 +19,48 @@
   <div class="nav-in">
     <a class="nav-brand" href="#top">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span>工具箱</span>
+      <span data-i18n="nav.brand">工具箱</span>
     </a>
 
     <div class="nav-links" id="navLinks">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-      <a href="#playground" data-section="playground">工作台</a>
-      <a href="#flagship" data-section="flagship">主打作品</a>
-      <a href="#works" data-section="works">作品位</a>
-      <a href="#pulse" data-section="pulse">动态</a>
-      <a href="#about" data-section="about">关于</a>
+      <a href="#playground" data-section="playground" data-i18n="nav.playground">工作台</a>
+      <a href="#flagship" data-section="flagship" data-i18n="nav.flagship">主打作品</a>
+      <a href="#works" data-section="works" data-i18n="nav.works">作品位</a>
+      <a href="#pulse" data-section="pulse" data-i18n="nav.pulse">动态</a>
+      <a href="#about" data-section="about" data-i18n="nav.about">关于</a>
     </div>
 
     <div class="nav-utils">
-      <button class="util-btn cmd-pill" id="cmdTrigger" type="button" aria-label="打开命令面板" title="打开命令面板 (Ctrl+K / ⌘K)">
+      <div class="lang-wrap" id="langWrap">
+        <button class="util-btn lang-btn" id="langTrigger" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="nav.langAria" aria-label="切换界面语言">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <span id="langCurrentShort">简</span>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="menu" aria-hidden="true">
+          <button class="lang-option active" type="button" role="menuitemradio" aria-checked="true" data-lang="zh-CN">
+            <span>简体中文</span><em>ZH</em>
+          </button>
+          <button class="lang-option" type="button" role="menuitemradio" aria-checked="false" data-lang="zh-TW">
+            <span>繁體中文</span><em>TW</em>
+          </button>
+          <button class="lang-option" type="button" role="menuitemradio" aria-checked="false" data-lang="en">
+            <span>English</span><em>EN</em>
+          </button>
+          <button class="lang-option" type="button" role="menuitemradio" aria-checked="false" data-lang="ja">
+            <span>日本語</span><em>JA</em>
+          </button>
+        </div>
+      </div>
+
+      <button class="util-btn cmd-pill" id="cmdTrigger" type="button" data-i18n-aria="nav.cmdAria" aria-label="打开命令面板">
         <span class="util-icon" aria-hidden="true">⌘</span>
         <kbd id="cmdKeyHint">Ctrl K</kbd>
       </button>
-      <button class="util-btn sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="切换机械触感音效" title="开启/关闭机械触感微音效">
+      <button class="util-btn sound-btn" id="soundToggle" type="button" aria-pressed="false" data-i18n-aria="nav.soundAria" aria-label="切换机械触感音效">
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="sound-label">音效</span>
+        <span class="sound-label" data-i18n="nav.sound">音效</span>
       </button>
       <a class="nav-ext" href="https://github.com/JuanShogan" target="_blank" rel="noopener">
         GitHub<span class="ext-arrow" aria-hidden="true">↗</span>
@@ -61,23 +83,23 @@
     <p class="eyebrow reveal">
       <span class="eyebrow-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        我的工具箱 · 已上线 1 件 · 打开即用
+        <span data-i18n="hero.badge">我的工具箱 · 已上线 1 件 · 打开即用</span>
       </span>
     </p>
     <h1 class="hero-title reveal" style="--d:.06s">
-      <span class="line-mask"><span>把电脑</span></span>
-      <span class="line-mask"><span>变得顺手一点。</span></span>
+      <span class="line-mask"><span data-i18n="hero.line1">把电脑</span></span>
+      <span class="line-mask"><span data-i18n="hero.line2">变得顺手一点。</span></span>
     </h1>
-    <p class="lede reveal" style="--d:.14s">
+    <p class="lede reveal" style="--d:.14s" data-i18n-html="hero.lede">
       遇到重复劳动，就写个小工具解决它。<br>
       下面这个迷你工作台现在就能直接用，按 <kbd class="inline-kbd">Ctrl K</kbd> 还有更多彩蛋。
     </p>
     <div class="cta-row reveal" style="--d:.2s">
       <a class="btn-pill magnetic" href="#flagship">
-        <span>看主打作品对比</span>
+        <span data-i18n="hero.ctaPrimary">看主打作品对比</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <button class="link-arrow" id="heroCmdBtn" type="button">打开命令面板</button>
+      <button class="link-arrow" id="heroCmdBtn" type="button" data-i18n="hero.ctaCmd">打开命令面板</button>
     </div>
   </div>
 
@@ -89,13 +111,13 @@
           <span></span><span></span><span></span>
         </div>
         <div class="wb-tabs" role="tablist" aria-label="迷你工具切换">
-          <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="ai">
+          <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="ai" data-i18n="wb.tab.ai">
             去 AI 味体检
           </button>
-          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="width">
+          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="width" data-i18n="wb.tab.width">
             84 字符红线尺
           </button>
-          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="ffmpeg">
+          <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="ffmpeg" data-i18n="wb.tab.ffmpeg">
             ffmpeg 拼装器
           </button>
         </div>
@@ -107,11 +129,11 @@
         <div class="wb-split">
           <div class="wb-pane">
             <div class="wb-pane-head">
-              <span>粘贴实验报告段落</span>
+              <span data-i18n="wb.ai.head">粘贴实验报告段落</span>
               <div class="wb-mini-actions">
-                <button type="button" data-ai-action="bad">反例</button>
-                <button type="button" data-ai-action="good">好范例</button>
-                <button type="button" data-ai-action="clear">清空</button>
+                <button type="button" data-ai-action="bad" data-i18n="wb.ai.btnBad">反例</button>
+                <button type="button" data-ai-action="good" data-i18n="wb.ai.btnGood">好范例</button>
+                <button type="button" data-ai-action="clear" data-i18n="wb.ai.btnClear">清空</button>
               </div>
             </div>
             <textarea class="wb-textarea" id="aiInput" rows="6" spellcheck="false" aria-label="待检测实验报告正文"></textarea>
@@ -119,7 +141,7 @@
 
           <div class="wb-pane wb-result-pane">
             <div class="wb-pane-head">
-              <span>实时体检结果</span>
+              <span data-i18n="wb.ai.resultHead">实时体检结果</span>
               <span class="wb-hit-badge" id="aiHitCount">0 处命中</span>
             </div>
             <div class="ai-meter-row">
@@ -141,9 +163,9 @@
         <div class="wb-split">
           <div class="wb-pane">
             <div class="wb-pane-head">
-              <span>粘贴待放入 Word 的代码</span>
+              <span data-i18n="wb.width.head">粘贴待放入 Word 的代码</span>
               <div class="wb-slider-inline">
-                <label for="codeLimitSlider">行宽红线</label>
+                <label for="codeLimitSlider" data-i18n="wb.width.limitLabel">行宽红线</label>
                 <input id="codeLimitSlider" type="range" min="60" max="100" value="84">
                 <span id="codeLimitVal">84 单位</span>
               </div>
@@ -153,7 +175,7 @@
 
           <div class="wb-pane wb-result-pane">
             <div class="wb-pane-head">
-              <span>逐行半角当量测算（汉字=2 / Tab=4）</span>
+              <span data-i18n="wb.width.resultHead">逐行半角当量测算（汉字=2 / Tab=4）</span>
               <span class="wb-summary-badge" id="codeRulerSummary" data-state="ok">就绪</span>
             </div>
             <div class="code-ruler-out" id="codeRulerOut" aria-live="polite"></div>
@@ -166,24 +188,24 @@
         <div class="ff-layout">
           <div class="ff-controls">
             <div class="ff-group">
-              <span class="ff-label">常用任务</span>
+              <span class="ff-label" data-i18n="wb.ff.task">常用任务</span>
               <div class="ff-pills">
-                <button type="button" class="ff-preset active" data-ff="compress">压小体积</button>
-                <button type="button" class="ff-preset" data-ff="gif">高质量 GIF</button>
-                <button type="button" class="ff-preset" data-ff="audio">提取 MP3</button>
-                <button type="button" class="ff-preset" data-ff="trim">无损裁剪</button>
+                <button type="button" class="ff-preset active" data-ff="compress" data-i18n="wb.ff.compress">压小体积</button>
+                <button type="button" class="ff-preset" data-ff="gif" data-i18n="wb.ff.gif">高质量 GIF</button>
+                <button type="button" class="ff-preset" data-ff="audio" data-i18n="wb.ff.audio">提取 MP3</button>
+                <button type="button" class="ff-preset" data-ff="trim" data-i18n="wb.ff.trim">无损裁剪</button>
               </div>
             </div>
 
             <div class="ff-row-2">
               <div class="ff-group">
-                <label class="ff-label" for="ffInputName">输入文件名</label>
+                <label class="ff-label" for="ffInputName" data-i18n="wb.ff.input">输入文件名</label>
                 <input class="ff-input" id="ffInputName" type="text" value="demo.mp4" spellcheck="false">
               </div>
               <div class="ff-group">
-                <span class="ff-label">分辨率缩放</span>
+                <span class="ff-label" data-i18n="wb.ff.scale">分辨率缩放</span>
                 <div class="ff-pills">
-                  <button type="button" class="ff-scale active" data-scale="keep">原画</button>
+                  <button type="button" class="ff-scale active" data-scale="keep" data-i18n="wb.ff.scaleKeep">原画</button>
                   <button type="button" class="ff-scale" data-scale="1080">1080p</button>
                   <button type="button" class="ff-scale" data-scale="720">720p</button>
                 </div>
@@ -201,8 +223,8 @@
 
           <div class="ff-output-box">
             <div class="ff-out-head">
-              <span>生成的终端命令</span>
-              <button type="button" class="ff-copy" id="ffCopyBtn">复制命令</button>
+              <span data-i18n="wb.ff.outHead">生成的终端命令</span>
+              <button type="button" class="ff-copy" id="ffCopyBtn" data-i18n="wb.ff.copy">复制命令</button>
             </div>
             <pre class="ff-code"><code id="ffOutput"></code></pre>
             <p class="ff-note" id="ffNote"></p>
@@ -211,8 +233,8 @@
       </div>
 
       <div class="wb-foot">
-        <span>全部逻辑在浏览器本地运行，不上传任何文字或代码</span>
-        <a class="wb-foot-link" href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">
+        <span data-i18n="wb.footNote">全部逻辑在浏览器本地运行，不上传任何文字或代码</span>
+        <a class="wb-foot-link" href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener" data-i18n="wb.footLink">
           了解 cn-lab-report 完整版 ↗
         </a>
       </div>
@@ -223,30 +245,30 @@
 <!-- ═══════════ 主打作品：cn-lab-report + Before/After 拖拽幕帘 ═══════════ -->
 <section class="spotlight" id="flagship" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal">主打已上线 · v2.0.0</p>
+    <p class="eyebrow reveal" data-i18n="flag.eyebrow">主打已上线 · v2.0.0</p>
     <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>cn-lab-report</h2>
-    <p class="tagline reveal" style="--d:.1s">只填模板，去掉 AI 味，把 Word 排版做对。</p>
-    <p class="body-text reveal" style="--d:.14s">
+    <p class="tagline reveal" style="--d:.1s" data-i18n="flag.tagline">只填模板，去掉 AI 味，把 Word 排版做对。</p>
+    <p class="body-text reveal" style="--d:.14s" data-i18n-html="flag.body">
       专为中文实验/上机报告打造的 Agent 技能与零依赖 Word 工具集。<br>
       原生 OMML 公式、多语言语法着色代码块、学术三线表，附带一键 <code class="inline-code">inspect</code> 探模板与 <code class="inline-code">check</code> 体检。
     </p>
     <div class="cta-row reveal" style="--d:.18s">
       <a class="btn-pill magnetic" href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">
-        <span>前往 GitHub 仓库</span>
+        <span data-i18n="flag.ctaRepo">前往 GitHub 仓库</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <a class="link-arrow" href="#works">查看全部作品位</a>
+      <a class="link-arrow" href="#works" data-i18n="flag.ctaWorks">查看全部作品位</a>
     </div>
   </div>
 
   <!-- Before / After 拖拽对比幕帘 -->
   <figure class="shot reveal" style="--d:.22s">
     <div class="compare-toolbar">
-      <span class="compare-hint">左右拖动中线，直观看改前 / 改后差别</span>
+      <span class="compare-hint" data-i18n="flag.compareHint">左右拖动中线，直观看改前 / 改后差别</span>
       <div class="compare-snaps">
-        <button type="button" data-compare-pos="88">看改前</button>
-        <button type="button" class="active" data-compare-pos="50">50% 对比</button>
-        <button type="button" data-compare-pos="12">看改后</button>
+        <button type="button" data-compare-pos="88" data-i18n="flag.snapBefore">看改前</button>
+        <button type="button" class="active" data-compare-pos="50" data-i18n="flag.snapMid">50% 对比</button>
+        <button type="button" data-compare-pos="12" data-i18n="flag.snapAfter">看改后</button>
       </div>
     </div>
 
@@ -254,7 +276,7 @@
       <!-- 底层：改后（cn-lab-report 标准版） -->
       <div class="compare-layer compare-after" aria-label="改后：cn-lab-report 标准版">
         <div class="doc-sheet doc-good">
-          <div class="doc-badge good">改后 · cn-lab-report 标准版</div>
+          <div class="doc-badge good" data-i18n="flag.badgeAfter">改后 · cn-lab-report 标准版</div>
           <p class="doc-sec-title">三、实验结果与分析</p>
           <p class="doc-prose">
             45 条测试样本里 RBF 核错 4 个，准确率 91.11%，支持向量 42 个；比线性核少错 1 个。决策函数见式（1）：
@@ -287,7 +309,7 @@
       <!-- 上层（按 --split 裁切）：改前（翻车原版） -->
       <div class="compare-layer compare-before" aria-label="改前：直接粘贴翻车版">
         <div class="doc-sheet doc-bad">
-          <div class="doc-badge bad">改前 · 直接粘贴翻车版</div>
+          <div class="doc-badge bad" data-i18n="flag.badgeBefore">改前 · 直接粘贴翻车版</div>
           <p class="doc-sec-title">三、三、实验结果与分析</p>
           <p class="doc-prose bad-prose">
             <span class="bad-hi">综上所述</span>，通过本次实验我<span class="bad-hi">深刻认识到</span>了支持向量机的魅力。<span class="bad-hi">首先</span>模型<span class="bad-hi">效果良好</span>，<span class="bad-hi">具有重要意义</span>，公式为 f(x)=sign(w·x+b) 。
@@ -318,26 +340,26 @@
         <span>‹</span><span>›</span>
       </button>
     </div>
-    <figcaption>真实模拟 Word 页面差异：左侧为常见“模板重号 + AI 味 + 假公式 + 贴终端”，右侧为 cn-lab-report 输出</figcaption>
+    <figcaption data-i18n="flag.figcaption">真实模拟 Word 页面差异：左侧为常见“模板重号 + AI 味 + 假公式 + 贴终端”，右侧为 cn-lab-report 输出</figcaption>
   </figure>
 
   <div class="wrap">
     <ul class="specs">
       <li class="spec-card reveal" data-spotlight>
-        <b><span class="count-num" data-target="1">0</span><small>个</small></b>
-        <span>当前已上线</span>
+        <b><span class="count-num" data-target="1">0</span><small data-i18n="flag.spec1Unit">个</small></b>
+        <span data-i18n="flag.spec1Label">当前已上线</span>
       </li>
       <li class="spec-card reveal" style="--d:.07s" data-spotlight>
-        <b><span class="count-num" data-target="3">0</span><small>个</small></b>
-        <span>打磨中作品</span>
+        <b><span class="count-num" data-target="3">0</span><small data-i18n="flag.spec2Unit">个</small></b>
+        <span data-i18n="flag.spec2Label">打磨中作品</span>
       </li>
       <li class="spec-card reveal" style="--d:.14s" data-spotlight>
         <b><span class="count-num" data-target="100">0</span><small>%</small></b>
-        <span>免费开源</span>
+        <span data-i18n="flag.spec3Label">免费开源</span>
       </li>
       <li class="spec-card reveal" style="--d:.21s" data-spotlight>
         <b class="infinity-mark">∞</b>
-        <span>持续更新</span>
+        <span data-i18n="flag.spec4Label">持续更新</span>
       </li>
     </ul>
   </div>
@@ -346,16 +368,16 @@
 <!-- ═══════════ 作品位（亮色区） ═══════════ -->
 <section class="tiles-section" id="works" data-nav-theme="light">
   <div class="wrap">
-    <p class="eyebrow reveal">展示橱窗</p>
-    <h2 class="section-title reveal" style="--d:.04s">作品位。</h2>
-    <p class="section-sub reveal" style="--d:.08s">第一个已经上架，剩下的位置正在一个个填满。</p>
+    <p class="eyebrow reveal" data-i18n="works.eyebrow">展示橱窗</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">作品位。</h2>
+    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">第一个已经上架，剩下的位置正在一个个填满。</p>
   </div>
 
   <div class="wrap">
     <div class="tile-grid">
 
       <!-- 01：已上线作品 cn-lab-report -->
-      <article class="tile tile-shipped reveal" tabindex="0" role="button" aria-label="查看 cn-lab-report 详情" data-spotlight data-tile-id="0">
+      <article class="tile tile-shipped reveal" tabindex="0" role="button" aria-label="cn-lab-report" data-spotlight data-tile-id="0">
         <div class="mock mock-shipped">
           <div class="mock-code" aria-hidden="true">
             <span style="width:76%"></span>
@@ -363,78 +385,78 @@
             <span style="width:62%"></span>
             <span style="width:84%"></span>
           </div>
-          <span class="dev-badge live">已上线 · v2.0</span>
+          <span class="dev-badge live" data-i18n="works.badgeLive">已上线 · v2.0</span>
         </div>
         <div class="tile-top">
           <h3>cn-lab-report</h3>
-          <span class="tile-progress-tag live">已开源</span>
+          <span class="tile-progress-tag live" data-i18n="works.tagOpen">已开源</span>
         </div>
-        <p>中文实验报告技能与 Word 工具集：只填模板、去 AI 味、LaTeX 直转原生 OMML 公式、多语言代码块与一键自动体检。</p>
+        <p data-i18n="works.t0Desc">中文实验报告技能与 Word 工具集：只填模板、去 AI 味、LaTeX 直转原生 OMML 公式、多语言代码块与一键自动体检。</p>
         <div class="tile-foot">
-          <span class="soon live"><i class="soon-dot live"></i>MIT 开源可用</span>
-          <span class="tile-more">查看详情 <i>›</i></span>
+          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
         </div>
       </article>
 
       <!-- 02 -->
-      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="查看作品位 02 详情" data-spotlight data-tile-id="1">
+      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="Slot 02" data-spotlight data-tile-id="1">
         <div class="mock mock-dev mock-preview-player">
           <div class="mock-player" aria-hidden="true">
             <span class="mock-dot"></span>
             <span class="mock-bar"><i style="width:62%"></i></span>
             <span class="mock-pill">HD</span>
           </div>
-          <span class="dev-badge">开发中 · 02</span>
+          <span class="dev-badge" data-i18n="works.t1Badge">开发中 · 02</span>
         </div>
         <div class="tile-top">
-          <h3>作品位 02</h3>
+          <h3 data-i18n="works.t1Title">作品位 02</h3>
           <span class="tile-progress-tag">60%</span>
         </div>
-        <p>音视频轻量处理小工具，围绕 yt-dlp 与 ffmpeg 做顺手封装，正在精简边界异常与安装包体积。</p>
+        <p data-i18n="works.t1Desc">音视频轻量处理小工具，围绕 yt-dlp 与 ffmpeg 做顺手封装，正在精简边界异常与安装包体积。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
+          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
+          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
         </div>
       </article>
 
       <!-- 03 -->
-      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="查看作品位 03 详情" data-spotlight data-tile-id="2">
+      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="Slot 03" data-spotlight data-tile-id="2">
         <div class="mock mock-dev mock-preview-notif">
           <div class="mock-notif" aria-hidden="true">
             <span class="mock-bell">🔔</span>
             <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
           </div>
-          <span class="dev-badge">开发中 · 03</span>
+          <span class="dev-badge" data-i18n="works.t2Badge">开发中 · 03</span>
         </div>
         <div class="tile-top">
-          <h3>作品位 03</h3>
+          <h3 data-i18n="works.t2Title">作品位 03</h3>
           <span class="tile-progress-tag">50%</span>
         </div>
-        <p>常驻托盘的极简桌面状态提醒器。我希望放出来的每个工具都是自己愿意长期开的，所以会慢一点。</p>
+        <p data-i18n="works.t2Desc">常驻托盘的极简桌面状态提醒器。我希望放出来的每个工具都是自己愿意长期开的，所以会慢一点。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
+          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
+          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
         </div>
       </article>
 
       <!-- 04 -->
-      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="查看作品位 04 详情" data-spotlight data-tile-id="3">
+      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="Slot 04" data-spotlight data-tile-id="3">
         <div class="mock mock-dev mock-preview-keys">
           <div class="mock-keys" aria-hidden="true">
             <span>⌘</span>
             <span>K</span>
             <span class="wide">Run</span>
           </div>
-          <span class="dev-badge">开发中 · 04</span>
+          <span class="dev-badge" data-i18n="works.t3Badge">开发中 · 04</span>
         </div>
         <div class="tile-top">
-          <h3>作品位 04</h3>
+          <h3 data-i18n="works.t3Title">作品位 04</h3>
           <span class="tile-progress-tag">78%</span>
         </div>
-        <p>高频快捷键与批量自动化启动器，功能本体已经能跑，正在补全使用说明和避坑指南。</p>
+        <p data-i18n="works.t3Desc">高频快捷键与批量自动化启动器，功能本体已经能跑，正在补全使用说明和避坑指南。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i>即将上线</span>
-          <span class="tile-more">查看进度 <i>›</i></span>
+          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
+          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
         </div>
       </article>
 
@@ -445,29 +467,29 @@
 <!-- ═══════════ 公开造物动态：GitHub Live Pulse + 自检流水线 ═══════════ -->
 <section class="pulse-section" id="pulse" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal">Build in Public</p>
-    <h2 class="section-title reveal" style="--d:.04s">最近在折腾什么。</h2>
-    <p class="section-sub dark-sub reveal" style="--d:.08s">自动同步 GitHub 公开仓库与提交动态，让工坊进度自己说话。</p>
+    <p class="eyebrow reveal" data-i18n="pulse.eyebrow">Build in Public</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="pulse.title">最近在折腾什么。</h2>
+    <p class="section-sub dark-sub reveal" style="--d:.08s" data-i18n="pulse.sub">自动同步 GitHub 公开仓库与提交动态，让工坊进度自己说话。</p>
 
     <div class="pulse-panel reveal" style="--d:.12s" data-spotlight>
       <div class="pulse-head">
         <div class="pulse-status">
           <span class="live-dot" aria-hidden="true"></span>
-          <span id="ghStatusBadge">正在连接 GitHub 公开动态…</span>
+          <span id="ghStatusBadge" data-i18n="pulse.loading">正在连接 GitHub 公开动态…</span>
         </div>
         <div class="pulse-actions">
-          <div class="pulse-heatmap" id="ghHeatmap" aria-label="近 28 天活跃点阵" title="近 28 天公开提交活跃度"></div>
-          <button class="pulse-refresh" id="ghRefreshBtn" type="button" title="刷新 GitHub 实时动态">↻ 刷新</button>
+          <div class="pulse-heatmap" id="ghHeatmap" aria-label="28-day activity"></div>
+          <button class="pulse-refresh" id="ghRefreshBtn" type="button" data-i18n="pulse.refresh">↻ 刷新</button>
         </div>
       </div>
 
       <div class="pulse-grid">
         <div class="pulse-col">
-          <h3 class="pulse-col-title">活跃公开仓库</h3>
+          <h3 class="pulse-col-title" data-i18n="pulse.reposTitle">活跃公开仓库</h3>
           <div class="gh-repos" id="ghReposGrid"></div>
         </div>
         <div class="pulse-col">
-          <h3 class="pulse-col-title">最近推送记录</h3>
+          <h3 class="pulse-col-title" data-i18n="pulse.eventsTitle">最近推送记录</h3>
           <ul class="gh-events" id="ghEventsList"></ul>
         </div>
       </div>
@@ -478,7 +500,7 @@
       <div class="pipeline-head">
         <div class="pipeline-meta">
           <span class="dev-dot small"></span>
-          <span>每件工具的上线标准</span>
+          <span data-i18n="pulse.pipeHead">每件工具的上线标准</span>
         </div>
         <span class="pipeline-step-label" id="pipelineCounter">阶段 02 / 04</span>
       </div>
@@ -490,32 +512,32 @@
 
         <button class="pipeline-node done" type="button" role="tab" aria-selected="false" data-stage="0">
           <span class="node-dot"><i>✓</i></span>
-          <span class="node-title">功能定型</span>
-          <span class="node-sub">核心链路跑通</span>
+          <span class="node-title" data-i18n="pulse.n0Title">功能定型</span>
+          <span class="node-sub" data-i18n="pulse.n0Sub">核心链路跑通</span>
         </button>
 
         <button class="pipeline-node active" type="button" role="tab" aria-selected="true" data-stage="1">
           <span class="node-dot"><i>2</i></span>
-          <span class="node-title">代码打磨</span>
-          <span class="node-sub">修边界与性能</span>
+          <span class="node-title" data-i18n="pulse.n1Title">代码打磨</span>
+          <span class="node-sub" data-i18n="pulse.n1Sub">修边界与性能</span>
         </button>
 
         <button class="pipeline-node" type="button" role="tab" aria-selected="false" data-stage="2">
           <span class="node-dot"><i>3</i></span>
-          <span class="node-title">补齐文档</span>
-          <span class="node-sub">装完即用指南</span>
+          <span class="node-title" data-i18n="pulse.n2Title">补齐文档</span>
+          <span class="node-sub" data-i18n="pulse.n2Sub">装完即用指南</span>
         </button>
 
         <button class="pipeline-node" type="button" role="tab" aria-selected="false" data-stage="3">
           <span class="node-dot"><i>4</i></span>
-          <span class="node-title">开源上线</span>
-          <span class="node-sub">上架本站展示</span>
+          <span class="node-title" data-i18n="pulse.n3Title">开源上线</span>
+          <span class="node-sub" data-i18n="pulse.n3Sub">上架本站展示</span>
         </button>
       </div>
 
       <div class="pipeline-detail" id="pipelineDetail" role="tabpanel">
-        <p class="pipeline-detail-title">正在进行 · 代码打磨与边界修复</p>
-        <p class="pipeline-detail-desc">去掉多余依赖，统一错误处理和中文路径兼容，确保拿来就能稳定跑起来。</p>
+        <p class="pipeline-detail-title"></p>
+        <p class="pipeline-detail-desc"></p>
       </div>
     </div>
   </div>
@@ -524,27 +546,27 @@
 <!-- ═══════════ 关于 ═══════════ -->
 <section class="about" id="about" data-nav-theme="dark">
   <div class="wrap">
-    <p class="eyebrow reveal">关于这里</p>
-    <h2 class="section-title reveal" style="--d:.04s">关于</h2>
-    <p class="body-text big reveal" style="--d:.08s">
+    <p class="eyebrow reveal" data-i18n="about.eyebrow">关于这里</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="about.title">关于</h2>
+    <p class="body-text big reveal" style="--d:.08s" data-i18n-html="about.body">
       一个喜欢折腾的普通用户。<br>
       不爱重复劳动，就把它们一个个写成工具。
     </p>
-    <div class="chips reveal" style="--d:.14s" role="list" aria-label="常用技术栈">
-      <button type="button" class="chip" data-tip="日常自动化脚本、文档处理与效率小工具的主力语言">Python</button>
-      <button type="button" class="chip" data-tip="零依赖浏览器交互、前端工具页与轻量桌面界面">JavaScript</button>
-      <button type="button" class="chip" data-tip="手拼原生 Word 公式与三线表 XML，彻底告别格式错乱">OMML / python-docx</button>
-      <button type="button" class="chip" data-tip="用系统原生 WebView 壳子做出体积极小的 Windows 桌面工具">WebView2</button>
-      <button type="button" class="chip" data-tip="多媒体素材抓取与批量下载场景的可靠底层">yt-dlp</button>
-      <button type="button" class="chip" data-tip="音视频转码、裁剪与自动化批处理瑞士军刀">ffmpeg</button>
-      <button type="button" class="chip" data-tip="全球边缘节点静态托管，git push 即自动部署上线">Cloudflare Pages</button>
+    <div class="chips reveal" style="--d:.14s" role="list" aria-label="Tech stack">
+      <button type="button" class="chip" data-chip="python">Python</button>
+      <button type="button" class="chip" data-chip="js">JavaScript</button>
+      <button type="button" class="chip" data-chip="omml">OMML / python-docx</button>
+      <button type="button" class="chip" data-chip="webview2">WebView2</button>
+      <button type="button" class="chip" data-chip="ytdlp">yt-dlp</button>
+      <button type="button" class="chip" data-chip="ffmpeg">ffmpeg</button>
+      <button type="button" class="chip" data-chip="cf">Cloudflare Pages</button>
     </div>
-    <p class="chip-note" id="chipNote" aria-live="polite">点击上方技术标签，看看我常用它解决什么问题</p>
+    <p class="chip-note" id="chipNote" aria-live="polite" data-i18n="about.chipDefault">点击上方技术标签，看看我常用它解决什么问题</p>
 
     <div class="about-extras reveal" style="--d:.18s">
-      <button type="button" class="ghost-action" id="aboutUrgeBtn">⚡ 催更作者</button>
-      <button type="button" class="ghost-action" id="aboutZenBtn">◷ 进入禅模式时钟</button>
-      <button type="button" class="ghost-action" id="aboutThemeCycleBtn">◐ 切换氛围皮肤</button>
+      <button type="button" class="ghost-action" id="aboutUrgeBtn" data-i18n="about.urge">⚡ 催更作者</button>
+      <button type="button" class="ghost-action" id="aboutZenBtn" data-i18n="about.zen">◷ 进入禅模式时钟</button>
+      <button type="button" class="ghost-action" id="aboutThemeCycleBtn" data-i18n="about.theme">◐ 切换氛围皮肤</button>
     </div>
   </div>
 </section>
@@ -556,26 +578,26 @@
   <div class="wrap">
     <div class="foot-cols">
       <div>
-        <h4>作品</h4>
-        <a href="#playground">在线工作台</a>
+        <h4 data-i18n="foot.col1">作品</h4>
+        <a href="#playground" data-i18n="foot.workbench">在线工作台</a>
         <a href="#flagship">cn-lab-report</a>
-        <a href="#works">全部作品位</a>
+        <a href="#works" data-i18n="foot.allWorks">全部作品位</a>
       </div>
       <div>
-        <h4>项目</h4>
-        <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener">tools-showcase 源码</a>
-        <a href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener">cn-lab-report 仓库</a>
-        <a href="https://github.com/JuanShogan/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener">部署文档</a>
+        <h4 data-i18n="foot.col2">项目</h4>
+        <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener" data-i18n="foot.repo1">tools-showcase 源码</a>
+        <a href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener" data-i18n="foot.repo2">cn-lab-report 仓库</a>
+        <a href="https://github.com/JuanShogan/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener" data-i18n="foot.deploy">部署文档</a>
       </div>
       <div>
-        <h4>联系与玩法</h4>
+        <h4 data-i18n="foot.col3">联系与玩法</h4>
         <a href="https://github.com/JuanShogan" target="_blank" rel="noopener">@JuanShogan</a>
-        <button class="foot-btn" type="button" id="footCmdBtn">打开 ⌘K / Ctrl+K 命令面板</button>
+        <button class="foot-btn" type="button" id="footCmdBtn" data-i18n="foot.openCmd">打开 ⌘K / Ctrl+K 命令面板</button>
       </div>
     </div>
-    <p class="legal">
+    <p class="legal" data-i18n-html="foot.legal">
       © <span id="year">2026</span> JuanShogan · 本站托管于 Cloudflare Pages ·
-      零依赖纯静态构建 · 按 Ctrl+K / ⌘K 探索隐藏玩法
+      零依赖纯静态构建 · 按 Ctrl K 探索隐藏玩法
     </p>
   </div>
 </footer>
@@ -583,14 +605,14 @@
 <!-- ═══════════ 作品位详情弹窗 ═══════════ -->
 <div class="modal-backdrop" id="tileModal" aria-hidden="true">
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" type="button" id="modalClose" aria-label="关闭详情">✕</button>
+    <button class="modal-close" type="button" id="modalClose" aria-label="Close">✕</button>
     <div class="modal-badge" id="modalBadge">已上线 · v2.0</div>
     <h3 class="modal-title" id="modalTitle">cn-lab-report</h3>
     <p class="modal-desc" id="modalDesc"></p>
 
     <div class="modal-progress-box">
       <div class="modal-progress-head">
-        <span>当前完成度</span>
+        <span data-i18n="modal.progress">当前完成度</span>
         <strong id="modalPercent">100%</strong>
       </div>
       <div class="modal-progress-bar">
@@ -605,21 +627,22 @@
         <span id="modalPrimaryText">前往 GitHub 查看</span>
         <span class="btn-shine" aria-hidden="true"></span>
       </a>
-      <button class="modal-secondary" type="button" id="modalDone">先逛逛别的</button>
+      <button class="modal-secondary" type="button" id="modalDone" data-i18n="modal.dismiss">先逛逛别的</button>
     </div>
   </div>
 </div>
 
 <!-- ═══════════ 全局 ⌘K / Ctrl+K 命令面板 ═══════════ -->
 <div class="cmd-backdrop" id="cmdPalette" aria-hidden="true">
-  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="全局命令面板">
+  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Command Palette">
     <div class="cmd-head">
       <span class="cmd-search-icon" aria-hidden="true">⌘</span>
       <input
         class="cmd-input"
         id="cmdInput"
         type="text"
-        placeholder="输入指令或关键词：ai / ffmpeg / theme / urge / zen / gravity…"
+        data-i18n-placeholder="cmd.placeholder"
+        placeholder="输入指令或关键词：ai / ffmpeg / theme / lang / urge / zen…"
         autocomplete="off"
         spellcheck="false"
       >
@@ -627,7 +650,7 @@
     </div>
     <ul class="cmd-list" id="cmdList" role="listbox"></ul>
     <div class="cmd-foot">
-      <span>↑↓ 选择 · Enter 执行 · ESC 关闭</span>
+      <span data-i18n="cmd.footHint">↑↓ 选择 · Enter 执行 · ESC 关闭</span>
       <span id="cmdThemeIndicator">当前皮肤：午夜极光</span>
     </div>
   </div>
@@ -636,11 +659,11 @@
 <!-- ═══════════ 禅模式全屏时钟（彩蛋） ═══════════ -->
 <div class="zen-overlay" id="zenOverlay" aria-hidden="true">
   <div class="zen-inner">
-    <p class="zen-eyebrow">ZEN STANDBY · 工具箱专注时钟</p>
+    <p class="zen-eyebrow" data-i18n="zen.eyebrow">ZEN STANDBY · 工具箱专注时钟</p>
     <div class="zen-time" id="zenTime">00:00:00</div>
     <div class="zen-date" id="zenDate"></div>
-    <p class="zen-quote" id="zenQuote">少做无意义的重复劳动，把时间留给有意思的事。</p>
-    <button class="zen-exit" id="zenExit" type="button">退出禅模式 (ESC)</button>
+    <p class="zen-quote" id="zenQuote"></p>
+    <button class="zen-exit" id="zenExit" type="button" data-i18n="zen.exit">退出禅模式 (ESC)</button>
   </div>
 </div>
 
@@ -648,7 +671,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ═══════════ 回到顶部（带环形阅读进度） ═══════════ -->
-<button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <circle class="ring-bg" cx="20" cy="20" r="17"></circle>
     <circle class="ring-fg" id="backTopRing" cx="20" cy="20" r="17"></circle>
@@ -656,6 +679,7 @@
   <span class="back-top-arrow" aria-hidden="true">↑</span>
 </button>
 
+<script src="assets/i18n.js"></script>
 <script src="assets/sound.js"></script>
 <script src="assets/workbench.js"></script>
 <script src="assets/script.js"></script>
