@@ -147,6 +147,7 @@
       'about.body': '一个讲究顺手的独立造物者。<br>受不了重复劳动，就把它们拆解、打磨成趁手的器物。',
       'about.chipDefault': '点击上方技术标签，看看我常用它解决什么问题',
       'about.urge': '⚡ 催更作者',
+      'about.tip': '☕ 打赏作者',
       'about.zen': '◷ 进入禅模式时钟',
       'about.theme': '◐ 切换工业皮肤',
       'about.swarm': '✦ 重播多光标构建',
@@ -166,6 +167,7 @@
       'foot.deploy': '部署文档',
       'foot.col3': '联系与玩法',
       'foot.openCmd': '打开 ⌘K / Ctrl+K 控制台',
+      'foot.tip': '打赏作者',
       'foot.legal': '© <span id="year">{year}</span> SHOGAN LAB · 托管于 Cloudflare Pages · 零依赖纯静态构建 · 按 {kbd} 呼出控制台',
 
       'modal.progress': '当前完成度',
@@ -191,6 +193,7 @@
       'toast.ghFail': 'GitHub 接口暂时限流或离线，已展示本地快照',
       'toast.gravitySkip': '已检测到系统“减少动态效果”，跳过失重漂浮',
       'toast.gravityOn': '失重模式启动 3.5 秒 — 卡片飘起来了 ✦',
+      'toast.tip': '心意收下啦，给自己买点好吃的吧 🍰',
 
       'time.justNow': '刚刚',
       'time.minAgo': '{n} 分钟前',
@@ -330,6 +333,7 @@
       'about.body': '一個講究順手的獨立造物者。<br>受不了重複勞動，就把它們拆解、打磨成趁手的器物。',
       'about.chipDefault': '點擊上方技術標籤，看看我常用它解決什麼問題',
       'about.urge': '⚡ 催更作者',
+      'about.tip': '☕ 打賞作者',
       'about.zen': '◷ 進入禪模式時鐘',
       'about.theme': '◐ 切換工業皮膚',
       'about.swarm': '✦ 重播多游標建置',
@@ -349,6 +353,7 @@
       'foot.deploy': '部署文件',
       'foot.col3': '聯繫與玩法',
       'foot.openCmd': '開啟 ⌘K / Ctrl+K 控制台',
+      'foot.tip': '打賞作者',
       'foot.legal': '© <span id="year">{year}</span> SHOGAN LAB · 託管於 Cloudflare Pages · 零依賴純靜態建置 · 按 {kbd} 呼出控制台',
 
       'modal.progress': '目前完成度',
@@ -374,6 +379,7 @@
       'toast.ghFail': 'GitHub 介面暫時限流或離線，已顯示本機快照',
       'toast.gravitySkip': '偵測到系統「減少動態效果」，已略過失重漂浮',
       'toast.gravityOn': '失重模式啟動 3.5 秒 — 卡片飄起來了 ✦',
+      'toast.tip': '心意收下啦，給自己買點好吃的吧 🍰',
 
       'time.justNow': '剛剛',
       'time.minAgo': '{n} 分鐘前',
@@ -513,6 +519,7 @@
       'about.body': 'An indie builder obsessed with tactile utility.<br>Whenever a workflow feels clumsy, I machine it into a sharp little tool.',
       'about.chipDefault': 'Click any tech pill above to see how I actually use it',
       'about.urge': '⚡ Nudge Author',
+      'about.tip': '☕ Tip Author',
       'about.zen': '◷ Standby Chronometer',
       'about.theme': '◐ Switch Chassis Theme',
       'about.swarm': '✦ Replay Swarm Build',
@@ -532,6 +539,7 @@
       'foot.deploy': 'Deploy Guide',
       'foot.col3': 'Connect & Console',
       'foot.openCmd': 'Open ⌘K / Ctrl+K Console',
+      'foot.tip': 'Tip Author',
       'foot.legal': '© <span id="year">{year}</span> SHOGAN LAB · Hosted on Cloudflare Pages · Zero-build static craft · Press {kbd} for console',
 
       'modal.progress': 'Completion',
@@ -557,6 +565,7 @@
       'toast.ghFail': 'GitHub API rate-limited or offline — showing local snapshot',
       'toast.gravitySkip': 'Reduced-motion preference detected — skipping float',
       'toast.gravityOn': 'Zero-gravity engaged for 3.5s ✦',
+      'toast.tip': 'Keep it — go buy yourself something delicious instead 🍰',
 
       'time.justNow': 'just now',
       'time.minAgo': '{n}m ago',
@@ -696,6 +705,7 @@
       'about.body': '手触りにこだわる個人の道具作り。<br>面倒な反復作業を分解し、小さく鋭い器物へ仕立てています。',
       'about.chipDefault': '上の技術タグをクリックすると、普段の使い道が表示されます',
       'about.urge': '⚡ 更新をせかす',
+      'about.tip': '☕ 作者に投げ銭',
       'about.zen': '◷ スタンバイ計時器',
       'about.theme': '◐ 工業テーマ切替',
       'about.swarm': '✦ カーソル組立を再生',
@@ -715,6 +725,7 @@
       'foot.deploy': 'デプロイ手順',
       'foot.col3': 'リンク＆コンソール',
       'foot.openCmd': '⌘K / Ctrl+K コンソールを開く',
+      'foot.tip': '作者に投げ銭',
       'foot.legal': '© <span id="year">{year}</span> SHOGAN LAB · Cloudflare Pages 配信 · ビルド不要の静的構成 · {kbd} でコンソール',
 
       'modal.progress': '現在の進捗',
@@ -740,6 +751,7 @@
       'toast.ghFail': 'API制限またはオフラインのためローカルスナップショットを表示中',
       'toast.gravitySkip': '「視差効果を減らす」設定のため無重力演出をスキップしました',
       'toast.gravityOn': '無重力モード 3.5 秒発動 ✦',
+      'toast.tip': 'お気持ちだけで十分です、自分に美味しいものを買ってあげてね 🍰',
 
       'time.justNow': 'たった今',
       'time.minAgo': '{n} 分前',
