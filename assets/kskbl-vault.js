@@ -154,6 +154,9 @@
   }
 
   function startAudioSync() {
+    if (global.ShoganFrog && typeof global.ShoganFrog.pause === 'function') {
+      global.ShoganFrog.pause();
+    }
     var a = ensureAudio();
     try { a.currentTime = 0; } catch (_) {}
     var p = a.play();
@@ -181,9 +184,19 @@
     syncAudioUI();
   }
 
+  function pauseAudio() {
+    if (!audioEl || audioEl.paused) { return; }
+    try { audioEl.pause(); } catch (_) {}
+    bgmBlocked = false;
+    syncAudioUI();
+  }
+
   function toggleAudio() {
     var a = ensureAudio();
     if (a.paused) {
+      if (global.ShoganFrog && typeof global.ShoganFrog.pause === 'function') {
+        global.ShoganFrog.pause();
+      }
       var p = a.play();
       if (p && typeof p.then === 'function') {
         p.then(function () { bgmBlocked = false; syncAudioUI(); }).catch(function () {});
@@ -665,6 +678,7 @@
     open: openVault,
     close: closeVault,
     toggleAudio: toggleAudio,
+    pauseAudio: pauseAudio,
     isOpen: function () { return isOpen; },
     isPlaying: function () { return Boolean(audioEl && !audioEl.paused); }
   };

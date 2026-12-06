@@ -3764,10 +3764,208 @@ html[data-theme="oscillo"] .m-card { border-color: var(--border); }
   .manifesto-cards { grid-template-columns: 1fr; }
 }
 
+/* ═══════════ 满屏小跳蛙伴游彩蛋（点击播/停 kskbl 音乐） ═══════════ */
+.frog-hopper {
+  position: fixed;
+  left: 0;
+  bottom: 14px;
+  z-index: 145;
+  width: 68px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity .45s var(--ease);
+}
+.frog-hopper.is-ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+.frog-hopper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+.frog-lift {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.frog-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+.frog-body img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .38));
+  transition: filter .25s ease;
+}
+.frog-hopper:hover .frog-body img {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .48)) brightness(1.05);
+}
+.frog-hopper.is-playing .frog-body img {
+  filter:
+    drop-shadow(0 8px 18px color-mix(in srgb, var(--accent) 44%, rgba(0, 0, 0, .45)))
+    brightness(1.06);
+}
+
+.frog-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 1px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .46) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.frog-hopper.is-playing .frog-shadow {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 52%, rgba(0, 0, 0, .45)) 0%, transparent 74%);
+}
+
+/* 悬停轻提示气泡 */
+.frog-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 6px) scale(.94);
+  padding: 5px 10px;
+  border-radius: 980px;
+  background: rgba(16, 18, 22, .92);
+  color: #f2f1ed;
+  border: 1px solid color-mix(in srgb, var(--accent) 46%, rgba(255, 255, 255, .14));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s var(--ease), transform .24s var(--ease);
+}
+.frog-hopper:hover .frog-tip,
+.frog-hopper:focus-visible .frog-tip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.frog-hopper.is-playing .frog-tip {
+  border-color: var(--accent);
+}
+
+/* 播放中常驻微型律动徽章 */
+.frog-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 22px;
+  height: 22px;
+  padding-bottom: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0;
+  transform: scale(.5);
+  pointer-events: none;
+  transition: opacity .25s var(--ease), transform .3s var(--ease-spring);
+}
+.frog-hopper.is-playing .frog-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+.frog-badge i {
+  display: block;
+  width: 2.2px;
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+}
+html[data-theme="oscillo"] .frog-badge i { background: #04150c; }
+.frog-hopper.is-playing .frog-badge i {
+  animation: frogEq .62s ease-in-out infinite alternate;
+}
+.frog-hopper.is-playing .frog-badge i:nth-child(2) { animation-delay: .18s; }
+.frog-hopper.is-playing .frog-badge i:nth-child(3) { animation-delay: .34s; }
+@keyframes frogEq {
+  from { height: 3px; }
+  to   { height: 11px; }
+}
+
+/* 播放音乐时飘散的音符 */
+.frog-notes {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.frog-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-hi);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  animation: frogNoteRise 1.3s cubic-bezier(.18, .85, .32, 1) forwards;
+}
+@keyframes frogNoteRise {
+  0% {
+    opacity: 0;
+    transform: translate(var(--nx, 0px), 4px) scale(.65) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--nx, 0px) + var(--ndrift, 8px)), -54px) scale(1.12) rotate(12deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .frog-hopper {
+    width: 54px;
+    height: 46px;
+    bottom: 12px;
+  }
+  .frog-badge {
+    width: 19px;
+    height: 19px;
+    top: -5px;
+    right: -4px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .line-mask > span { opacity: 1; transform: none; filter: none; transition: none; }
-  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot, .art-laptop-glow, .art-kbd-glow, .art-scroll-hint i { animation: none !important; }
-  .tile, .btn-pill, .spec-card, .modal-sheet, .cmd-box, .back-top { transition: none; }
+  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot, .art-laptop-glow, .art-kbd-glow, .art-scroll-hint i, .frog-badge i, .frog-note { animation: none !important; }
+  .tile, .btn-pill, .spec-card, .modal-sheet, .cmd-box, .back-top, .frog-hopper { transition: none; }
   .art-intro-overlay { display: none !important; }
 }
