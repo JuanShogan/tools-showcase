@@ -8,3 +8,8 @@ bili-gui-error.log
 # 编辑器
 .vscode/
 .idea/
+
+# 唐曲原始未压缩导入暂存（仅保留清单与说明，避免大视频误入 Git）
+assets/tang/raw/*
+!assets/tang/raw/README.txt
+!assets/tang/raw/urls-31.txt
