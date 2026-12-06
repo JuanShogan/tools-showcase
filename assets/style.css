@@ -2919,9 +2919,575 @@ html[data-theme="oscillo"] .lb-ctrl-btn.active { color: #04150c; font-weight: 60
   .lb-next { right: 8px; }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   SHOGAN LAB · 艺术序幕：过曝胶片灼烧 + 双名画动态舞台 + 撕纸宣言
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --serif: "Playfair Display", Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", "STSong", serif;
+  --paper-sheet: #eae6de;
+  --paper-ink: #171614;
+  --paper-muted: #57544d;
+  --paper-card: #f6f3ec;
+}
+html[data-theme="braun"] {
+  --paper-sheet: #f2f0eb;
+  --paper-ink: #151618;
+  --paper-muted: #54575e;
+  --paper-card: #fbfaf7;
+}
+html[data-theme="oscillo"] {
+  --paper-sheet: #0d1a14;
+  --paper-ink: #dff7ea;
+  --paper-muted: #7ba892;
+  --paper-card: #12241b;
+}
+
+/* ── Act 0: 黄金螺旋暗幕 & 首屏胶片过曝灼烧 ── */
+.art-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 255;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.art-intro-overlay.active { display: flex; }
+#artIntroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.art-intro-mark {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #f5f2eb;
+  pointer-events: none;
+  animation: introMarkFade 1.55s var(--ease) forwards;
+}
+.art-serif-brand {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: .06em;
+}
+.art-serif-brand em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ff8c52;
+}
+.art-serif-brand sup {
+  font-size: .45em;
+  opacity: .65;
+  margin-left: 3px;
+}
+@keyframes introMarkFade {
+  0%   { opacity: 0; transform: scale(.96); }
+  22%  { opacity: 1; transform: scale(1); }
+  65%  { opacity: .92; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+.art-intro-skip {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 4;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: rgba(242, 241, 237, .72);
+  background: rgba(12, 13, 15, .62);
+  border: 1px solid rgba(242, 241, 237, .2);
+  padding: 6px 12px;
+  border-radius: 980px;
+  backdrop-filter: blur(10px);
+}
+.art-intro-skip:hover { color: #fff; border-color: rgba(255, 110, 42, .65); }
+
+/* ── Act 1 & Act 2: 双名画动态舞台（295vh 粘性视口） ── */
+.art-prologue {
+  position: relative;
+  height: 295vh;
+  background: #070709;
+  z-index: 2;
+}
+.art-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #070709;
+}
+.art-layer {
+  position: absolute;
+  inset: -24px;
+  will-change: transform;
+}
+.art-painting {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, filter;
+}
+.art-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.art-v1 {
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 48%, rgba(12, 14, 18, .12) 0%, rgba(8, 10, 14, .46) 100%),
+    linear-gradient(180deg, rgba(7, 8, 10, .48) 0%, transparent 22%, transparent 78%, rgba(7, 8, 10, .55) 100%);
+}
+.art-v2 {
+  background:
+    radial-gradient(ellipse 75% 65% at 62% 52%, transparent 20%, rgba(5, 6, 12, .52) 100%),
+    linear-gradient(180deg, rgba(5, 6, 12, .45) 0%, transparent 25%, transparent 74%, rgba(5, 6, 12, .65) 100%);
+}
+
+/* 第二幅名画由 JS 动态驱动 clip-path 星空传送门揭幕 */
+.art-p2-wrap {
+  z-index: 3;
+  clip-path: circle(0% at 50% 49%);
+  -webkit-clip-path: circle(0% at 50% 49%);
+  will-change: clip-path;
+}
+/* 笔记本屏幕呼吸微光 */
+.art-laptop-glow {
+  position: absolute;
+  left: 39%;
+  top: 66%;
+  width: 240px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 174, 88, .34) 0%, rgba(255, 92, 24, .12) 45%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: laptopBreath 4.2s ease-in-out infinite alternate;
+}
+@keyframes laptopBreath {
+  from { opacity: .55; transform: translate(-50%, -50%) scale(.94); }
+  to   { opacity: .95; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* 指尖中央过曝星芒 + 水平镜头耀斑 */
+.art-spark {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 74px;
+  height: 74px;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.spark-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 236, 198, .92) 26%, rgba(255, 118, 42, .52) 52%, transparent 75%);
+  filter: blur(2px);
+}
+.spark-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 224, 175, .7) 35%, #ffffff 50%, rgba(255, 224, 175, .7) 65%, transparent 100%);
+  filter: blur(1.5px);
+}
+
+.art-portal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 左侧画廊罗马数字章节导览 */
+.art-rail {
+  position: absolute;
+  left: 28px;
+  bottom: 42px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 176px;
+}
+.art-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(245, 242, 235, .64);
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  transition: color .25s, border-color .25s, transform .25s var(--ease);
+}
+.art-rail-item em {
+  font-style: normal;
+  font-family: var(--serif);
+  font-size: 11px;
+  opacity: .75;
+}
+.art-rail-item:hover,
+.art-rail-item.active {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 110, 42, .75);
+  transform: translateX(4px);
+}
+
+/* 排印浮层 */
+.art-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 64px;
+  color: #f7f4ee;
+  will-change: transform, opacity;
+}
+.art-frame-box {
+  width: min(470px, 88vw);
+  padding: 34px 32px 30px;
+  border: 1px solid rgba(255, 252, 245, .44);
+  background: linear-gradient(180deg, rgba(10, 12, 16, .28) 0%, rgba(10, 12, 16, .48) 100%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+}
+.art-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 235, 210, .86);
+  margin-bottom: 10px;
+}
+.art-display {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.2vw, 66px);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.02;
+  color: #ffffff;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, .55);
+}
+.art-display em {
+  font-style: italic;
+  font-weight: 400;
+  color: #ffd3b6;
+}
+.art-display.giant-serif {
+  font-size: clamp(46px, 7.6vw, 108px);
+}
+.art-caption {
+  margin-top: 14px;
+  font-size: clamp(13.5px, 1.35vw, 15.5px);
+  line-height: 1.65;
+  color: rgba(246, 243, 236, .88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
+
+/* 画作二：左上星海大标题 + 底部升起 UI 样张卡 */
+.art-overlay-2 {
+  opacity: 0;
+  pointer-events: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 112px 32px 104px;
+}
+.art-p2-head {
+  max-width: 560px;
+  text-align: left;
+}
+.art-specimen {
+  align-self: center;
+  width: min(390px, 86vw);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(246, 243, 236, .95);
+  color: #171614;
+  border: 1px solid rgba(255, 255, 255, .6);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.specimen-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  background: rgba(23, 22, 20, .06);
+  border-bottom: 1px solid rgba(23, 22, 20, .09);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #57544d;
+}
+.specimen-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c7c4bc;
+}
+.specimen-bar i:first-child { background: #ff5f57; }
+.specimen-bar i:nth-child(2) { background: #febc2e; }
+.specimen-bar i:nth-child(3) { background: #28c840; }
+.specimen-bar span { margin-left: auto; }
+.specimen-body { padding: 14px 16px 16px; text-align: left; }
+.specimen-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 3px 9px;
+  border-radius: 980px;
+}
+.specimen-title {
+  margin-top: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #171614;
+}
+.specimen-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e04400;
+}
+.specimen-link:hover { text-decoration: underline; }
+
+/* 滚动提示 */
+.art-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 8;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 980px;
+  background: rgba(10, 12, 16, .58);
+  border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(12px);
+  color: #f5f2eb;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.art-scroll-hint i {
+  font-style: normal;
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+/* ── 多层纤维撕纸转场 + 博物馆宣言页 ── */
+.art-manifesto {
+  position: relative;
+  z-index: 4;
+  background: var(--paper-sheet);
+  color: var(--paper-ink);
+  background-image:
+    radial-gradient(rgba(23, 22, 20, .04) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.torn-paper-seam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+.torn-top {
+  margin-top: -90px;
+  height: 94px;
+  z-index: 6;
+}
+.torn-bottom {
+  height: 84px;
+  margin-bottom: -2px;
+}
+.torn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* 暴露的白色原浆撕裂纤维底边 + 立体投影 */
+.torn-fiber-back {
+  fill: rgba(255, 253, 248, .88);
+  filter: drop-shadow(0 -10px 22px rgba(0, 0, 0, .55));
+  will-change: transform;
+}
+html[data-theme="oscillo"] .torn-fiber-back {
+  fill: rgba(110, 245, 191, .28);
+}
+.torn-paper-front {
+  fill: var(--paper-sheet);
+  filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, .14));
+}
+.torn-paper-dark {
+  fill: var(--bg);
+  filter: drop-shadow(0 -6px 16px rgba(0, 0, 0, .28));
+}
+
+.manifesto-wrap {
+  padding: 58px 24px 86px;
+  text-align: left;
+}
+.manifesto-index {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--paper-muted);
+  margin-bottom: 18px;
+}
+.manifesto-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5.4vw, 68px);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  color: var(--paper-ink);
+}
+.manifesto-title .drop-cap {
+  font-style: italic;
+  font-size: 1.24em;
+  color: var(--accent);
+  margin-right: 2px;
+}
+
+.manifesto-grid {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
+  align-items: end;
+}
+.manifesto-lead {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--paper-ink);
+}
+.manifesto-body {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--paper-muted);
+  max-width: 520px;
+}
+.manifesto-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 24px;
+  padding: 10px 20px;
+  border-radius: 980px;
+  background: var(--paper-ink);
+  color: var(--paper-sheet);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: transform .25s var(--ease), background .25s;
+}
+.manifesto-cta:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.manifesto-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.m-card {
+  padding: 18px 16px;
+  border-radius: 12px;
+  background: var(--paper-card);
+  border: 1px solid rgba(23, 22, 20, .09);
+  box-shadow: 0 10px 28px rgba(23, 22, 20, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+html[data-theme="oscillo"] .m-card { border-color: var(--border); }
+.m-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(23, 22, 20, .12);
+}
+.m-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.m-card strong {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--paper-ink);
+}
+.m-card small {
+  font-size: 11.5px;
+  color: var(--paper-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .art-rail { display: none; }
+  .manifesto-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 680px) {
+  .art-prologue { height: 260vh; }
+  .art-frame-box { padding: 24px 20px; }
+  .art-overlay-2 { padding: 84px 18px 94px; }
+  .torn-top { margin-top: -64px; height: 68px; }
+  .torn-bottom { height: 58px; }
+  .manifesto-wrap { padding: 40px 18px 64px; }
+  .manifesto-cards { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .line-mask > span { opacity: 1; transform: none; filter: none; transition: none; }
-  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot { animation: none !important; }
+  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot, .art-laptop-glow, .art-scroll-hint i { animation: none !important; }
   .tile, .btn-pill, .spec-card, .modal-sheet, .cmd-box, .back-top { transition: none; }
+  .art-intro-overlay { display: none !important; }
 }

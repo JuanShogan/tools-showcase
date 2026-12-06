@@ -924,15 +924,11 @@
     }
   };
 
-  // 页面就绪后启动首次多光标构建首秀
+  // 页面就绪后仅绑定控制条与状态（开屏让位给名画曝光转场，多光标构建可在 Ctrl+K 或关于区随时重播）
   function boot() {
     bindHud();
-    if (!reduceMotion) {
-      // 轻微延迟一帧确保排版布局就绪
-      window.requestAnimationFrame(function () {
-        startBuild({ force: false });
-      });
-    }
+    state.finished = true;
+    notifyState();
   }
 
   if (document.readyState === 'loading') {

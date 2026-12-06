@@ -71,6 +71,156 @@
 
 <main id="top">
 
+<!-- ═══════════ Act 0：首屏黄金螺旋 → 胶片过曝灼烧转场幕 ═══════════ -->
+<div class="art-intro-overlay" id="artIntroOverlay" aria-hidden="true">
+  <canvas id="artIntroCanvas"></canvas>
+  <div class="art-intro-mark">
+    <span class="art-serif-brand">SHOGAN <em>Lab</em><sup>™</sup></span>
+  </div>
+  <button class="art-intro-skip" id="artIntroSkip" type="button" data-i18n="art.skipIntro">点击跳过曝光开场</button>
+</div>
+
+<!-- ═══════════ Act 1 & Act 2：双名画动态舞台 + 双向星空粒子传送门 ═══════════ -->
+<section class="art-prologue" id="artPrologue" data-nav-theme="dark" aria-label="Art Prologue">
+  <div class="art-stage">
+    <!-- 画作一：《造物之触》（致敬米开朗基罗《创造亚当》× 滑板/信号橙冰美式/机械键盘） -->
+    <div class="art-layer art-p1-wrap" id="artP1Wrap">
+      <img class="art-painting" id="artP1Img" src="assets/art/creation-of-code.jpg" alt="Creation of Code — Renaissance Oil Collage" decoding="async" fetchpriority="high">
+      <div class="art-vignette art-v1" aria-hidden="true"></div>
+    </div>
+
+    <!-- 指尖中央过曝星芒与水平变形镜头耀斑 -->
+    <div class="art-spark" id="artSpark" aria-hidden="true">
+      <span class="spark-core"></span>
+      <span class="spark-flare"></span>
+    </div>
+
+    <!-- 画作二：《星夜造物者》（致敬文艺复兴肖像 × 梵高星空 × 信号橙护目镜/笔记本/浑天仪） -->
+    <div class="art-layer art-p2-wrap" id="artP2Wrap">
+      <img class="art-painting" id="artP2Img" src="assets/art/cosmic-artisan.jpg" alt="Cosmic Artisan — Renaissance Portrait in Starry Sky" decoding="async">
+      <div class="art-laptop-glow" aria-hidden="true"></div>
+      <div class="art-vignette art-v2" aria-hidden="true"></div>
+    </div>
+
+    <!-- 340 颗星空粒子 & 星云裂口实时画布 -->
+    <canvas class="art-portal-canvas" id="artPortalCanvas" aria-hidden="true"></canvas>
+
+    <!-- 左侧画廊章节罗马数字导览（复刻视频左侧目录感） -->
+    <aside class="art-rail" aria-label="Exhibition Index">
+      <button type="button" class="art-rail-item active" data-art-jump="0">
+        <span data-i18n="art.ch1">造物之触</span><em>I</em>
+      </button>
+      <button type="button" class="art-rail-item" data-art-jump="1">
+        <span data-i18n="art.ch2">星夜造物者</span><em>II</em>
+      </button>
+      <button type="button" class="art-rail-item" data-art-jump="artManifesto">
+        <span data-i18n="art.ch3">撕纸宣言</span><em>III</em>
+      </button>
+      <button type="button" class="art-rail-item" data-art-jump="playground">
+        <span data-i18n="art.ch4">在线实验台</span><em>IV</em>
+      </button>
+      <button type="button" class="art-rail-item" data-art-jump="flagship">
+        <span data-i18n="art.ch5">01 号主打</span><em>V</em>
+      </button>
+      <button type="button" class="art-rail-item" data-art-jump="works">
+        <span data-i18n="art.ch6">造物目录</span><em>VI</em>
+      </button>
+    </aside>
+
+    <!-- 画作一中央黄金框排印层 -->
+    <div class="art-overlay art-overlay-1" id="artOverlay1">
+      <div class="art-frame-box">
+        <p class="art-kicker" data-i18n="art.p1Kicker">PLATE I · THE CREATION OF CODE</p>
+        <h2 class="art-display">SHOGAN <em>Craft</em></h2>
+        <p class="art-caption" data-i18n="art.p1Caption">当古典工艺遇上趁手工具——指尖相触，把繁琐日常折叠成诗。</p>
+      </div>
+    </div>
+
+    <!-- 画作二星空排印层 + 底部升起交互样张卡（还原视频 00:08~00:12） -->
+    <div class="art-overlay art-overlay-2" id="artOverlay2">
+      <div class="art-p2-head">
+        <p class="art-kicker" data-i18n="art.p2Kicker">PLATE II · THE COSMIC ARTISAN</p>
+        <h2 class="art-display giant-serif">SHOGAN <em>Lab</em></h2>
+        <p class="art-caption" data-i18n="art.p2Caption">在星夜里校准每一行代码与像素，只造自己愿意天天打开的小器物。</p>
+      </div>
+
+      <div class="art-specimen" id="artSpecimen">
+        <div class="specimen-bar">
+          <i></i><i></i><i></i>
+          <span>SHOGAN // SPECIMEN 01</span>
+        </div>
+        <div class="specimen-body">
+          <div class="specimen-pill">PASS · 0 ERRORS</div>
+          <p class="specimen-title" data-i18n="art.specTitle">从名画画廊撕开一页，直接进入可玩的实验台</p>
+          <a class="specimen-link" href="#playground" data-i18n="art.specLink">立即试用工具台 ›</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部滚动引导 -->
+    <div class="art-scroll-hint" id="artScrollHint">
+      <span data-i18n="art.scrollHint">向下滚动 · 触发星空粒子与撕纸转场</span>
+      <i aria-hidden="true">↓</i>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 多层纤维撕纸转场 + 博物馆宣言页（复刻视频 00:12~00:15） ═══════════ -->
+<section class="art-manifesto" id="artManifesto" data-nav-theme="light">
+  <!-- 顶部撕裂纸边缘（带白色纸浆纤维底边与投射阴影） -->
+  <div class="torn-paper-seam torn-top" aria-hidden="true">
+    <svg class="torn-svg torn-fiber-back" viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path d="M0,74 L32,66 L64,78 L98,60 L132,71 L168,54 L204,69 L246,48 L286,66 L324,52 L364,70 L404,46 L448,65 L488,50 L528,68 L572,42 L614,61 L658,47 L698,66 L742,40 L786,60 L828,45 L872,66 L914,44 L956,62 L998,48 L1042,67 L1086,43 L1128,61 L1172,46 L1214,66 L1258,49 L1302,68 L1346,52 L1392,69 L1440,56 L1440,110 L0,110 Z"></path>
+    </svg>
+    <svg class="torn-svg torn-paper-front" viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path d="M0,80 L28,72 L58,84 L92,67 L128,79 L164,61 L202,76 L242,56 L282,73 L320,60 L360,77 L402,54 L444,72 L484,58 L526,75 L568,50 L612,69 L654,55 L696,74 L740,48 L782,68 L826,53 L868,73 L912,52 L954,70 L996,56 L1040,74 L1084,51 L1126,69 L1170,54 L1212,73 L1256,57 L1300,75 L1344,60 L1390,77 L1440,64 L1440,110 L0,110 Z"></path>
+    </svg>
+  </div>
+
+  <div class="wrap manifesto-wrap">
+    <p class="manifesto-index reveal">STUDY III // ATTENTION, CAREFULLY DIRECTED</p>
+    <h2 class="manifesto-title reveal" style="--d:.06s" data-i18n-html="art.manTitle">
+      <span class="drop-cap">器</span>物，被认真打磨。
+    </h2>
+    <div class="manifesto-grid">
+      <div class="manifesto-copy reveal" style="--d:.12s">
+        <p class="manifesto-lead" data-i18n="art.manLead">把繁琐从桌面上清掉，只留下真正顺手的那几件。</p>
+        <p class="manifesto-body" data-i18n="art.manBody">
+          就像古典画作里克制的构图与留白，好的效率工具不该用弹窗和复杂配置消耗你的注意力。下面三组小工具和开源项目都在本地直接运行，点开就能用。
+        </p>
+        <a class="manifesto-cta" href="#playground" data-i18n="art.manCta">进入 SHOGAN LAB 实验台 ›</a>
+      </div>
+      <div class="manifesto-cards reveal" style="--d:.18s">
+        <div class="m-card m-card-1">
+          <span class="m-tag">AI-SMELL</span>
+          <strong>0%</strong>
+          <small data-i18n="art.mCard1">自然像真人手写 ✓</small>
+        </div>
+        <div class="m-card m-card-2">
+          <span class="m-tag">OMML + CODE</span>
+          <strong>17/17</strong>
+          <small data-i18n="art.mCard2">回归测试全绿通过</small>
+        </div>
+        <div class="m-card m-card-3">
+          <span class="m-tag">RUNTIME</span>
+          <strong>0 KB</strong>
+          <small data-i18n="art.mCard3">零后端上传 · 本地运行</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部反向撕纸过渡到深色工业实验台 -->
+  <div class="torn-paper-seam torn-bottom" aria-hidden="true">
+    <svg class="torn-svg torn-fiber-back" viewBox="0 0 1440 96" preserveAspectRatio="none">
+      <path d="M0,44 L36,30 L74,48 L116,26 L158,42 L202,22 L248,40 L294,20 L342,39 L388,24 L436,44 L484,22 L532,40 L580,18 L628,38 L676,20 L724,42 L772,22 L820,40 L868,18 L916,38 L964,22 L1012,44 L1060,24 L1108,42 L1156,20 L1204,40 L1252,24 L1300,44 L1348,26 L1396,42 L1440,30 L1440,96 L0,96 Z"></path>
+    </svg>
+    <svg class="torn-svg torn-paper-dark" viewBox="0 0 1440 96" preserveAspectRatio="none">
+      <path d="M0,52 L34,38 L72,56 L114,34 L156,50 L200,30 L246,48 L292,28 L340,47 L386,32 L434,52 L482,30 L530,48 L578,26 L626,46 L674,28 L722,50 L770,30 L818,48 L866,26 L914,46 L962,30 L1010,52 L1058,32 L1106,50 L1154,28 L1202,48 L1250,32 L1298,52 L1346,34 L1394,50 L1440,38 L1440,96 L0,96 Z"></path>
+    </svg>
+  </div>
+</section>
+
 <!-- ═══════════ 首屏 + 迷你工作台 ═══════════ -->
 <section class="hero" id="playground" data-nav-theme="dark">
   <div class="hero-ambient" aria-hidden="true">
@@ -734,6 +884,7 @@
 
 <script src="assets/i18n.js"></script>
 <script src="assets/sound.js"></script>
+<script src="assets/art-cinema.js"></script>
 <script src="assets/workbench.js"></script>
 <script src="assets/kskbl-vault.js"></script>
 <script src="assets/script.js"></script>

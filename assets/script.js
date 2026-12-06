@@ -1106,6 +1106,7 @@
           }
         }
       },
+      { group: g.fun, title: t('about.artIntro'), desc: 'Golden-ratio film-burn overexposure opening + painting showcase', keywords: 'art intro burn exposure painting 曝光 名画 开场 露光', action: function () { if (global.ShoganCinema) { global.ShoganCinema.replayIntro(); } } },
       { group: g.fun, title: t('about.swarm'), desc: 'Multi-cursor Figma-style live page construction animation', keywords: 'swarm build cursor agent 重播 构建 光标 动画 構築', action: function () { if (global.ToolboxSwarm) { global.ToolboxSwarm.start({ force: true }); } } },
       { group: g.fun, title: t('about.urge'), desc: 'urge / coffee', keywords: 'urge coffee nudge 催更 咖啡 せかす', action: triggerUrge },
       { group: g.fun, title: t('about.tip'), desc: t('toast.tip'), keywords: 'tip sponsor donate reward coffee 打赏 赞助 投喂 投げ銭', action: triggerTip },
