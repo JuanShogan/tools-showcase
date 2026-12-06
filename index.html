@@ -80,33 +80,121 @@
   <button class="art-intro-skip" id="artIntroSkip" type="button" data-i18n="art.skipIntro">点击跳过曝光开场</button>
 </div>
 
-<!-- ═══════════ Act 1 & Act 2：双名画动态舞台 + 双向星空粒子传送门 ═══════════ -->
+<!-- ═══════════ Act 1 & Act 2：双名画分层交互舞台 + 银版蚀刻星空传送门 ═══════════ -->
 <section class="art-prologue" id="artPrologue" data-nav-theme="dark" aria-label="Art Prologue">
-  <div class="art-stage">
-    <!-- 画作一：《造物之触》（致敬米开朗基罗《创造亚当》× 滑板/信号橙冰美式/机械键盘） -->
+  <div class="art-stage" id="artStage">
+
+    <!-- 画作一（彩色油画多层舞台）：净空巴洛克云天 + 独立可动左右人物 + 独立 3D 翻转滑板 -->
     <div class="art-layer art-p1-wrap" id="artP1Wrap">
-      <img class="art-painting" id="artP1Img" src="assets/art/creation-of-code.jpg" alt="Creation of Code — Renaissance Oil Collage" decoding="async" fetchpriority="high">
+      <div class="art-sky-wrap" id="artP1SkyWrap">
+        <img class="art-painting art-p1-sky" id="artP1Img" src="assets/art/p1-sky.jpg" alt="Creation of Code — Baroque Sky &amp; Clouds" decoding="async" fetchpriority="high">
+      </div>
+
+      <!-- 独立前景：左人物（手持信号橙冰美式，随滚动飞向中央触指） -->
+      <div class="art-prop art-p1-left" id="artP1Left">
+        <img src="assets/art/p1-left.webp" alt="Left Renaissance figure holding signal-orange iced coffee" decoding="async" fetchpriority="high">
+      </div>
+
+      <!-- 独立前景：哑光黑滑板（随滚动 360° 3D 翻转落地至左人物脚下，点击可触发 Ollie 翻板彩蛋） -->
+      <div class="art-prop art-p1-board" id="artP1Board" role="button" tabindex="0" aria-label="Trigger skateboard kickflip">
+        <div class="art-board-inner" id="artP1BoardInner">
+          <img src="assets/art/p1-board.webp" alt="Matte-black skateboard with signal-orange stripe" decoding="async" fetchpriority="high">
+          <span class="art-board-shadow" id="artP1BoardShadow" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- 独立前景：右人物（手提信号橙发光机械键盘袋，随滚动飞向中央触指） -->
+      <div class="art-prop art-p1-right" id="artP1Right" role="button" tabindex="0" aria-label="Pulse mechanical keyboard glow">
+        <span class="art-kbd-glow" id="artKbdGlow" aria-hidden="true"></span>
+        <img src="assets/art/p1-right.webp" alt="Right Renaissance figure carrying glowing signal-orange mechanical keyboard tote" decoding="async" fetchpriority="high">
+      </div>
+
       <div class="art-vignette art-v1" aria-hidden="true"></div>
     </div>
 
-    <!-- 指尖中央过曝星芒与水平变形镜头耀斑 -->
-    <div class="art-spark" id="artSpark" aria-hidden="true">
-      <span class="spark-core"></span>
-      <span class="spark-flare"></span>
+    <!-- 画作一（古典银版蚀刻线稿双轨层）：与彩色层 100% 实时同步位姿，随星空裂口外环亮起银白雕刻线条 -->
+    <div class="art-layer art-p1-etch-wrap" id="artP1EtchWrap" aria-hidden="true">
+      <div class="art-etch-backdrop"></div>
+      <div class="art-sky-wrap" id="artP1EtchSkyWrap">
+        <img class="art-painting art-p1-sky" src="assets/art/p1-sky-etch.webp" alt="" decoding="async">
+      </div>
+      <div class="art-prop art-p1-left" id="artP1EtchLeft">
+        <img src="assets/art/p1-left-etch.webp" alt="" decoding="async">
+      </div>
+      <div class="art-prop art-p1-board" id="artP1EtchBoard">
+        <div class="art-board-inner" id="artP1EtchBoardInner">
+          <img src="assets/art/p1-board-etch.webp" alt="" decoding="async">
+        </div>
+      </div>
+      <div class="art-prop art-p1-right" id="artP1EtchRight">
+        <img src="assets/art/p1-right-etch.webp" alt="" decoding="async">
+      </div>
     </div>
 
-    <!-- 画作二：《星夜造物者》（致敬文艺复兴肖像 × 梵高星空 × 信号橙护目镜/笔记本/浑天仪） -->
+    <!-- 画作二（多层星夜动态舞台）：旋转梵高星海 + 穿插大标题 + 肖像推拉 + 浑天仪 + 银色笔记本上滑 -->
     <div class="art-layer art-p2-wrap" id="artP2Wrap">
-      <img class="art-painting" id="artP2Img" src="assets/art/cosmic-artisan.jpg" alt="Cosmic Artisan — Renaissance Portrait in Starry Sky" decoding="async">
-      <div class="art-laptop-glow" aria-hidden="true"></div>
+      <!-- 深度层 1：满屏旋转梵高星海油画 -->
+      <div class="art-cosmos-wrap" id="artP2CosmosWrap">
+        <img class="art-painting art-p2-cosmos" id="artP2Img" src="assets/art/p2-cosmos.jpg" alt="Swirling Van Gogh Starry Night Cosmos" decoding="async">
+      </div>
+
+      <!-- 深度层 2：夹在星海与前景器物之间的巨型衬线大标题（随滚动从下向上游动） -->
+      <div class="art-overlay art-overlay-2" id="artOverlay2">
+        <div class="art-p2-head" id="artP2Head">
+          <p class="art-kicker" data-i18n="art.p2Kicker">PLATE II · THE COSMIC ARTISAN</p>
+          <h2 class="art-display giant-serif">SHOGAN <em>Lab</em></h2>
+          <p class="art-caption" data-i18n="art.p2Caption">在旋转星夜里校准每一行代码与像素，只造自己愿意天天打开的小器物。</p>
+        </div>
+      </div>
+
+      <!-- 深度层 3：文艺复兴信号橙护目镜造物者肖像（随滚动由近及远优雅拉镜） -->
+      <div class="art-prop art-p2-artisan" id="artP2Artisan">
+        <span class="art-artisan-rim" id="artArtisanRim" aria-hidden="true"></span>
+        <img src="assets/art/p2-artisan.webp" alt="Renaissance Cosmic Artisan wearing signal-orange visor goggles" decoding="async">
+      </div>
+
+      <!-- 深度层 4：古铜黄铜浑天仪（左下独立景深升起 + 点击触发天体自转律动） -->
+      <div class="art-prop art-p2-armillary" id="artP2Armillary" role="button" tabindex="0" aria-label="Spin brass armillary sphere">
+        <img src="assets/art/p2-armillary.webp" alt="Antique Renaissance brass armillary sphere" decoding="async">
+      </div>
+
+      <!-- 深度层 5：前景银色铝制笔记本（从视口底部向上滑入前景，投射暖橙屏幕呼吸微光） -->
+      <div class="art-prop art-p2-laptop" id="artP2Laptop">
+        <span class="art-laptop-glow" id="artLaptopGlow" aria-hidden="true"></span>
+        <img src="assets/art/p2-laptop.webp" alt="Brushed silver aluminum laptop glowing warmly" decoding="async">
+      </div>
+
+      <!-- 深度层 6：从笔记本屏幕上方升起的交互样张卡（准备衔接下方撕纸边缘） -->
+      <div class="art-specimen-stage">
+        <div class="art-specimen" id="artSpecimen">
+          <div class="specimen-bar">
+            <i></i><i></i><i></i>
+            <span>SHOGAN // SPECIMEN 01</span>
+          </div>
+          <div class="specimen-body">
+            <div class="specimen-pill">PASS · 0 ERRORS</div>
+            <p class="specimen-title" data-i18n="art.specTitle">从名画画廊撕开一页，直接进入可玩的实验台</p>
+            <a class="specimen-link" href="#playground" data-i18n="art.specLink">立即试用工具台 ›</a>
+          </div>
+        </div>
+      </div>
+
       <div class="art-vignette art-v2" aria-hidden="true"></div>
     </div>
 
-    <!-- 340 颗星空粒子 & 星云裂口实时画布 -->
+    <!-- 指尖中央过曝等离子星芒与水平变形镜头耀斑 -->
+    <div class="art-spark" id="artSpark" aria-hidden="true">
+      <span class="spark-core"></span>
+      <span class="spark-flare"></span>
+      <span class="spark-ring"></span>
+    </div>
+
+    <!-- 460 颗星空粒子 + 暗星云裂口 + 触指电弧实时画布 -->
     <canvas class="art-portal-canvas" id="artPortalCanvas" aria-hidden="true"></canvas>
 
-    <!-- 左侧画廊章节罗马数字导览（复刻视频左侧目录感） -->
-    <aside class="art-rail" aria-label="Exhibition Index">
+    <!-- 左侧画廊章节罗马数字导览 + 实时滚动刻度轨 -->
+    <aside class="art-rail" id="artRail" aria-label="Exhibition Index">
+      <div class="art-rail-track" aria-hidden="true"><i id="artRailFill"></i></div>
       <button type="button" class="art-rail-item active" data-art-jump="0">
         <span data-i18n="art.ch1">造物之触</span><em>I</em>
       </button>
@@ -127,39 +215,18 @@
       </button>
     </aside>
 
-    <!-- 画作一中央黄金框排印层 -->
+    <!-- 画作一中央黄金框排印层（随双人飞近向中央自动柔和淡出） -->
     <div class="art-overlay art-overlay-1" id="artOverlay1">
       <div class="art-frame-box">
         <p class="art-kicker" data-i18n="art.p1Kicker">PLATE I · THE CREATION OF CODE</p>
         <h2 class="art-display">SHOGAN <em>Craft</em></h2>
-        <p class="art-caption" data-i18n="art.p1Caption">当古典工艺遇上趁手工具——指尖相触，把繁琐日常折叠成诗。</p>
-      </div>
-    </div>
-
-    <!-- 画作二星空排印层 + 底部升起交互样张卡（还原视频 00:08~00:12） -->
-    <div class="art-overlay art-overlay-2" id="artOverlay2">
-      <div class="art-p2-head">
-        <p class="art-kicker" data-i18n="art.p2Kicker">PLATE II · THE COSMIC ARTISAN</p>
-        <h2 class="art-display giant-serif">SHOGAN <em>Lab</em></h2>
-        <p class="art-caption" data-i18n="art.p2Caption">在星夜里校准每一行代码与像素，只造自己愿意天天打开的小器物。</p>
-      </div>
-
-      <div class="art-specimen" id="artSpecimen">
-        <div class="specimen-bar">
-          <i></i><i></i><i></i>
-          <span>SHOGAN // SPECIMEN 01</span>
-        </div>
-        <div class="specimen-body">
-          <div class="specimen-pill">PASS · 0 ERRORS</div>
-          <p class="specimen-title" data-i18n="art.specTitle">从名画画廊撕开一页，直接进入可玩的实验台</p>
-          <a class="specimen-link" href="#playground" data-i18n="art.specLink">立即试用工具台 ›</a>
-        </div>
+        <p class="art-caption" data-i18n="art.p1Caption">当古典油画遇上滑板、冰美式与机械键盘——指尖相触，把繁琐日常折叠成诗。</p>
       </div>
     </div>
 
     <!-- 底部滚动引导 -->
     <div class="art-scroll-hint" id="artScrollHint">
-      <span data-i18n="art.scrollHint">向下滚动 · 触发星空粒子与撕纸转场</span>
+      <span data-i18n="art.scrollHint">向下滚动 · 让名画动起来（支持双向回滑）</span>
       <i aria-hidden="true">↓</i>
     </div>
   </div>
@@ -167,13 +234,13 @@
 
 <!-- ═══════════ 多层纤维撕纸转场 + 博物馆宣言页（复刻视频 00:12~00:15） ═══════════ -->
 <section class="art-manifesto" id="artManifesto" data-nav-theme="light">
-  <!-- 顶部撕裂纸边缘（带白色纸浆纤维底边与投射阴影） -->
+  <!-- 顶部撕裂纸边缘（高频不规则手工撕纸毛边 + 白色原浆纤维底边与投射阴影） -->
   <div class="torn-paper-seam torn-top" aria-hidden="true">
     <svg class="torn-svg torn-fiber-back" viewBox="0 0 1440 110" preserveAspectRatio="none">
-      <path d="M0,74 L32,66 L64,78 L98,60 L132,71 L168,54 L204,69 L246,48 L286,66 L324,52 L364,70 L404,46 L448,65 L488,50 L528,68 L572,42 L614,61 L658,47 L698,66 L742,40 L786,60 L828,45 L872,66 L914,44 L956,62 L998,48 L1042,67 L1086,43 L1128,61 L1172,46 L1214,66 L1258,49 L1302,68 L1346,52 L1392,69 L1440,56 L1440,110 L0,110 Z"></path>
+      <path d="M0,70 L18,63 L31,68 L49,58 L66,73 L82,61 L99,55 L118,69 L136,62 L152,51 L171,65 L189,58 L208,67 L226,53 L244,47 L264,61 L282,56 L301,65 L320,49 L339,58 L358,66 L378,51 L397,44 L417,58 L436,52 L456,63 L474,48 L494,55 L514,64 L535,46 L556,40 L576,53 L596,49 L616,59 L636,44 L656,51 L676,62 L696,47 L718,39 L739,52 L759,46 L780,58 L800,43 L821,50 L842,61 L863,46 L884,41 L905,55 L926,49 L947,60 L968,45 L989,53 L1010,63 L1031,47 L1052,41 L1074,56 L1095,49 L1116,60 L1138,44 L1159,52 L1181,64 L1202,48 L1224,43 L1246,57 L1267,51 L1289,64 L1311,49 L1333,56 L1356,66 L1378,52 L1401,60 L1422,54 L1440,58 L1440,110 L0,110 Z"></path>
     </svg>
     <svg class="torn-svg torn-paper-front" viewBox="0 0 1440 110" preserveAspectRatio="none">
-      <path d="M0,80 L28,72 L58,84 L92,67 L128,79 L164,61 L202,76 L242,56 L282,73 L320,60 L360,77 L402,54 L444,72 L484,58 L526,75 L568,50 L612,69 L654,55 L696,74 L740,48 L782,68 L826,53 L868,73 L912,52 L954,70 L996,56 L1040,74 L1084,51 L1126,69 L1170,54 L1212,73 L1256,57 L1300,75 L1344,60 L1390,77 L1440,64 L1440,110 L0,110 Z"></path>
+      <path d="M0,78 L15,72 L29,77 L46,66 L63,80 L80,69 L96,63 L115,76 L134,70 L150,59 L169,73 L187,66 L205,75 L224,61 L242,55 L262,69 L280,63 L299,73 L318,57 L337,65 L356,74 L375,59 L395,52 L415,66 L434,60 L454,71 L472,56 L492,63 L512,72 L533,54 L554,48 L574,61 L594,57 L614,67 L634,52 L654,59 L674,70 L694,55 L716,47 L737,60 L757,54 L778,66 L798,51 L819,58 L840,69 L861,54 L882,49 L903,63 L924,57 L945,68 L966,53 L987,61 L1008,71 L1029,55 L1050,49 L1072,64 L1093,57 L1114,68 L1136,52 L1157,60 L1179,72 L1200,56 L1222,51 L1244,65 L1265,59 L1287,72 L1309,57 L1331,64 L1354,74 L1376,60 L1399,68 L1420,62 L1440,66 L1440,110 L0,110 Z"></path>
     </svg>
   </div>
 

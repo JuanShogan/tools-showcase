@@ -3008,11 +3008,12 @@ html[data-theme="oscillo"] {
 }
 .art-intro-skip:hover { color: #fff; border-color: rgba(255, 110, 42, .65); }
 
-/* ── Act 1 & Act 2: 双名画动态舞台（295vh 粘性视口） ── */
+/* ── Act 1 & Act 2: 双名画分层互动舞台（410vh 粘性视口，细腻控制每一拍交互） ── */
 .art-prologue {
+  --u: clamp(8.4px, min(1vw, 1.72vh), 20px);
   position: relative;
-  height: 295vh;
-  background: #070709;
+  height: 410vh;
+  background: #06070c;
   z-index: 2;
 }
 .art-stage {
@@ -3021,11 +3022,21 @@ html[data-theme="oscillo"] {
   height: 100vh;
   width: 100%;
   overflow: hidden;
-  background: #070709;
+  overflow: clip;
+  background: #06070c;
+  perspective: 1100px;
 }
 .art-layer {
   position: absolute;
-  inset: -24px;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  will-change: transform, clip-path;
+}
+.art-sky-wrap,
+.art-cosmos-wrap {
+  position: absolute;
+  inset: -6%;
   will-change: transform;
 }
 .art-painting {
@@ -3042,52 +3053,269 @@ html[data-theme="oscillo"] {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 8;
 }
 .art-v1 {
+  z-index: 6;
   background:
-    radial-gradient(ellipse 68% 60% at 50% 48%, rgba(12, 14, 18, .12) 0%, rgba(8, 10, 14, .46) 100%),
-    linear-gradient(180deg, rgba(7, 8, 10, .48) 0%, transparent 22%, transparent 78%, rgba(7, 8, 10, .55) 100%);
+    radial-gradient(ellipse 72% 62% at 50% 48%, rgba(12, 14, 18, .06) 0%, rgba(7, 9, 13, .44) 100%),
+    linear-gradient(180deg, rgba(7, 8, 10, .48) 0%, transparent 20%, transparent 78%, rgba(7, 8, 10, .52) 100%);
 }
+/* 画作二暗角压在星海背景上方、所有前景器物与样张卡下方，确保卡片与银色笔记本清澈通透 */
 .art-v2 {
+  z-index: 2;
   background:
-    radial-gradient(ellipse 75% 65% at 62% 52%, transparent 20%, rgba(5, 6, 12, .52) 100%),
-    linear-gradient(180deg, rgba(5, 6, 12, .45) 0%, transparent 25%, transparent 74%, rgba(5, 6, 12, .65) 100%);
+    radial-gradient(ellipse 78% 68% at 62% 52%, transparent 26%, rgba(4, 6, 12, .50) 100%),
+    linear-gradient(180deg, rgba(5, 6, 12, .44) 0%, transparent 22%, transparent 78%, rgba(5, 6, 12, .54) 100%);
 }
 
-/* 第二幅名画由 JS 动态驱动 clip-path 星空传送门揭幕 */
-.art-p2-wrap {
+/* ── 独立可动油画元素（基于中心触指坐标 --u，全分辨率精准对齐） ── */
+.art-prop {
+  position: absolute;
+  will-change: transform, filter, opacity;
+  user-select: none;
+  pointer-events: none;
+  outline: none;
+}
+.art-prop:focus { outline: none; }
+.art-prop:focus-visible {
+  outline: 2px solid rgba(255, 118, 42, .85);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+.art-prop img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 画作一 · 左人物（552x479，最右指尖位于 98.19% x, 41.75% y） */
+.art-p1-left {
+  width: calc(43.5 * var(--u));
+  /* 让指尖在 transform=0 时精确落在 (50% - 0.3u, 49%) */
+  left: calc(50% - 43.5 * var(--u) * 0.982 - 0.3 * var(--u));
+  top: calc(49% - 43.5 * var(--u) * 0.8678 * 0.4175);
   z-index: 3;
+  transform-origin: 95% 42%;
+  filter: drop-shadow(0 18px 28px rgba(10, 14, 22, .34));
+}
+
+/* 画作一 · 独立 3D 翻转滑板（640x220，最终落点精确吻合左人物后脚下方） */
+.art-p1-board {
+  width: calc(20.8 * var(--u));
+  left: calc(50% - 37.8 * var(--u));
+  top: calc(49% + 14.2 * var(--u));
+  z-index: 2;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.art-board-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  filter: drop-shadow(0 16px 22px rgba(8, 12, 20, .42));
+  transition: filter .25s ease;
+}
+.art-p1-board:hover .art-board-inner {
+  filter: drop-shadow(0 20px 26px rgba(255, 86, 20, .38));
+}
+.art-board-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -14%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(6, 10, 18, .42) 0%, transparent 72%);
+  filter: blur(6px);
+  pointer-events: none;
+  opacity: .35;
+}
+
+/* 画作一 · 右人物（789x615，最左指尖位于 1.39% x, 37.24% y） */
+.art-p1-right {
+  width: calc(45.5 * var(--u));
+  /* 让指尖在 transform=0 时精确落在 (50% + 0.3u, 49%) */
+  left: calc(50% + 0.3 * var(--u) - 45.5 * var(--u) * 0.0139);
+  top: calc(49% - 45.5 * var(--u) * 0.7795 * 0.3724);
+  z-index: 3;
+  transform-origin: 4% 37%;
+  filter: drop-shadow(0 18px 28px rgba(10, 14, 22, .34));
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* 信号橙发光机械键盘呼吸光晕（实时叠加在右人物手提键盘后方） */
+.art-kbd-glow {
+  position: absolute;
+  right: 11%;
+  top: 46%;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 114, 34, .68) 0%, rgba(255, 79, 0, .28) 44%, transparent 74%);
+  mix-blend-mode: screen;
+  filter: blur(12px);
+  pointer-events: none;
+  animation: kbdPulse 3.4s ease-in-out infinite alternate;
+  transition: transform .35s var(--ease), opacity .35s ease;
+}
+.art-p1-right.is-pulsing .art-kbd-glow {
+  transform: scale(1.48);
+  opacity: 1;
+}
+@keyframes kbdPulse {
+  from { opacity: .48; transform: scale(.92); }
+  to   { opacity: .88; transform: scale(1.1); }
+}
+
+/* ── 画作一银版蚀刻双轨层（z-index: 3，位于彩色层之上、画作二星空门之下） ── */
+.art-p1-wrap { z-index: 1; }
+.art-p1-etch-wrap {
+  z-index: 3;
+  pointer-events: none;
+  clip-path: circle(0% at 50% 49%);
+  -webkit-clip-path: circle(0% at 50% 49%);
+  opacity: 0;
+}
+.art-etch-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 68% at 50% 49%, #060913 0%, #090c18 65%, #05060b 100%);
+}
+.art-p1-etch-wrap .art-prop {
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(236, 244, 255, .38));
+}
+.art-p1-etch-wrap .art-board-inner {
+  filter: drop-shadow(0 0 7px rgba(236, 244, 255, .42));
+}
+.art-p1-etch-wrap .art-p1-sky {
+  opacity: .72;
+  mix-blend-mode: screen;
+}
+
+/* ── 画作二：《星夜造物者》多层 2.5D 舞台（z-index: 4，由 JS 驱动有机星空裁切揭幕） ── */
+.art-p2-wrap {
+  z-index: 4;
   clip-path: circle(0% at 50% 49%);
   -webkit-clip-path: circle(0% at 50% 49%);
   will-change: clip-path;
 }
-/* 笔记本屏幕呼吸微光 */
-.art-laptop-glow {
-  position: absolute;
-  left: 39%;
-  top: 66%;
-  width: 240px;
-  height: 180px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 174, 88, .34) 0%, rgba(255, 92, 24, .12) 45%, transparent 74%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: laptopBreath 4.2s ease-in-out infinite alternate;
-}
-@keyframes laptopBreath {
-  from { opacity: .55; transform: translate(-50%, -50%) scale(.94); }
-  to   { opacity: .95; transform: translate(-50%, -50%) scale(1.1); }
+.art-p2-wrap .art-cosmos-wrap {
+  z-index: 1;
 }
 
-/* 指尖中央过曝星芒 + 水平镜头耀斑 */
+/* 画作二：夹在星海(z:1~2)与前景器物(z:4~7)之间的巨型衬线大标题 */
+.art-overlay-2 {
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+.art-p2-head {
+  max-width: 620px;
+  text-align: left;
+  will-change: transform, opacity;
+}
+
+/* 画作二 · 造物者肖像（654x734，右侧沉稳构图，随滚动由近景平滑后拉） */
+.art-p2-artisan {
+  z-index: 4;
+  right: clamp(-20px, 3vw, 72px);
+  bottom: -4vh;
+  width: clamp(320px, 44 * var(--u), 760px);
+  transform-origin: 58% 36%;
+  filter: drop-shadow(-18px 14px 36px rgba(3, 5, 12, .72));
+}
+.art-artisan-rim {
+  position: absolute;
+  left: 16%;
+  top: 22%;
+  width: 58%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 146, 56, .26) 0%, rgba(255, 92, 24, .09) 48%, transparent 74%);
+  mix-blend-mode: screen;
+  filter: blur(18px);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* 画作二 · 古铜黄铜浑天仪（534x640，左下独立景深滑入 + 可点击交互律动） */
+.art-p2-armillary {
+  z-index: 5;
+  left: clamp(192px, 15vw, 245px);
+  bottom: 4.5vh;
+  width: clamp(146px, 17.5 * var(--u), 278px);
+  transform-origin: 50% 62%;
+  filter: drop-shadow(0 18px 34px rgba(2, 4, 10, .78));
+  pointer-events: auto;
+  cursor: pointer;
+}
+.art-p2-armillary:hover {
+  filter: drop-shadow(0 18px 36px rgba(255, 194, 88, .36));
+}
+
+/* 画作二 · 银色铝制笔记本（780x475，随滚动从底部升入前景，位于大标题之上、双手正前方） */
+.art-p2-laptop {
+  z-index: 6;
+  left: clamp(29%, 32.5vw, 38%);
+  bottom: -1.5vh;
+  width: clamp(250px, 31.5 * var(--u), 495px);
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 24px 48px rgba(2, 4, 12, .85));
+}
+
+/* 笔记本屏幕呼吸微光（绑定在笔记本图层内部随笔记本一同上滑） */
+.art-laptop-glow {
+  position: absolute;
+  left: 56%;
+  top: 34%;
+  width: 80%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 96, .46) 0%, rgba(255, 96, 26, .18) 45%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: laptopBreath 4s ease-in-out infinite alternate;
+}
+@keyframes laptopBreath {
+  from { opacity: .52; transform: translate(-50%, -50%) scale(.92); }
+  to   { opacity: .96; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* 交互样张卡独立舞台（位于笔记本左上方，清晰展示笔记本屏幕同时无缝衔接撕纸宣言边缘） */
+.art-specimen-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 28px 18vh clamp(195px, 19.5vw, 290px);
+  pointer-events: none;
+}
+
+/* 指尖中央过曝等离子星芒 + 水平镜头耀斑 + 冲击环 */
 .art-spark {
   position: absolute;
   left: 50%;
   top: 49%;
-  width: 74px;
-  height: 74px;
-  z-index: 4;
+  width: 82px;
+  height: 82px;
+  z-index: 6;
   transform: translate(-50%, -50%);
   pointer-events: none;
   mix-blend-mode: screen;
@@ -3097,18 +3325,26 @@ html[data-theme="oscillo"] {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, rgba(255, 236, 198, .92) 26%, rgba(255, 118, 42, .52) 52%, transparent 75%);
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 244, 214, .96) 24%, rgba(255, 122, 44, .58) 52%, transparent 76%);
   filter: blur(2px);
 }
 .spark-flare {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 220px;
+  width: 260px;
   height: 4px;
   transform: translate(-50%, -50%);
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 224, 175, .7) 35%, #ffffff 50%, rgba(255, 224, 175, .7) 65%, transparent 100%);
-  filter: blur(1.5px);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 224, 175, .75) 32%, #ffffff 50%, rgba(255, 224, 175, .75) 68%, transparent 100%);
+  filter: blur(1.4px);
+}
+.spark-ring {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 242, 215, .55);
+  filter: blur(1px);
+  opacity: .65;
 }
 
 .art-portal-canvas {
@@ -3120,27 +3356,53 @@ html[data-theme="oscillo"] {
   pointer-events: none;
 }
 
-/* 左侧画廊罗马数字章节导览 */
+/* 左侧画廊罗马数字章节导览 + 实时滚动刻度轨 */
 .art-rail {
   position: absolute;
-  left: 28px;
-  bottom: 42px;
-  z-index: 8;
+  left: 26px;
+  bottom: 38px;
+  z-index: 9;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 176px;
+  width: 172px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(8, 10, 15, .44) 0%, rgba(8, 10, 15, .64) 100%);
+  border: 1px solid rgba(255, 255, 255, .09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.art-rail-track {
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.art-rail-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ff7a33, #ffd8a8);
+  transform-origin: top center;
+  transform: scaleY(0.06);
+  will-change: transform;
 }
 .art-rail-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  color: rgba(245, 242, 235, .64);
+  color: rgba(245, 242, 235, .68);
   padding: 3px 0;
   border-bottom: 1px solid rgba(255, 255, 255, .07);
   transition: color .25s, border-color .25s, transform .25s var(--ease);
 }
+.art-rail-item:last-child { border-bottom-color: transparent; }
 .art-rail-item em {
   font-style: normal;
   font-family: var(--serif);
@@ -3158,7 +3420,7 @@ html[data-theme="oscillo"] {
 .art-overlay {
   position: absolute;
   inset: 0;
-  z-index: 7;
+  z-index: 8;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3166,28 +3428,29 @@ html[data-theme="oscillo"] {
   padding: 72px 24px 64px;
   color: #f7f4ee;
   will-change: transform, opacity;
+  pointer-events: none;
 }
 .art-frame-box {
-  width: min(470px, 88vw);
-  padding: 34px 32px 30px;
-  border: 1px solid rgba(255, 252, 245, .44);
-  background: linear-gradient(180deg, rgba(10, 12, 16, .28) 0%, rgba(10, 12, 16, .48) 100%);
+  width: min(440px, 84vw);
+  padding: 30px 28px 26px;
+  border: 1px solid rgba(255, 252, 245, .48);
+  background: linear-gradient(180deg, rgba(10, 12, 16, .24) 0%, rgba(10, 12, 16, .44) 100%);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   text-align: center;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
 }
 .art-kicker {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(255, 235, 210, .86);
+  color: rgba(255, 235, 210, .88);
   margin-bottom: 10px;
 }
 .art-display {
   font-family: var(--serif);
-  font-size: clamp(36px, 5.2vw, 66px);
+  font-size: clamp(34px, 4.9vw, 62px);
   font-weight: 400;
   letter-spacing: -.015em;
   line-height: 1.02;
@@ -3200,42 +3463,29 @@ html[data-theme="oscillo"] {
   color: #ffd3b6;
 }
 .art-display.giant-serif {
-  font-size: clamp(46px, 7.6vw, 108px);
+  font-size: clamp(48px, 7.8vw, 114px);
 }
 .art-caption {
   margin-top: 14px;
-  font-size: clamp(13.5px, 1.35vw, 15.5px);
+  font-size: clamp(13.5px, 1.3vw, 15.5px);
   line-height: 1.65;
-  color: rgba(246, 243, 236, .88);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+  color: rgba(246, 243, 236, .9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .62);
 }
 
-/* 画作二：左上星海大标题 + 底部升起 UI 样张卡 */
-.art-overlay-2 {
-  opacity: 0;
-  pointer-events: none;
-  align-items: flex-start;
-  justify-content: space-between;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 112px 32px 104px;
-}
-.art-p2-head {
-  max-width: 560px;
-  text-align: left;
-}
 .art-specimen {
-  align-self: center;
-  width: min(390px, 86vw);
+  width: min(334px, 84vw);
   border-radius: 14px;
   overflow: hidden;
-  background: rgba(246, 243, 236, .95);
+  background: rgba(248, 246, 240, .97);
   color: #171614;
-  border: 1px solid rgba(255, 255, 255, .6);
-  box-shadow: 0 26px 70px rgba(0, 0, 0, .55);
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 26px 68px rgba(0, 0, 0, .54);
   opacity: 0;
+  pointer-events: none;
   will-change: transform, opacity;
 }
+.art-specimen.is-ready { pointer-events: auto; }
 .specimen-bar {
   display: flex;
   align-items: center;
@@ -3316,7 +3566,7 @@ html[data-theme="oscillo"] {
 /* ── 多层纤维撕纸转场 + 博物馆宣言页 ── */
 .art-manifesto {
   position: relative;
-  z-index: 4;
+  z-index: 6;
   background: var(--paper-sheet);
   color: var(--paper-ink);
   background-image:
@@ -3332,8 +3582,8 @@ html[data-theme="oscillo"] {
   pointer-events: none;
 }
 .torn-top {
-  margin-top: -90px;
-  height: 94px;
+  margin-top: -102px;
+  height: 106px;
   z-index: 6;
 }
 .torn-bottom {
@@ -3470,15 +3720,45 @@ html[data-theme="oscillo"] .m-card { border-color: var(--border); }
   line-height: 1.45;
 }
 
+@media (max-width: 1120px) {
+  .art-p2-armillary { left: clamp(160px, 14vw, 220px); }
+  .art-p2-laptop { left: 28%; }
+  .art-specimen-stage { padding: 0 24px 16vh clamp(185px, 19vw, 260px); }
+}
 @media (max-width: 900px) {
   .art-rail { display: none; }
+  .art-p2-armillary { left: 22px; bottom: 6vh; }
+  .art-p2-laptop { left: 20%; bottom: -1.5vh; }
+  .art-specimen-stage {
+    padding: 0 20px 15vh;
+    justify-content: center;
+  }
   .manifesto-grid { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 680px) {
-  .art-prologue { height: 260vh; }
-  .art-frame-box { padding: 24px 20px; }
-  .art-overlay-2 { padding: 84px 18px 94px; }
-  .torn-top { margin-top: -64px; height: 68px; }
+  .art-prologue {
+    --u: clamp(5.8px, 1.56vw, 9px);
+    height: 345vh;
+  }
+  .art-frame-box { padding: 22px 18px; }
+  .art-overlay-2 { padding: 0 18px; }
+  .art-p2-artisan {
+    width: 76vw;
+    right: -10vw;
+    bottom: 6vh;
+  }
+  .art-p2-armillary {
+    width: 32vw;
+    left: 10px;
+    bottom: 13vh;
+  }
+  .art-p2-laptop {
+    width: 62vw;
+    left: 10vw;
+    bottom: -1vh;
+  }
+  .art-specimen-stage { padding: 0 16px 7vh; }
+  .torn-top { margin-top: -68px; height: 72px; }
   .torn-bottom { height: 58px; }
   .manifesto-wrap { padding: 40px 18px 64px; }
   .manifesto-cards { grid-template-columns: 1fr; }
@@ -3487,7 +3767,7 @@ html[data-theme="oscillo"] .m-card { border-color: var(--border); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .line-mask > span { opacity: 1; transform: none; filter: none; transition: none; }
-  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot, .art-laptop-glow, .art-scroll-hint i { animation: none !important; }
+  .dev-dot, .live-dot, .orb, .giant, .sound-bars i, .swarm-live-dot, .art-laptop-glow, .art-kbd-glow, .art-scroll-hint i { animation: none !important; }
   .tile, .btn-pill, .spec-card, .modal-sheet, .cmd-box, .back-top { transition: none; }
   .art-intro-overlay { display: none !important; }
 }
