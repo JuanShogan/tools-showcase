@@ -1093,8 +1093,6 @@
       { group: g.theme, title: t('theme.braun'), desc: 'Dieter Rams Warm Anodized Grey + Burnt Orange', keywords: 'theme light braun grey field 皮肤 博朗 暖灰 亮色 ブラウン テーマ', action: function () { applyTheme('braun'); } },
       { group: g.theme, title: t('theme.oscillo'), desc: 'Lab CRT Phosphor Oscilloscope Green', keywords: 'theme oscillo terminal green crt 皮肤 示波器 绿屏 オシロ テーマ', action: function () { applyTheme('oscillo'); } },
 
-      { group: g.fun, title: t('cmd.tangPlay'), desc: t('cmd.tangPlayDesc'), keywords: 'tang radio music audio play shuffle bgm 唐曲 音乐 随机 播放 糖 歌 ラジオ', action: function () { if (global.ShoganTang) { global.ShoganTang.openRandom({ announce: true }); } } },
-      { group: g.fun, title: t('cmd.tangNext'), desc: t('cmd.tangNextDesc'), keywords: 'tang next skip track 下一首 切歌 随机 唐曲', action: function () { if (global.ShoganTang) { global.ShoganTang.open(); global.ShoganTang.next(); } } },
       {
         group: g.fun,
         title: t('nav.soundAria'),
