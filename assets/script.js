@@ -336,32 +336,32 @@
     var lang = getLang();
     var copy = {
       'zh-CN': {
-        r1: '中文实验报告技能与零依赖 Word/OMML 排版工具集：只填模板 / 去 AI 味 / 公式编辑器 / 多语言代码块 / 三线表',
+        r1: '中文学术论文级报告技能与零依赖 Word/OMML 排版工具集：模板填充 / 独立成文 / 去 AI 味 / 原生公式 / 三线表 / 算法框',
         r2: '个人开源工具展示站与在线迷你工作台，纯静态零构建，支持四语切换与多套氛围皮肤',
         e1: '新增简体/繁体/英文/日文多语言切换与本地化 AI 味检测词库',
         e2: '升级交互工作台、Before/After 拖拽对比、命令面板与机械音效',
-        e3: 'v2.0.0：新增多语言高亮、LaTeX 直转原生 OMML 与 inspect/check CLI'
+        e3: 'v3.0.0：更名 cn-academic-report，双模式成稿、八大论文级准则，新增 R7 交叉引用与 R8 文献闭环体检'
       },
       'zh-TW': {
-        r1: '中文實驗報告技能與零依賴 Word/OMML 排版工具集：只填範本 / 去 AI 味 / 公式編輯器 / 多語言程式碼區塊 / 三線表',
+        r1: '中文學術論文級報告技能與零依賴 Word/OMML 排版工具集：範本填充 / 獨立成文 / 去 AI 味 / 原生公式 / 三線表 / 演算法框',
         r2: '個人開源工具展示站與線上迷你工作台，純靜態零建置，支援四語切換與多套氛圍皮膚',
         e1: '新增簡體／繁體／英文／日文多語言切換與在地化 AI 味詞庫',
         e2: '升級互動工作台、Before/After 拖曳對比、命令面板與機械音效',
-        e3: 'v2.0.0：新增多語言著色、LaTeX 直轉原生 OMML 與 inspect/check CLI'
+        e3: 'v3.0.0：更名 cn-academic-report，雙模式成稿、八大論文級準則，新增 R7 交叉引用與 R8 文獻閉環體檢'
       },
       'en': {
-        r1: 'Chinese lab-report skill & zero-dep Word/OMML toolkit: template-safe filling, de-AI prose, native equations, multi-lang code & three-line tables',
+        r1: 'Academic-grade report skill & zero-dep Word/OMML toolkit: template fill / paper mode / de-AI prose / native math / three-line tables / algorithm boxes',
         r2: 'Personal open-source showcase & live browser workbench — pure static craft with 4 languages and 3 themes',
         e1: 'Add 4-language i18n switcher (ZH/TW/EN/JA) with localized workbench detectors',
         e2: 'Launch interactive mini workbench, Before/After drag curtain, ⌘K palette & tactile sound',
-        e3: 'v2.0.0: Multi-language highlighting, pure-Python LaTeX→OMML & inspect/check CLI'
+        e3: 'v3.0.0: renamed cn-academic-report — dual-mode drafting, 8 paper-grade rules, cross-ref (R7) & citation-closure (R8) checks'
       },
       'ja': {
-        r1: '実験レポート向けスキル＆依存最小限 Word/OMML ツール集：テンプレ保護・脱AI文体・ネイティブ数式・三線表',
+        r1: '学術論文水準レポート用スキル＆依存最小限 Word/OMML ツール集：テンプレ填充 / 一から執筆 / 脱AI文体 / ネイティブ数式 / 三線表 / アルゴリズム枠',
         r2: '個人のOSS作品展示＆ブラウザ内ミニ作業台（4言語切替・3テーマ・ビルド不要）',
         e1: '4言語切替（簡体字・繁体字・英語・日本語）と多言語AI文体チェックを追加',
         e2: 'ミニ作業台、Before/After 比較カーテン、⌘K パレット、メカニカル効果音を実装',
-        e3: 'v2.0.0：多言語ハイライト、LaTeX→OMML 変換、inspect/check CLI を追加'
+        e3: 'v3.0.0：cn-academic-report に改名。二モード執筆・論文水準8原則、R7 相互参照／R8 文献検査を追加'
       }
     }[lang] || {};
 
@@ -369,7 +369,7 @@
       live: false,
       repos: [
         {
-          name: 'cn-lab-report',
+          name: 'cn-academic-report',
           html_url: 'https://github.com/JuanShogan/cn-lab-report',
           description: copy.r1,
           language: 'Python',
@@ -538,13 +538,13 @@
   var TILE_META_I18N = {
     'zh-CN': [
       {
-        badge: '已出库 · v2.0.0', title: 'cn-lab-report', percent: 100,
-        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 仓库',
-        desc: '中文实验/上机报告写作技能与零依赖 Word 工具集。支持 Antigravity、Claude Code、Codex、DSH 及纯对话提示词，内置模板 inspect 与六条红线 check 体检。',
+        badge: '已出库 · v3.0.0', title: 'cn-academic-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-academic-report 仓库',
+        desc: '中文学术论文级报告写作技能与零依赖 Word 工具集。模板填充 / 独立成文双模式，支持 Antigravity、Claude Code、Codex、DSH 及纯对话提示词，内置模板 inspect 与 R1–R8 八条准则 check 体检。',
         tasks: [
           { state: 'done', text: '零依赖 LaTeX → Word 原生 OMML 公式编辑器对象' },
           { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多语言高亮代码块' },
-          { state: 'done', text: '表格式模板单元格尾段防损坏 + 17 项回归测试全绿' }
+          { state: 'done', text: '表格式模板单元格尾段防损坏 + 37 项回归测试全绿' }
         ]
       },
       {
@@ -580,13 +580,13 @@
     ],
     'zh-TW': [
       {
-        badge: '已出庫 · v2.0.0', title: 'cn-lab-report', percent: 100,
-        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-lab-report 倉庫',
-        desc: '中文實驗／上機報告寫作技能與零依賴 Word 工具集。支援 Antigravity、Claude Code、Codex、DSH 及純對話提示詞，內建範本 inspect 與六條紅線 check 體檢。',
+        badge: '已出庫 · v3.0.0', title: 'cn-academic-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: '前往 cn-academic-report 倉庫',
+        desc: '中文學術論文級報告寫作技能與零依賴 Word 工具集。範本填充／獨立成文雙模式，支援 Antigravity、Claude Code、Codex、DSH 及純對話提示詞，內建範本 inspect 與 R1–R8 八條準則 check 體檢。',
         tasks: [
           { state: 'done', text: '零依賴 LaTeX → Word 原生 OMML 公式編輯器物件' },
           { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多語言高亮程式碼區塊' },
-          { state: 'done', text: '表格式範本儲存格尾段防損壞 + 17 項回歸測試全綠' }
+          { state: 'done', text: '表格式範本儲存格尾段防損壞 + 37 項回歸測試全綠' }
         ]
       },
       {
@@ -622,13 +622,13 @@
     ],
     'en': [
       {
-        badge: 'Shipped · v2.0.0', title: 'cn-lab-report', percent: 100,
-        url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'Open cn-lab-report Repo',
-        desc: 'Agent skill & zero-dep Python Word toolkit for Chinese lab reports. Works with Antigravity, Claude Code, Codex, DSH, or plain chat prompts, complete with inspect & check CLI.',
+        badge: 'Shipped · v3.0.0', title: 'cn-academic-report', percent: 100,
+        url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'Open cn-academic-report Repo',
+        desc: 'Academic-grade Chinese report skill & zero-dep Word toolkit. Dual mode (template fill / write from scratch) for Antigravity, Claude Code, Codex, DSH and plain chat prompts, with template inspect and R1–R8 rule checks.',
         tasks: [
           { state: 'done', text: 'Zero-dep LaTeX → native editable Word OMML equations' },
           { state: 'done', text: 'Multi-language syntax highlighting (Python 3.12+, C/C++, Java, SQL)' },
-          { state: 'done', text: 'Table-cell corruption guard + 17 automated pytest checks passing' }
+          { state: 'done', text: 'Table-cell corruption guard + 37 automated pytest checks passing' }
         ]
       },
       {
@@ -664,13 +664,13 @@
     ],
     'ja': [
       {
-        badge: '出荷済 · v2.0.0', title: 'cn-lab-report', percent: 100,
+        badge: '出荷済 · v3.0.0', title: 'cn-academic-report', percent: 100,
         url: 'https://github.com/JuanShogan/cn-lab-report', cta: 'GitHub リポジトリへ',
-        desc: '実験レポート向けの Agent スキル＆Word ツール集。Antigravity・Claude Code・Codex・DSH に対応し、inspect / check CLI を内蔵。',
+        desc: '中国語の学術論文水準レポート作成スキル＆依存最小限 Word ツール集。テンプレ填充／一から執筆の二モード対応（Antigravity / Claude Code / Codex / DSH / チャット指示）、テンプレ inspect と R1–R8 八原則 check 内蔵。',
         tasks: [
           { state: 'done', text: '外部ツール不要の LaTeX → Word ネイティブ OMML 数式変換' },
           { state: 'done', text: 'Python 3.12+ / C / C++ / Java / SQL 多言語シンタックス着色' },
-          { state: 'done', text: '表セル破損ガード＋17件の自動テスト全通過' }
+          { state: 'done', text: '表セル破損ガード＋37件の自動テスト全通過' }
         ]
       },
       {
@@ -1113,7 +1113,7 @@
       { group: g.fun, title: t('about.zen'), desc: 'Fullscreen Apple Standby clock', keywords: 'zen clock standby 禅 时钟 专注 時計', action: openZenMode },
       { group: g.fun, title: 'Zero Gravity (gravity)', desc: 'Float cards for 3.5 seconds', keywords: 'gravity float matrix 失重 漂浮 彩蛋 無重力', action: triggerGravity },
 
-      { group: g.nav, title: 'cn-lab-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
+      { group: g.nav, title: 'cn-academic-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
       { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
       { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
     ];
