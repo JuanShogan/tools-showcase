@@ -338,6 +338,8 @@
       'zh-CN': {
         r1: '中文学术论文级报告技能与零依赖 Word/OMML 排版工具集：模板填充 / 独立成文 / 去 AI 味 / 原生公式 / 三线表 / 算法框',
         r2: '个人开源工具展示站与在线迷你工作台，纯静态零构建，支持四语切换与多套氛围皮肤',
+        r3: '开源仓库等距微缩城市测绘仪：将 GitHub 仓库或本地目录实时渲染为 360° 立体代码都市，支持蓝图/热力与 2× 海报导出',
+        e0: '上架 NO.02 开源作品 repo-city 等距微缩代码城市测绘仪',
         e1: '新增简体/繁体/英文/日文多语言切换与本地化 AI 味检测词库',
         e2: '升级交互工作台、Before/After 拖拽对比、命令面板与机械音效',
         e3: 'v3.0.0：更名 cn-academic-report，双模式成稿、八大论文级准则，新增 R7 交叉引用与 R8 文献闭环体检'
@@ -345,6 +347,8 @@
       'zh-TW': {
         r1: '中文學術論文級報告技能與零依賴 Word/OMML 排版工具集：範本填充 / 獨立成文 / 去 AI 味 / 原生公式 / 三線表 / 演算法框',
         r2: '個人開源工具展示站與線上迷你工作台，純靜態零建置，支援四語切換與多套氛圍皮膚',
+        r3: '開源倉庫等距微縮城市測繪儀：將 GitHub 倉庫或本機目錄即時渲染為 360° 立體程式碼都市，支援藍圖／熱力與 2× 海報匯出',
+        e0: '上架 NO.02 開源作品 repo-city 等距微縮程式碼城市測繪儀',
         e1: '新增簡體／繁體／英文／日文多語言切換與在地化 AI 味詞庫',
         e2: '升級互動工作台、Before/After 拖曳對比、命令面板與機械音效',
         e3: 'v3.0.0：更名 cn-academic-report，雙模式成稿、八大論文級準則，新增 R7 交叉引用與 R8 文獻閉環體檢'
@@ -352,6 +356,8 @@
       'en': {
         r1: 'Academic-grade report skill & zero-dep Word/OMML toolkit: template fill / paper mode / de-AI prose / native math / three-line tables / algorithm boxes',
         r2: 'Personal open-source showcase & live browser workbench — pure static craft with 4 languages and 3 themes',
+        r3: 'Isometric 3D code metropolis surveyor — visualize any GitHub repo or local folder with blueprint/heatmap modes & 2× poster PNG export',
+        e0: 'Shipped NO.02 open-source instrument: repo-city isometric code metropolis',
         e1: 'Add 4-language i18n switcher (ZH/TW/EN/JA) with localized workbench detectors',
         e2: 'Launch interactive mini workbench, Before/After drag curtain, ⌘K palette & tactile sound',
         e3: 'v3.0.0: renamed cn-academic-report — dual-mode drafting, 8 paper-grade rules, cross-ref (R7) & citation-closure (R8) checks'
@@ -359,6 +365,8 @@
       'ja': {
         r1: '学術論文水準レポート用スキル＆依存最小限 Word/OMML ツール集：テンプレ填充 / 一から執筆 / 脱AI文体 / ネイティブ数式 / 三線表 / アルゴリズム枠',
         r2: '個人のOSS作品展示＆ブラウザ内ミニ作業台（4言語切替・3テーマ・ビルド不要）',
+        r3: 'GitHub リポジトリやローカルフォルダを360°立体ミニチュア都市へ可視化する静的ツール（ブループリント／ヒートマップ／2×ポスター出力）',
+        e0: 'NO.02 OSS作品 repo-city（立体コード都市）を公開・カタログ掲載',
         e1: '4言語切替（簡体字・繁体字・英語・日本語）と多言語AI文体チェックを追加',
         e2: 'ミニ作業台、Before/After 比較カーテン、⌘K パレット、メカニカル効果音を実装',
         e3: 'v3.0.0：cn-academic-report に改名。二モード執筆・論文水準8原則、R7 相互参照／R8 文献検査を追加'
@@ -368,6 +376,14 @@
     return {
       live: false,
       repos: [
+        {
+          name: 'repo-city',
+          html_url: 'https://github.com/JuanShogan/repo-city',
+          description: copy.r3,
+          language: 'JavaScript',
+          stargazers_count: 1,
+          pushed_at: new Date().toISOString()
+        },
         {
           name: 'cn-academic-report',
           html_url: 'https://github.com/JuanShogan/cn-lab-report',
@@ -386,6 +402,7 @@
         }
       ],
       events: [
+        { repo: 'JuanShogan/repo-city', url: 'https://github.com/JuanShogan/repo-city', msg: copy.e0, date: new Date().toISOString() },
         { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e1, date: new Date().toISOString() },
         { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e2, date: new Date(Date.now() - 86400000).toISOString() },
         { repo: 'JuanShogan/cn-lab-report',  url: 'https://github.com/JuanShogan/cn-lab-report',  msg: copy.e3, date: new Date(Date.now() - 3 * 86400000).toISOString() }
@@ -548,13 +565,13 @@
         ]
       },
       {
-        badge: '校准中 · 02', title: 'NO.02 · 影音压制器', percent: 60,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
-        desc: '围绕 yt-dlp 与 ffmpeg 的轻量图形化封装，主打单文件低占用、中文文件名安全处理和一键压体积。',
+        badge: '已出库 · v1.0.0', title: 'repo-city', percent: 100,
+        url: 'https://github.com/JuanShogan/repo-city', cta: '前往 repo-city 仓库',
+        desc: '纯静态零构建的开源仓库等距微缩城市测绘仪。输入任意 GitHub 仓库或直接拖入本地文件夹，按目录街区与语言权重渲染可 360° 环绕的精密立体代码都市。',
         tasks: [
-          { state: 'done', text: '核心下载与转码链路在本地跑通' },
-          { state: 'doing', text: '排查异常文件名与中文路径边界' },
-          { state: 'todo', text: '补充图文上手指南与打包发布' }
+          { state: 'done', text: 'Squarified Treemap 街区路网 + 60fps HiDPI 360° 立体渲染引擎' },
+          { state: 'done', text: 'GitHub 实时测绘 / 本地目录零上传直连 / 建筑检视与在线源码预览' },
+          { state: 'done', text: '三套工业皮肤 + 实体/蓝图/热力模式 + 2× 精密测绘海报 PNG 导出' }
         ]
       },
       {
@@ -590,13 +607,13 @@
         ]
       },
       {
-        badge: '校準中 · 02', title: 'NO.02 · 影音壓製器', percent: 60,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
-        desc: '圍繞 yt-dlp 與 ffmpeg 的輕量圖形化封裝，主打單檔低佔用、中文檔名安全處理與一鍵壓體積。',
+        badge: '已出庫 · v1.0.0', title: 'repo-city', percent: 100,
+        url: 'https://github.com/JuanShogan/repo-city', cta: '前往 repo-city 倉庫',
+        desc: '純靜態零建置的開源倉庫等距微縮城市測繪儀。輸入任意 GitHub 倉庫或直接拖入本機資料夾，依目錄街區與語言權重渲染可 360° 環繞的精密立體程式碼都市。',
         tasks: [
-          { state: 'done', text: '核心下載與轉檔鏈路已於本機跑通' },
-          { state: 'doing', text: '排查異常檔名與中文路徑邊界' },
-          { state: 'todo', text: '補充圖文上手指南與打包發布' }
+          { state: 'done', text: 'Squarified Treemap 街區路網 + 60fps HiDPI 360° 立體渲染引擎' },
+          { state: 'done', text: 'GitHub 即時測繪／本機目錄零上傳直連／建築檢視與線上原始碼預覽' },
+          { state: 'done', text: '三套工業皮膚 + 實體／藍圖／熱力模式 + 2× 精密測繪海報 PNG 匯出' }
         ]
       },
       {
@@ -632,13 +649,13 @@
         ]
       },
       {
-        badge: 'WIP · 02', title: 'NO.02 · Media Press', percent: 60,
-        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
-        desc: 'Clean desktop wrapper over yt-dlp and ffmpeg focused on compact size, safe filenames, and one-click shrinking.',
+        badge: 'Shipped · v1.0.0', title: 'repo-city', percent: 100,
+        url: 'https://github.com/JuanShogan/repo-city', cta: 'Open repo-city Repo',
+        desc: 'Zero-build isometric 3D code metropolis surveyor. Enter any GitHub repository or drop a local folder to explore directories as illuminated architectural districts with 360° orbit.',
         tasks: [
-          { state: 'done', text: 'Core download & transcode pipeline running locally' },
-          { state: 'doing', text: 'Hardening special-character filenames & edge paths' },
-          { state: 'todo', text: 'Write quick-start guide & package release' }
+          { state: 'done', text: 'Squarified Treemap district planner + 60fps HiDPI 360° isometric engine' },
+          { state: 'done', text: 'Live GitHub survey, zero-upload local folder scan & inline source preview' },
+          { state: 'done', text: '3 industrial chassis themes, Solid/Blueprint/Heatmap & 2× poster PNG export' }
         ]
       },
       {
@@ -674,13 +691,13 @@
         ]
       },
       {
-        badge: '校正中 · 02', title: 'NO.02 · メディア圧搾機', percent: 60,
-        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
-        desc: 'yt-dlp と ffmpeg をシンプルに包んだ軽量GUI。安全なファイル名処理とワンクリック圧縮が目標。',
+        badge: '出荷済 · v1.0.0', title: 'repo-city', percent: 100,
+        url: 'https://github.com/JuanShogan/repo-city', cta: 'repo-city リポジトリへ',
+        desc: 'ビルド不要の静的立体コード都市ビジュアライザ。GitHub リポジトリやローカルフォルダをディレクトリ街区と多言語ビル群へ変換し、360°視点で俯瞰できます。',
         tasks: [
-          { state: 'done', text: '主要な取得・変換フローの動作確認完了' },
-          { state: 'doing', text: '特殊ファイル名・日本語パスの例外対策' },
-          { state: 'todo', text: '手順書とリリースパッケージ整備' }
+          { state: 'done', text: 'Squarified Treemap 街区配置＋60fps HiDPI 360° 等角投影エンジン' },
+          { state: 'done', text: 'GitHub リアルタイム取得・ローカル完全オフライン走査・ソース閲覧' },
+          { state: 'done', text: '3工業テーマ＋ソリッド／ブループリント／ヒートマップ＋2×ポスター書き出し' }
         ]
       },
       {
@@ -1114,6 +1131,7 @@
       { group: g.fun, title: 'Zero Gravity (gravity)', desc: 'Float cards for 3.5 seconds', keywords: 'gravity float matrix 失重 漂浮 彩蛋 無重力', action: triggerGravity },
 
       { group: g.nav, title: 'cn-academic-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
+      { group: g.nav, title: 'NO.02 · repo-city', desc: t('works.t1Desc'), keywords: 'repo city 3d isometric metropolis 城市 测绘 代码 立体', action: function () { scrollToId('works'); openTileModal(1); } },
       { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
       { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
     ];

@@ -1662,6 +1662,63 @@ html[data-theme="oscillo"] .tile { border-color: var(--border); }
 .tile:hover .mock-code span:nth-child(1) { background: var(--accent-hi); transform: scaleX(1.06); }
 .tile:hover .mock-code span:nth-child(3) { background: var(--green); transform: scaleX(1.14); transition-delay: .08s; }
 
+/* 02 号作品 repo-city 微缩立体城市天际线预览 */
+.mock-city {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px 6px;
+  border-bottom: 1px solid rgba(128, 128, 140, .28);
+}
+.mock-city span {
+  flex: 1;
+  max-width: 24px;
+  height: var(--h, 50%);
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, rgba(128, 128, 140, .42), rgba(128, 128, 140, .18));
+  border: 1px solid rgba(128, 128, 140, .26);
+  position: relative;
+  transform-origin: bottom center;
+  transition: transform .45s var(--ease), background .35s, border-color .35s;
+}
+.mock-city span.tower-hot {
+  background: linear-gradient(180deg, var(--accent-hi), color-mix(in srgb, var(--accent) 55%, transparent));
+  border-color: var(--accent);
+}
+.mock-city span.tower-hot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 2px;
+  height: 9px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.mock-city span.tower-hot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-hi);
+  box-shadow: 0 0 8px var(--accent);
+  transform: translateX(-50%);
+}
+.mock-city span.tower-mid {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--green) 75%, transparent), color-mix(in srgb, var(--green) 24%, transparent));
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+}
+.tile:hover .mock-city span { transform: scaleY(1.08); }
+.tile:hover .mock-city span:nth-child(2) { transition-delay: .04s; transform: scaleY(1.14); }
+.tile:hover .mock-city span:nth-child(3) { transition-delay: .08s; transform: scaleY(1.1); }
+.tile:hover .mock-city span:nth-child(5) { transition-delay: .12s; transform: scaleY(1.16); }
+
 /* ═══════════ 公开造物动态（GitHub Live Pulse + 自检流水线） ═══════════ */
 .pulse-section {
   padding: 120px 0 96px;

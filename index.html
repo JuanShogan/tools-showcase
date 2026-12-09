@@ -568,11 +568,11 @@
   <div class="wrap">
     <ul class="specs">
       <li class="spec-card reveal" data-spotlight>
-        <b><span class="count-num" data-target="1">0</span><small data-i18n="flag.spec1Unit">个</small></b>
+        <b><span class="count-num" data-target="2">0</span><small data-i18n="flag.spec1Unit">个</small></b>
         <span data-i18n="flag.spec1Label">当前已上线</span>
       </li>
       <li class="spec-card reveal" style="--d:.07s" data-spotlight>
-        <b><span class="count-num" data-target="3">0</span><small data-i18n="flag.spec2Unit">个</small></b>
+        <b><span class="count-num" data-target="2">0</span><small data-i18n="flag.spec2Unit">个</small></b>
         <span data-i18n="flag.spec2Label">打磨中作品</span>
       </li>
       <li class="spec-card reveal" style="--d:.14s" data-spotlight>
@@ -620,24 +620,28 @@
         </div>
       </article>
 
-      <!-- 02 -->
-      <article class="tile reveal" style="--d:.08s" tabindex="0" role="button" aria-label="Slot 02" data-spotlight data-tile-id="1">
-        <div class="mock mock-dev mock-preview-player">
-          <div class="mock-player" aria-hidden="true">
-            <span class="mock-dot"></span>
-            <span class="mock-bar"><i style="width:62%"></i></span>
-            <span class="mock-pill">HD</span>
+      <!-- 02：已上线作品 repo-city -->
+      <article class="tile tile-shipped reveal" style="--d:.08s" tabindex="0" role="button" aria-label="repo-city" data-spotlight data-tile-id="1">
+        <div class="mock mock-shipped">
+          <div class="mock-city" aria-hidden="true">
+            <span style="--h:38%"></span>
+            <span style="--h:68%"></span>
+            <span class="tower-hot" style="--h:92%"></span>
+            <span style="--h:54%"></span>
+            <span class="tower-mid" style="--h:78%"></span>
+            <span style="--h:44%"></span>
+            <span style="--h:62%"></span>
           </div>
-          <span class="dev-badge" data-i18n="works.t1Badge">校准中 · 02</span>
+          <span class="dev-badge live" data-i18n="works.t1Badge">已出库 · v1.0</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t1Title">NO.02 · 影音压制器</h3>
-          <span class="tile-progress-tag">60%</span>
+          <h3 data-i18n="works.t1Title">repo-city</h3>
+          <span class="tile-progress-tag live" data-i18n="works.tagOpen">已开源</span>
         </div>
-        <p data-i18n="works.t1Desc">音视频轻量处理小工具，围绕 yt-dlp 与 ffmpeg 做顺手封装，正在精简边界异常与安装包体积。</p>
+        <p data-i18n="works.t1Desc">开源仓库等距微缩城市测绘仪：输入任意 GitHub 仓库或拖入本地目录，零构建生成 360° 立体代码都市，支持蓝图/热力模式、源码预览与 2× 海报导出。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
-          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
+          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
         </div>
       </article>
 
@@ -811,6 +815,7 @@
         <h4 data-i18n="foot.col2">项目</h4>
         <a href="https://github.com/JuanShogan/tools-showcase" target="_blank" rel="noopener" data-i18n="foot.repo1">tools-showcase 源码</a>
         <a href="https://github.com/JuanShogan/cn-lab-report" target="_blank" rel="noopener" data-i18n="foot.repo2">cn-academic-report 仓库</a>
+        <a href="https://github.com/JuanShogan/repo-city" target="_blank" rel="noopener" data-i18n="foot.repo3">repo-city 仓库</a>
         <a href="https://github.com/JuanShogan/tools-showcase/blob/main/DEPLOY.md" target="_blank" rel="noopener" data-i18n="foot.deploy">部署文档</a>
       </div>
       <div>
