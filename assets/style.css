@@ -1719,6 +1719,90 @@ html[data-theme="oscillo"] .tile { border-color: var(--border); }
 .tile:hover .mock-city span:nth-child(3) { transition-delay: .08s; transform: scaleY(1.1); }
 .tile:hover .mock-city span:nth-child(5) { transition-delay: .12s; transform: scaleY(1.16); }
 
+/* 03 号作品 sonora-studio 声律波形 + 微型琴键预览与直达启动胶囊 */
+.mock-sonora {
+  width: 100%;
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 2px 10px 4px;
+}
+.sonora-bars {
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+.sonora-bars span {
+  flex: 1;
+  max-width: 14px;
+  height: var(--h, 50%);
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(148, 163, 184, .58), rgba(148, 163, 184, .18));
+  transform-origin: bottom center;
+  transition: transform .4s var(--ease), background .35s;
+}
+.sonora-bars span.bar-hot {
+  background: linear-gradient(180deg, var(--accent-hi), color-mix(in srgb, var(--accent) 45%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.sonora-bars span.bar-mid {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--green) 80%, transparent), color-mix(in srgb, var(--green) 22%, transparent));
+}
+.sonora-keys {
+  height: 16px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+.sonora-keys i {
+  display: block;
+  border-radius: 2px 2px 4px 4px;
+  background: rgba(242, 241, 237, .75);
+  border: 1px solid rgba(128, 128, 140, .28);
+  transition: transform .3s var(--ease), background .3s;
+}
+.sonora-keys i.k-hot {
+  background: var(--accent);
+  border-color: var(--accent-hi);
+}
+.sonora-keys i.k-mid {
+  background: var(--green);
+  border-color: var(--green);
+}
+.tile:hover .sonora-bars span { transform: scaleY(1.12); }
+.tile:hover .sonora-bars span:nth-child(odd) { transition-delay: .05s; transform: scaleY(1.18); }
+.tile:hover .sonora-keys i.k-hot,
+.tile:hover .sonora-keys i.k-mid { transform: translateY(2px); }
+
+.tile-launch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-hi);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  text-decoration: none;
+  transition: background .25s, color .25s, transform .25s var(--ease), border-color .25s;
+}
+.tile-launch-link:hover {
+  background: var(--accent);
+  color: #0c0d0f;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.tile-launch-link:hover .soon-dot.live {
+  background: #0c0d0f;
+  box-shadow: none;
+}
+
 /* ═══════════ 公开造物动态（GitHub Live Pulse + 自检流水线） ═══════════ */
 .pulse-section {
   padding: 120px 0 96px;

@@ -300,7 +300,7 @@
     <p class="eyebrow reveal">
       <span class="eyebrow-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span data-i18n="hero.badge">SHOGAN LAB // NO.01 已出库 · 开源即用</span>
+        <span data-i18n="hero.badge">SHOGAN LAB // NO.01–03 已出库 · 在线可用</span>
       </span>
     </p>
     <h1 class="hero-title reveal" style="--d:.06s">
@@ -568,11 +568,11 @@
   <div class="wrap">
     <ul class="specs">
       <li class="spec-card reveal" data-spotlight>
-        <b><span class="count-num" data-target="2">0</span><small data-i18n="flag.spec1Unit">个</small></b>
+        <b><span class="count-num" data-target="3">0</span><small data-i18n="flag.spec1Unit">个</small></b>
         <span data-i18n="flag.spec1Label">当前已上线</span>
       </li>
       <li class="spec-card reveal" style="--d:.07s" data-spotlight>
-        <b><span class="count-num" data-target="2">0</span><small data-i18n="flag.spec2Unit">个</small></b>
+        <b><span class="count-num" data-target="1">0</span><small data-i18n="flag.spec2Unit">个</small></b>
         <span data-i18n="flag.spec2Label">打磨中作品</span>
       </li>
       <li class="spec-card reveal" style="--d:.14s" data-spotlight>
@@ -592,7 +592,7 @@
   <div class="wrap">
     <p class="eyebrow reveal" data-i18n="works.eyebrow">CATALOG // 01–04</p>
     <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">造物目录。</h2>
-    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">第一件已经出库，其余三件正在工位上逐一校准。</p>
+    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">前三件已经出库，第四件正在工位上逐一校准。</p>
   </div>
 
   <div class="wrap">
@@ -645,23 +645,37 @@
         </div>
       </article>
 
-      <!-- 03 -->
-      <article class="tile reveal" style="--d:.16s" tabindex="0" role="button" aria-label="Slot 03" data-spotlight data-tile-id="2">
-        <div class="mock mock-dev mock-preview-notif">
-          <div class="mock-notif" aria-hidden="true">
-            <span class="mock-bell">🔔</span>
-            <span class="mock-lines"><i style="width:76%"></i><i style="width:48%"></i></span>
+      <!-- 03：已上线在线应用 sonora-studio -->
+      <article class="tile tile-shipped reveal" style="--d:.16s" tabindex="0" role="button" aria-label="sonora-studio" data-spotlight data-tile-id="2">
+        <div class="mock mock-shipped">
+          <div class="mock-sonora" aria-hidden="true">
+            <div class="sonora-bars">
+              <span style="--h:42%"></span>
+              <span class="bar-hot" style="--h:82%"></span>
+              <span style="--h:58%"></span>
+              <span class="bar-mid" style="--h:94%"></span>
+              <span style="--h:66%"></span>
+              <span class="bar-hot" style="--h:76%"></span>
+              <span style="--h:48%"></span>
+              <span class="bar-mid" style="--h:88%"></span>
+              <span style="--h:52%"></span>
+            </div>
+            <div class="sonora-keys">
+              <i></i><i></i><i class="k-hot"></i><i></i><i></i><i class="k-mid"></i><i></i><i></i>
+            </div>
           </div>
-          <span class="dev-badge" data-i18n="works.t2Badge">校准中 · 03</span>
+          <span class="dev-badge live" data-i18n="works.t2Badge">已出库 · 在线可用</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t2Title">NO.03 · 静默状态灯</h3>
-          <span class="tile-progress-tag">50%</span>
+          <h3 data-i18n="works.t2Title">sonora-studio</h3>
+          <span class="tile-progress-tag live" data-i18n="works.tagLiveApp">在线演奏</span>
         </div>
-        <p data-i18n="works.t2Desc">常驻托盘的极简桌面状态提醒器。我希望放出来的每个工具都是自己愿意长期开的，所以会慢一点。</p>
+        <p data-i18n="works.t2Desc">浏览器零后端音乐工作站：模拟 19 种中西方乐器按谱发声，支持上传音频与麦克风智能扒谱，同步呈现钢琴卷帘窗、简谱、五线谱与互动虚拟演奏台。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
-          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
+          <a class="tile-launch-link" href="sonora-studio/" data-direct-launch>
+            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
+          </a>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
         </div>
       </article>
 
@@ -809,6 +823,7 @@
         <h4 data-i18n="foot.col1">造物</h4>
         <a href="#playground" data-i18n="foot.workbench">在线实验台</a>
         <a href="#flagship">cn-academic-report</a>
+        <a href="sonora-studio/" data-i18n="foot.sonora">Sonora Studio 声律工坊（在线使用）</a>
         <a href="#works" data-i18n="foot.allWorks">全部造物目录</a>
       </div>
       <div>

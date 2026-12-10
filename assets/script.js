@@ -575,13 +575,13 @@
         ]
       },
       {
-        badge: '校准中 · 03', title: 'NO.03 · 静默状态灯', percent: 50,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
-        desc: '低内存占用、零打扰的托盘状态监测与提醒工具，目标是做一件自己愿意长期常驻后台的小软件。',
+        badge: '已出库 · 在线可用 v1.0', title: 'sonora-studio 声律工坊', percent: 100,
+        url: 'sonora-studio/', cta: '立即在线打开演奏 ↗',
+        desc: '纯浏览器零后端音乐工作站。内置 19 种现代乐队、古典管弦与国风民乐模拟音色，支持上传音频或麦克风实时智能扒谱，同步联动钢琴卷帘窗、简谱、五线谱与互动虚拟演奏台，并支持导出 MIDI / WAV。',
         tasks: [
-          { state: 'done', text: '基础轮询与系统原生通知验证' },
-          { state: 'doing', text: '打磨配置界面与静默免打扰规则' },
-          { state: 'todo', text: '完成多 DPI 分辨率实机测试' }
+          { state: 'done', text: '19 种模拟乐器引擎（Karplus-Strong 拨弦 / 共振峰弓弦 / 青铜编钟 / 音乐厅混响）' },
+          { state: 'done', text: '纯浏览器 DSP 音频识别扒谱（HPSS 分离 / 测速 / 多音高追踪 / 调性与智能分轨）' },
+          { state: 'done', text: '钢琴卷帘窗 / 中文简谱 / SVG 五线谱 / 古筝刮奏与实时弹奏录谱四视图联动' }
         ]
       },
       {
@@ -617,13 +617,13 @@
         ]
       },
       {
-        badge: '校準中 · 03', title: 'NO.03 · 靜默狀態燈', percent: 50,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
-        desc: '低記憶體佔用、零打擾的系統匣狀態監測與提醒工具，目標是做一件自己願意長期常駐背景的小軟體。',
+        badge: '已出庫 · 線上可用 v1.0', title: 'sonora-studio 聲律工坊', percent: 100,
+        url: 'sonora-studio/', cta: '立即線上開啟演奏 ↗',
+        desc: '純瀏覽器零後端音樂工作站。內建 19 種現代樂隊、古典管弦與國風民樂模擬音色，支援上傳音訊或麥克風即時智慧扒譜，同步聯動鋼琴捲簾窗、簡譜、五線譜與互動虛擬演奏台，並支援匯出 MIDI / WAV。',
         tasks: [
-          { state: 'done', text: '基礎輪詢與系統原生通知驗證' },
-          { state: 'doing', text: '打磨設定介面與靜默免打擾規則' },
-          { state: 'todo', text: '完成多 DPI 解析度實機測試' }
+          { state: 'done', text: '19 種模擬樂器引擎（Karplus-Strong 撥弦／共振峰弓弦／青銅編鐘／音樂廳混響）' },
+          { state: 'done', text: '純瀏覽器 DSP 音訊辨識扒譜（HPSS 分離／測速／多音高追蹤／調性與智慧分軌）' },
+          { state: 'done', text: '鋼琴捲簾窗／中文簡譜／SVG 五線譜／古箏刮奏與即時彈奏錄譜四視圖聯動' }
         ]
       },
       {
@@ -659,13 +659,13 @@
         ]
       },
       {
-        badge: 'WIP · 03', title: 'NO.03 · Tray Beacon', percent: 50,
-        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
-        desc: 'Low-RAM, zero-nag system tray monitor designed to stay quietly open in the background all day.',
+        badge: 'Live Web App · v1.0', title: 'sonora-studio', percent: 100,
+        url: 'sonora-studio/', cta: 'Launch Sonora Studio Live ↗',
+        desc: 'Zero-backend browser music workstation with 19 physically modeled modern, classical & Chinese folk instruments, in-browser DSP audio-to-score transcription, MIDI/WAV export, and synchronized Piano Roll, Jianpu, Staff & interactive instrument deck.',
         tasks: [
-          { state: 'done', text: 'Background polling & native OS toast verified' },
-          { state: 'doing', text: 'Polishing settings panel & quiet-hours rules' },
-          { state: 'todo', text: 'Multi-DPI display testing on Windows' }
+          { state: 'done', text: '19 offline instruments (Karplus-Strong strings, bowed formants, bronze chimes, hall reverb)' },
+          { state: 'done', text: 'Web Worker DSP audio transcriber (HPSS, tempo, harmonic-comb multipitch, key & multi-track)' },
+          { state: 'done', text: 'Synchronized Piano Roll, Jianpu, SVG Grand Staff & playable keyboard/Guzheng/drum deck' }
         ]
       },
       {
@@ -701,13 +701,13 @@
         ]
       },
       {
-        badge: '校正中 · 03', title: 'NO.03 · 静寂トレイ灯', percent: 50,
-        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
-        desc: '省メモリで邪魔にならない常駐ステータス監視ツール。毎日起動したくなる心地よさを目指して調整中。',
+        badge: '出荷済 · Web動作 v1.0', title: 'sonora-studio', percent: 100,
+        url: 'sonora-studio/', cta: 'Sonora Studio を今すぐ起動 ↗',
+        desc: 'ブラウザ完結の音楽ワークステーション。現代バンド・クラシック・中国民族楽器の19音色、音声・マイクからの自動採譜、ピアノロール／簡譜／五線譜／仮想鍵盤の連動と MIDI / WAV 書き出しに対応。',
         tasks: [
-          { state: 'done', text: '定期監視と OS ネイティブ通知の検証完了' },
-          { state: 'doing', text: '設定画面とおやすみモードの調整' },
-          { state: 'todo', text: '高DPI環境での実機検証' }
+          { state: 'done', text: '19種のオフライン物理モデル楽器（撥弦・弓弦フォルマント・編鐘・ホールリバーブ）' },
+          { state: 'done', text: 'Web Worker DSP 自動採譜（HPSS・BPM推定・多音高追跡・調性＆マルチトラック分離）' },
+          { state: 'done', text: 'ピアノロール／簡譜／SVG 五線譜／古筝グリッサンド＆リアルタイム録音対応' }
         ]
       },
       {
@@ -776,7 +776,8 @@
   }
 
   document.querySelectorAll('.tile[data-tile-id]').forEach(function (tile) {
-    tile.addEventListener('click', function () {
+    tile.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[data-direct-launch]')) { return; }
       openTileModal(parseInt(tile.getAttribute('data-tile-id'), 10) || 0, tile);
     });
     tile.addEventListener('keydown', function (e) {
@@ -1132,6 +1133,7 @@
 
       { group: g.nav, title: 'cn-academic-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
       { group: g.nav, title: 'NO.02 · repo-city', desc: t('works.t1Desc'), keywords: 'repo city 3d isometric metropolis 城市 测绘 代码 立体', action: function () { scrollToId('works'); openTileModal(1); } },
+      { group: g.nav, title: 'NO.03 · sonora-studio (Live)', desc: t('works.t2Desc'), keywords: 'sonora studio music piano midi audio transcribe guzheng 声律 音乐 乐器 扒谱 简谱 五线谱 古筝 演奏', action: function () { window.open('sonora-studio/', '_blank', 'noopener'); } },
       { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
       { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
     ];
