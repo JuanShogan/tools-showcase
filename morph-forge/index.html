@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-appearance="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Morph Forge — 本地文件格式转换</title>
+  <meta name="description" content="图片、PDF、文档与音视频格式转换，全部在你的浏览器本地完成，无需上传文件。" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231d1d1f'/><path d='M19 25h22l-5-5m5 5-5 5M45 39H23l5-5m-5 5 5 5' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('morph_forge_appearance_v1');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-appearance', saved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', saved === 'dark' ? '#000000' : '#f5f5f7');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-CbuPttcK.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pdf-CwXlIMSa.js">
+  <link rel="modulepreload" crossorigin href="./assets/docs-6ucBa6YV.js">
+  <link rel="modulepreload" crossorigin href="./assets/pdfjs-C7Q6KRDh.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-D1_joxJd.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

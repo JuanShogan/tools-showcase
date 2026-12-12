@@ -585,13 +585,13 @@
         ]
       },
       {
-        badge: '校准中 · 04', title: 'NO.04 · 快捷指令台', percent: 78,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 关注动态',
-        desc: '把日常重复命令、脚本与路径收进快捷键面板，功能本体已基本完成，正在完善默认配置与文档。',
+        badge: '已出库 · 在线可用 v1.0', title: 'morph-forge 万象工坊', percent: 100,
+        url: 'morph-forge/', cta: '立即在线打开转换 ↗',
+        desc: '100% 浏览器本地运行的万能文件格式转换台，文件绝不上传服务器。支持图片批量互转压缩、PDF 合并拆分渲染与提字、Markdown / HTML / DOCX / TXT / PDF 文档互转，以及原生引擎 + FFmpeg.wasm 音视频转码。',
         tasks: [
-          { state: 'done', text: '核心快捷键与模糊匹配链路完成' },
-          { state: 'done', text: '完成常见异常场景自检' },
-          { state: 'doing', text: '整理使用文档与开箱预设' }
+          { state: 'done', text: '图片批量转换与压缩：PNG / JPG / WebP / 真 24 位 BMP / 多尺寸 ICO / GIF89a / SVG / 单图 PDF' },
+          { state: 'done', text: 'PDF 全能工坊 & 文档互转：图转 PDF、PDF 转图/合并/拆分、MD ↔ HTML ↔ DOCX ↔ TXT ↔ 中文 A4 PDF' },
+          { state: 'done', text: '双引擎音视频转码：Web Audio 极速 WAV + 永久缓存版 FFmpeg.wasm（MP4 / WebM / 高画质 GIF / MP3 / OGG / FLAC）' }
         ]
       }
     ],
@@ -627,13 +627,13 @@
         ]
       },
       {
-        badge: '校準中 · 04', title: 'NO.04 · 快捷指令台', percent: 78,
-        url: 'https://github.com/JuanShogan', cta: '去 GitHub 關注動態',
-        desc: '把日常重複指令、腳本與路徑收進快捷鍵面板，功能本體已基本完成，正在完善預設配置與文件。',
+        badge: '已出庫 · 線上可用 v1.0', title: 'morph-forge 萬象工坊', percent: 100,
+        url: 'morph-forge/', cta: '立即線上開啟轉換 ↗',
+        desc: '100% 瀏覽器本機執行的萬能檔案格式轉換台，檔案絕不上傳伺服器。支援圖片批次互轉壓縮、PDF 合併拆分算繪與擷字、Markdown / HTML / DOCX / TXT / PDF 文件互轉，以及原生引擎 + FFmpeg.wasm 影音轉檔。',
         tasks: [
-          { state: 'done', text: '核心快捷鍵與模糊比對鏈路完成' },
-          { state: 'done', text: '完成常見異常場景自檢' },
-          { state: 'doing', text: '整理使用文件與開箱預設' }
+          { state: 'done', text: '圖片批次轉換與壓縮：PNG / JPG / WebP / 真 24 位元 BMP / 多尺寸 ICO / GIF89a / SVG / 單圖 PDF' },
+          { state: 'done', text: 'PDF 全能工坊 & 文件互轉：圖轉 PDF、PDF 轉圖／合併／拆分、MD ↔ HTML ↔ DOCX ↔ TXT ↔ 中文 A4 PDF' },
+          { state: 'done', text: '雙引擎影音轉檔：Web Audio 極速 WAV + 永久快取版 FFmpeg.wasm（MP4 / WebM / 高畫質 GIF / MP3 / OGG / FLAC）' }
         ]
       }
     ],
@@ -669,13 +669,13 @@
         ]
       },
       {
-        badge: 'WIP · 04', title: 'NO.04 · Command Deck', percent: 78,
-        url: 'https://github.com/JuanShogan', cta: 'Follow on GitHub',
-        desc: 'Keep repetitive commands, scripts, and folders behind one fast keyboard shortcut. Core is done; polishing docs.',
+        badge: 'Live Web App · v1.0', title: 'morph-forge', percent: 100,
+        url: 'morph-forge/', cta: 'Launch Morph Forge Live ↗',
+        desc: '100% local browser file converter with zero server uploads. Batch image conversion & compression, full PDF studio (merge/split/render/text), Markdown/HTML/DOCX/TXT/PDF document transforms, and dual-engine native WAV + cached FFmpeg.wasm media transcoding.',
         tasks: [
-          { state: 'done', text: 'Global hotkey & fuzzy command matching finished' },
-          { state: 'done', text: 'Error-handling self-checks completed' },
-          { state: 'doing', text: 'Writing docs and starter presets' }
+          { state: 'done', text: 'Batch image codecs: PNG, JPG, WebP, true 24-bit BMP, multi-size ICO, GIF89a, SVG & single-page PDF' },
+          { state: 'done', text: 'PDF & Document Lab: Img→PDF, PDF→Img, Merge, Split/Rotate, MD ↔ HTML ↔ DOCX ↔ TXT ↔ CJK A4 PDF' },
+          { state: 'done', text: 'Dual-engine Media: instant Web Audio WAV + cached FFmpeg.wasm (MP4, WebM, palettegen GIF, MP3, OGG, FLAC)' }
         ]
       }
     ],
@@ -711,13 +711,13 @@
         ]
       },
       {
-        badge: '校正中 · 04', title: 'NO.04 · 起動コンソール', percent: 78,
-        url: 'https://github.com/JuanShogan', cta: 'GitHub で進捗を追う',
-        desc: 'よく使うコマンドやスクリプトをキー一発で呼び出すランチャー。機能本体は完了し、手順書を執筆中。',
+        badge: '出荷済 · Web動作 v1.0', title: 'morph-forge', percent: 100,
+        url: 'morph-forge/', cta: 'Morph Forge を今すぐ起動 ↗',
+        desc: '外部送信ゼロ・完全ブラウザ完結の万能ファイル変換ツール。画像一括変換・圧縮、PDF 結合／分割／画像化／文字抽出、Markdown / HTML / DOCX / TXT / PDF 相互変換、ネイティブ WAV＋キャッシュ版 FFmpeg.wasm 動画音声エンコードに対応。',
         tasks: [
-          { state: 'done', text: 'ショートカット起動とあいまい検索を実装' },
-          { state: 'done', text: '主な異常系の自己チェック完了' },
-          { state: 'doing', text: 'ドキュメントと初期プリセット整備' }
+          { state: 'done', text: '画像一括変換・圧縮：PNG / JPG / WebP / 24bit BMP / マルチサイズ ICO / GIF89a / SVG / PDF' },
+          { state: 'done', text: 'PDF＆文書工房：画像→PDF・PDF→画像・結合・分割・MD ↔ HTML ↔ DOCX ↔ TXT ↔ 高精細 A4 PDF' },
+          { state: 'done', text: '動画・音声デュアルエンジン：高速ネイティブ WAV ＋ FFmpeg.wasm（MP4 / WebM / 高画質 GIF / MP3 / OGG / FLAC）' }
         ]
       }
     ]
@@ -1134,6 +1134,7 @@
       { group: g.nav, title: 'cn-academic-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
       { group: g.nav, title: 'NO.02 · repo-city', desc: t('works.t1Desc'), keywords: 'repo city 3d isometric metropolis 城市 测绘 代码 立体', action: function () { scrollToId('works'); openTileModal(1); } },
       { group: g.nav, title: 'NO.03 · sonora-studio (Live)', desc: t('works.t2Desc'), keywords: 'sonora studio music piano midi audio transcribe guzheng 声律 音乐 乐器 扒谱 简谱 五线谱 古筝 演奏', action: function () { window.open('sonora-studio/', '_blank', 'noopener'); } },
+      { group: g.nav, title: 'NO.04 · morph-forge (Live)', desc: t('works.t3Desc'), keywords: 'morph forge convert file image png jpg webp ico bmp pdf merge split docx markdown html mp4 mp3 wav gif ffmpeg 万象 转换 格式 图片 文档 音视频', action: function () { window.open('morph-forge/', '_blank', 'noopener'); } },
       { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
       { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
     ];

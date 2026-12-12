@@ -300,7 +300,7 @@
     <p class="eyebrow reveal">
       <span class="eyebrow-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span data-i18n="hero.badge">SHOGAN LAB // NO.01–03 已出库 · 在线可用</span>
+        <span data-i18n="hero.badge">SHOGAN LAB // NO.01–04 已出库 · 在线可用</span>
       </span>
     </p>
     <h1 class="hero-title reveal" style="--d:.06s">
@@ -568,11 +568,11 @@
   <div class="wrap">
     <ul class="specs">
       <li class="spec-card reveal" data-spotlight>
-        <b><span class="count-num" data-target="3">0</span><small data-i18n="flag.spec1Unit">个</small></b>
+        <b><span class="count-num" data-target="4">0</span><small data-i18n="flag.spec1Unit">个</small></b>
         <span data-i18n="flag.spec1Label">当前已上线</span>
       </li>
       <li class="spec-card reveal" style="--d:.07s" data-spotlight>
-        <b><span class="count-num" data-target="1">0</span><small data-i18n="flag.spec2Unit">个</small></b>
+        <b><span class="count-num" data-target="0">0</span><small data-i18n="flag.spec2Unit">个</small></b>
         <span data-i18n="flag.spec2Label">打磨中作品</span>
       </li>
       <li class="spec-card reveal" style="--d:.14s" data-spotlight>
@@ -592,7 +592,7 @@
   <div class="wrap">
     <p class="eyebrow reveal" data-i18n="works.eyebrow">CATALOG // 01–04</p>
     <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">造物目录。</h2>
-    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">前三件已经出库，第四件正在工位上逐一校准。</p>
+    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">四件造物均已出库，其中 NO.03 与 NO.04 可在浏览器直接打开使用。</p>
   </div>
 
   <div class="wrap">
@@ -679,24 +679,38 @@
         </div>
       </article>
 
-      <!-- 04 -->
-      <article class="tile reveal" style="--d:.24s" tabindex="0" role="button" aria-label="Slot 04" data-spotlight data-tile-id="3">
-        <div class="mock mock-dev mock-preview-keys">
-          <div class="mock-keys" aria-hidden="true">
-            <span>⌘</span>
-            <span>K</span>
-            <span class="wide">Run</span>
+      <!-- 04：已上线在线应用 morph-forge -->
+      <article class="tile tile-shipped reveal" style="--d:.24s" tabindex="0" role="button" aria-label="morph-forge" data-spotlight data-tile-id="3">
+        <div class="mock mock-shipped">
+          <div class="mock-morph" aria-hidden="true">
+            <div class="morph-col">
+              <span class="m-chip">PNG</span>
+              <span class="m-chip">PDF</span>
+              <span class="m-chip">MP4</span>
+            </div>
+            <div class="morph-bridge">
+              <i class="morph-pulse"></i>
+              <span class="morph-arrow">⇄</span>
+              <i class="morph-pulse delay"></i>
+            </div>
+            <div class="morph-col">
+              <span class="m-chip out-hot">WebP</span>
+              <span class="m-chip out-mid">DOCX</span>
+              <span class="m-chip out-hot">GIF</span>
+            </div>
           </div>
-          <span class="dev-badge" data-i18n="works.t3Badge">校准中 · 04</span>
+          <span class="dev-badge live" data-i18n="works.t3Badge">已出库 · 在线可用</span>
         </div>
         <div class="tile-top">
-          <h3 data-i18n="works.t3Title">NO.04 · 快捷指令台</h3>
-          <span class="tile-progress-tag">78%</span>
+          <h3 data-i18n="works.t3Title">morph-forge</h3>
+          <span class="tile-progress-tag live" data-i18n="works.tagLiveConverter">在线转换</span>
         </div>
-        <p data-i18n="works.t3Desc">高频快捷键与批量自动化启动器，功能本体已经能跑，正在补全使用说明和避坑指南。</p>
+        <p data-i18n="works.t3Desc">浏览器本地万能格式转换台：图片批量互转压缩（含真 ICO/BMP/GIF89a）、PDF 合并拆分渲染与中文排版导出、Markdown/HTML/DOCX/TXT 互转，以及 FFmpeg.wasm 音视频转码。</p>
         <div class="tile-foot">
-          <span class="soon"><i class="soon-dot"></i><span data-i18n="works.soon">即将上线</span></span>
-          <span class="tile-more"><span data-i18n="works.moreProgress">查看进度</span> <i>›</i></span>
+          <a class="tile-launch-link" href="morph-forge/" data-direct-launch>
+            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
+          </a>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
         </div>
       </article>
 
@@ -824,6 +838,7 @@
         <a href="#playground" data-i18n="foot.workbench">在线实验台</a>
         <a href="#flagship">cn-academic-report</a>
         <a href="sonora-studio/" data-i18n="foot.sonora">Sonora Studio 声律工坊（在线使用）</a>
+        <a href="morph-forge/" data-i18n="foot.morph">Morph Forge 万象工坊（在线使用）</a>
         <a href="#works" data-i18n="foot.allWorks">全部造物目录</a>
       </div>
       <div>

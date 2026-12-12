@@ -1778,6 +1778,71 @@ html[data-theme="oscillo"] .tile { border-color: var(--border); }
 .tile:hover .sonora-keys i.k-hot,
 .tile:hover .sonora-keys i.k-mid { transform: translateY(2px); }
 
+/* 04 号作品 morph-forge 万象格式转换流预览 */
+.mock-morph {
+  width: 100%;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 10px;
+}
+.morph-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--light-ink);
+  background: color-mix(in srgb, var(--light-ink) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--light-ink) 24%, transparent);
+  transition: transform .35s var(--ease), border-color .3s, background .3s;
+}
+.m-chip.out-hot {
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 82%, transparent);
+  border-color: var(--accent-hi);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.m-chip.out-mid {
+  color: #04150c;
+  background: color-mix(in srgb, var(--green) 86%, transparent);
+  border-color: var(--green);
+}
+.morph-bridge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-hi);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+.morph-pulse {
+  width: 16px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, .35), var(--accent-hi));
+  transition: transform .35s var(--ease), opacity .3s;
+}
+.morph-pulse.delay {
+  background: linear-gradient(90deg, var(--accent-hi), var(--green));
+}
+.tile:hover .morph-col:first-child .m-chip { transform: translateX(3px); }
+.tile:hover .morph-col:last-child .m-chip { transform: translateX(-3px); }
+.tile:hover .morph-arrow { transform: scale(1.16); display: inline-block; transition: transform .3s var(--ease); }
+
 .tile-launch-link {
   display: inline-flex;
   align-items: center;
