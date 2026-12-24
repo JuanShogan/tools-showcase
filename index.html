@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230c0d0f'/><rect x='8' y='8' width='48' height='48' rx='7' fill='none' stroke='%23f2f1ed' stroke-opacity='.22' stroke-width='2'/><rect x='22' y='22' width='20' height='20' rx='3' fill='%23ff4f00'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css">
 </head>
 <body>
 
@@ -24,9 +25,9 @@
 
     <div class="nav-links" id="navLinks">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#works" data-section="works" data-i18n="nav.works">造物目录</a>
       <a href="#playground" data-section="playground" data-i18n="nav.playground">实验台</a>
       <a href="#flagship" data-section="flagship" data-i18n="nav.flagship">01 号主打</a>
-      <a href="#works" data-section="works" data-i18n="nav.works">造物目录</a>
       <a href="#pulse" data-section="pulse" data-i18n="nav.pulse">工坊日志</a>
       <a href="#about" data-section="about" data-i18n="nav.about">关于</a>
     </div>
@@ -204,14 +205,14 @@
       <button type="button" class="art-rail-item" data-art-jump="artManifesto">
         <span data-i18n="art.ch3">撕纸宣言</span><em>III</em>
       </button>
+      <button type="button" class="art-rail-item" data-art-jump="works">
+        <span data-i18n="art.ch6">造物目录</span><em>IV</em>
+      </button>
       <button type="button" class="art-rail-item" data-art-jump="playground">
-        <span data-i18n="art.ch4">在线实验台</span><em>IV</em>
+        <span data-i18n="art.ch4">在线实验台</span><em>V</em>
       </button>
       <button type="button" class="art-rail-item" data-art-jump="flagship">
-        <span data-i18n="art.ch5">01 号主打</span><em>V</em>
-      </button>
-      <button type="button" class="art-rail-item" data-art-jump="works">
-        <span data-i18n="art.ch6">造物目录</span><em>VI</em>
+        <span data-i18n="art.ch5">01 号主打</span><em>VI</em>
       </button>
     </aside>
 
@@ -221,6 +222,10 @@
         <p class="art-kicker" data-i18n="art.p1Kicker">PLATE I · THE CREATION OF CODE</p>
         <h2 class="art-display">SHOGAN <em>Craft</em></h2>
         <p class="art-caption" data-i18n="art.p1Caption">当古典油画遇上滑板、冰美式与机械键盘——指尖相触，把繁琐日常折叠成诗。</p>
+        <div class="gallery-actions">
+          <a class="gallery-primary" href="#works"><span data-i18n="nav.works">造物目录</span><span aria-hidden="true">↗</span></a>
+          <a class="gallery-secondary" href="#playground"><span data-i18n="nav.playground">实验台</span><span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
 
@@ -285,6 +290,120 @@
     <svg class="torn-svg torn-paper-dark" viewBox="0 0 1440 96" preserveAspectRatio="none">
       <path d="M0,52 L34,38 L72,56 L114,34 L156,50 L200,30 L246,48 L292,28 L340,47 L386,32 L434,52 L482,30 L530,48 L578,26 L626,46 L674,28 L722,50 L770,30 L818,48 L866,26 L914,46 L962,30 L1010,52 L1058,32 L1106,50 L1154,28 L1202,48 L1250,32 L1298,52 L1346,34 L1394,50 L1440,38 L1440,96 L0,96 Z"></path>
     </svg>
+  </div>
+</section>
+
+<!-- ═══════════ 作品位（亮色区） ═══════════ -->
+<section class="tiles-section" id="works" data-nav-theme="light">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="works.eyebrow">CATALOG // 01–04</p>
+    <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">造物目录。</h2>
+    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">四件造物均已出库，其中 NO.03 与 NO.04 可在浏览器直接打开使用。</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tile-grid">
+
+      <!-- 01：已上线作品 cn-academic-report -->
+      <article class="tile tile-shipped reveal" tabindex="0" role="button" aria-label="cn-academic-report" data-spotlight data-tile-id="0">
+        <div class="mock mock-shipped">
+          <div class="preview-scene preview-report" aria-hidden="true">
+            <div class="preview-paper">
+              <div class="preview-paper-heading">三、实验结果与分析</div>
+              <div class="preview-paper-copy">45 条测试样本，RBF 核准确率 91.11%。</div>
+              <div class="preview-formula"><i>f</i>(<b>x</b>) = sign(<b>w</b><sup>⊤</sup><b>x</b> + <i>b</i>) <span>（1）</span></div>
+              <table><thead><tr><th>核函数</th><th>样本数</th><th>准确率</th></tr></thead><tbody><tr><td>Linear</td><td>45</td><td>88.89%</td></tr><tr><td>RBF</td><td>45</td><td>91.11%</td></tr></tbody></table>
+              <div class="preview-paper-copy">表 1 · 测试集表现对比</div>
+            </div>
+          </div>
+          <span class="dev-badge live" data-i18n="works.badgeLive">已上线 · v3.0</span>
+        </div>
+        <div class="tile-top">
+          <h3>cn-academic-report</h3>
+          <span class="tile-progress-tag" data-i18n="works.tagOpen">已开源</span>
+        </div>
+        <p data-i18n="works.t0Desc">中文学术论文级报告技能与 Word 工具集：模板填充 / 独立成文双模式、去 AI 味、原生 OMML 公式与符号说明、三线表与算法伪代码框、一键自动体检。</p>
+        <div class="tile-foot">
+          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 02：已上线作品 repo-city -->
+      <article class="tile tile-shipped reveal" style="--d:.08s" tabindex="0" role="button" aria-label="repo-city" data-spotlight data-tile-id="1">
+        <div class="mock mock-shipped">
+          <div class="preview-scene preview-city" aria-hidden="true">
+            <div class="city-view"><div class="city-plane"><i class="city-block city-amber" style="--x:0px;--y:0px;--h:26px"></i><i class="city-block city-slate" style="--x:32px;--y:0px;--h:43px"></i><i class="city-block city-slate" style="--x:64px;--y:0px;--h:23px"></i><i class="city-block city-slate" style="--x:96px;--y:0px;--h:52px"></i><i class="city-block city-steel" style="--x:128px;--y:0px;--h:34px"></i><i class="city-block city-slate" style="--x:160px;--y:0px;--h:66px"></i><i class="city-block city-slate" style="--x:0px;--y:32px;--h:28px"></i><i class="city-block city-slate" style="--x:32px;--y:32px;--h:39px"></i><i class="city-block city-orange" style="--x:64px;--y:32px;--h:78px"></i><i class="city-block city-slate" style="--x:96px;--y:32px;--h:42px"></i><i class="city-block city-slate" style="--x:128px;--y:32px;--h:58px"></i><i class="city-block city-slate" style="--x:160px;--y:32px;--h:24px"></i><i class="city-block city-amber" style="--x:0px;--y:64px;--h:35px"></i><i class="city-block city-slate" style="--x:32px;--y:64px;--h:49px"></i><i class="city-block city-slate" style="--x:64px;--y:64px;--h:32px"></i><i class="city-block city-slate" style="--x:96px;--y:64px;--h:61px"></i><i class="city-block city-steel" style="--x:128px;--y:64px;--h:44px"></i><i class="city-block city-slate" style="--x:160px;--y:64px;--h:25px"></i><i class="city-block city-slate" style="--x:0px;--y:96px;--h:54px"></i><i class="city-block city-slate" style="--x:32px;--y:96px;--h:35px"></i><i class="city-block city-orange" style="--x:64px;--y:96px;--h:72px"></i><i class="city-block city-slate" style="--x:96px;--y:96px;--h:40px"></i><i class="city-block city-slate" style="--x:128px;--y:96px;--h:30px"></i><i class="city-block city-slate" style="--x:160px;--y:96px;--h:49px"></i><i class="city-block city-amber" style="--x:0px;--y:128px;--h:28px"></i><i class="city-block city-slate" style="--x:32px;--y:128px;--h:45px"></i><i class="city-block city-slate" style="--x:64px;--y:128px;--h:25px"></i><i class="city-block city-slate" style="--x:96px;--y:128px;--h:55px"></i><i class="city-block city-steel" style="--x:128px;--y:128px;--h:36px"></i><i class="city-block city-slate" style="--x:160px;--y:128px;--h:22px"></i></div></div>
+            <div class="preview-city-label"><b>repo-city</b><span>BLUEPRINT / SOLID / HEATMAP</span></div>
+          </div>
+          <span class="dev-badge live" data-i18n="works.t1Badge">已出库 · v1.0</span>
+        </div>
+        <div class="tile-top">
+          <h3 data-i18n="works.t1Title">repo-city</h3>
+          <span class="tile-progress-tag" data-i18n="works.tagOpen">已开源</span>
+        </div>
+        <p data-i18n="works.t1Desc">开源仓库等距微缩城市测绘仪：输入任意 GitHub 仓库或拖入本地目录，零构建生成 360° 立体代码都市，支持蓝图/热力模式、源码预览与 2× 海报导出。</p>
+        <div class="tile-foot">
+          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 03：已上线在线应用 sonora-studio -->
+      <article class="tile tile-shipped reveal" style="--d:.16s" tabindex="0" role="button" aria-label="sonora-studio" data-spotlight data-tile-id="2">
+        <div class="mock mock-shipped">
+          <div class="preview-scene preview-sonora" aria-hidden="true">
+            <div class="sound-preview">
+              <div class="sound-preview-head"><b>Sonora Studio</b><span>STUDIO</span></div>
+              <div class="sound-visual">
+                <div class="sound-spectrum"><i style="--level:12%"></i><i style="--level:23%"></i><i style="--level:38%"></i><i style="--level:27%"></i><i style="--level:65%"></i><i style="--level:42%"></i><i style="--level:83%"></i><i style="--level:58%"></i><i style="--level:90%"></i><i style="--level:62%"></i><i style="--level:45%"></i><i style="--level:72%"></i><i style="--level:34%"></i><i style="--level:59%"></i><i style="--level:30%"></i><i style="--level:18%"></i><i style="--level:40%"></i><i style="--level:25%"></i><i style="--level:13%"></i><i style="--level:25%"></i><i style="--level:12%"></i></div>
+                <div class="sound-scale">LOW <span>HIGH</span></div>
+              </div>
+              <div class="sound-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <span class="dev-badge live" data-i18n="works.t2Badge">已出库 · 在线可用</span>
+        </div>
+        <div class="tile-top">
+          <h3 data-i18n="works.t2Title">sonora-studio</h3>
+          <span class="tile-progress-tag" data-i18n="works.tagLiveApp">在线演奏</span>
+        </div>
+        <p data-i18n="works.t2Desc">浏览器零后端音乐工作站：模拟 19 种中西方乐器按谱发声，支持上传音频与麦克风智能扒谱，同步呈现钢琴卷帘窗、简谱、五线谱与互动虚拟演奏台。</p>
+        <div class="tile-foot">
+          <a class="tile-launch-link" href="sonora-studio/" data-direct-launch>
+            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
+          </a>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
+        </div>
+      </article>
+
+      <!-- 04：已上线在线应用 morph-forge -->
+      <article class="tile tile-shipped reveal" style="--d:.24s" tabindex="0" role="button" aria-label="morph-forge" data-spotlight data-tile-id="3">
+        <div class="mock mock-shipped">
+          <div class="preview-scene preview-morph" aria-hidden="true">
+            <div class="convert-preview">
+              <div class="convert-header"><b>Morph Forge</b><span>LOCAL</span></div>
+              <div class="convert-flow"><div><i>PNG</i><b>image.png</b></div><span>→</span><div><i>WebP</i><b>image.webp</b></div></div>
+              <div class="convert-track"><i></i></div>
+              <div class="convert-footer"><span>PDF · DOCX · MP4</span><span>✓ WebP</span></div>
+            </div>
+          </div>
+          <span class="dev-badge live" data-i18n="works.t3Badge">已出库 · 在线可用</span>
+        </div>
+        <div class="tile-top">
+          <h3 data-i18n="works.t3Title">morph-forge</h3>
+          <span class="tile-progress-tag" data-i18n="works.tagLiveConverter">在线转换</span>
+        </div>
+        <p data-i18n="works.t3Desc">浏览器本地万能格式转换台：图片批量互转压缩（含真 ICO/BMP/GIF89a）、PDF 合并拆分渲染与中文排版导出、Markdown/HTML/DOCX/TXT 互转，以及 FFmpeg.wasm 音视频转码。</p>
+        <div class="tile-foot">
+          <a class="tile-launch-link" href="morph-forge/" data-direct-launch>
+            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
+          </a>
+          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -469,7 +588,7 @@
 <section class="spotlight" id="flagship" data-nav-theme="dark">
   <div class="wrap">
     <p class="eyebrow reveal" data-i18n="flag.eyebrow">NO.01 · 主打造物已出库 · v3.0.0</p>
-    <h2 class="giant reveal" style="--d:.06s" data-scroll-scale>cn-academic-report</h2>
+    <h2 class="giant reveal" style="--d:.06s">cn-academic-report</h2>
     <p class="tagline reveal" style="--d:.1s" data-i18n="flag.tagline">模板照填，论文照写，Word 排版一次做对。</p>
     <p class="body-text reveal" style="--d:.14s" data-i18n-html="flag.body">
       面向中文学术论文级报告的 Agent 技能与零依赖 Word 工具集。<br>有学院模板就只填空白槽，没模板就按论文结构独立成文；原生 OMML 公式与符号说明、三线表与算法伪代码框、GB/T 7714 文献，附带 <code class="inline-code">inspect</code> 探模板与 <code class="inline-code">check</code> 体检。
@@ -584,137 +703,6 @@
         <span data-i18n="flag.spec4Label">持续更新</span>
       </li>
     </ul>
-  </div>
-</section>
-
-<!-- ═══════════ 作品位（亮色区） ═══════════ -->
-<section class="tiles-section" id="works" data-nav-theme="light">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="works.eyebrow">CATALOG // 01–04</p>
-    <h2 class="section-title reveal" style="--d:.04s" data-i18n="works.title">造物目录。</h2>
-    <p class="section-sub reveal" style="--d:.08s" data-i18n="works.sub">四件造物均已出库，其中 NO.03 与 NO.04 可在浏览器直接打开使用。</p>
-  </div>
-
-  <div class="wrap">
-    <div class="tile-grid">
-
-      <!-- 01：已上线作品 cn-academic-report -->
-      <article class="tile tile-shipped reveal" tabindex="0" role="button" aria-label="cn-academic-report" data-spotlight data-tile-id="0">
-        <div class="mock mock-shipped">
-          <div class="mock-code" aria-hidden="true">
-            <span style="width:76%"></span>
-            <span style="width:92%"></span>
-            <span style="width:62%"></span>
-            <span style="width:84%"></span>
-          </div>
-          <span class="dev-badge live" data-i18n="works.badgeLive">已上线 · v3.0</span>
-        </div>
-        <div class="tile-top">
-          <h3>cn-academic-report</h3>
-          <span class="tile-progress-tag live" data-i18n="works.tagOpen">已开源</span>
-        </div>
-        <p data-i18n="works.t0Desc">中文学术论文级报告技能与 Word 工具集：模板填充 / 独立成文双模式、去 AI 味、原生 OMML 公式与符号说明、三线表与算法伪代码框、一键自动体检。</p>
-        <div class="tile-foot">
-          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
-          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
-        </div>
-      </article>
-
-      <!-- 02：已上线作品 repo-city -->
-      <article class="tile tile-shipped reveal" style="--d:.08s" tabindex="0" role="button" aria-label="repo-city" data-spotlight data-tile-id="1">
-        <div class="mock mock-shipped">
-          <div class="mock-city" aria-hidden="true">
-            <span style="--h:38%"></span>
-            <span style="--h:68%"></span>
-            <span class="tower-hot" style="--h:92%"></span>
-            <span style="--h:54%"></span>
-            <span class="tower-mid" style="--h:78%"></span>
-            <span style="--h:44%"></span>
-            <span style="--h:62%"></span>
-          </div>
-          <span class="dev-badge live" data-i18n="works.t1Badge">已出库 · v1.0</span>
-        </div>
-        <div class="tile-top">
-          <h3 data-i18n="works.t1Title">repo-city</h3>
-          <span class="tile-progress-tag live" data-i18n="works.tagOpen">已开源</span>
-        </div>
-        <p data-i18n="works.t1Desc">开源仓库等距微缩城市测绘仪：输入任意 GitHub 仓库或拖入本地目录，零构建生成 360° 立体代码都市，支持蓝图/热力模式、源码预览与 2× 海报导出。</p>
-        <div class="tile-foot">
-          <span class="soon live"><i class="soon-dot live"></i><span data-i18n="works.t0Foot">MIT 开源可用</span></span>
-          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
-        </div>
-      </article>
-
-      <!-- 03：已上线在线应用 sonora-studio -->
-      <article class="tile tile-shipped reveal" style="--d:.16s" tabindex="0" role="button" aria-label="sonora-studio" data-spotlight data-tile-id="2">
-        <div class="mock mock-shipped">
-          <div class="mock-sonora" aria-hidden="true">
-            <div class="sonora-bars">
-              <span style="--h:42%"></span>
-              <span class="bar-hot" style="--h:82%"></span>
-              <span style="--h:58%"></span>
-              <span class="bar-mid" style="--h:94%"></span>
-              <span style="--h:66%"></span>
-              <span class="bar-hot" style="--h:76%"></span>
-              <span style="--h:48%"></span>
-              <span class="bar-mid" style="--h:88%"></span>
-              <span style="--h:52%"></span>
-            </div>
-            <div class="sonora-keys">
-              <i></i><i></i><i class="k-hot"></i><i></i><i></i><i class="k-mid"></i><i></i><i></i>
-            </div>
-          </div>
-          <span class="dev-badge live" data-i18n="works.t2Badge">已出库 · 在线可用</span>
-        </div>
-        <div class="tile-top">
-          <h3 data-i18n="works.t2Title">sonora-studio</h3>
-          <span class="tile-progress-tag live" data-i18n="works.tagLiveApp">在线演奏</span>
-        </div>
-        <p data-i18n="works.t2Desc">浏览器零后端音乐工作站：模拟 19 种中西方乐器按谱发声，支持上传音频与麦克风智能扒谱，同步呈现钢琴卷帘窗、简谱、五线谱与互动虚拟演奏台。</p>
-        <div class="tile-foot">
-          <a class="tile-launch-link" href="sonora-studio/" data-direct-launch>
-            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
-          </a>
-          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
-        </div>
-      </article>
-
-      <!-- 04：已上线在线应用 morph-forge -->
-      <article class="tile tile-shipped reveal" style="--d:.24s" tabindex="0" role="button" aria-label="morph-forge" data-spotlight data-tile-id="3">
-        <div class="mock mock-shipped">
-          <div class="mock-morph" aria-hidden="true">
-            <div class="morph-col">
-              <span class="m-chip">PNG</span>
-              <span class="m-chip">PDF</span>
-              <span class="m-chip">MP4</span>
-            </div>
-            <div class="morph-bridge">
-              <i class="morph-pulse"></i>
-              <span class="morph-arrow">⇄</span>
-              <i class="morph-pulse delay"></i>
-            </div>
-            <div class="morph-col">
-              <span class="m-chip out-hot">WebP</span>
-              <span class="m-chip out-mid">DOCX</span>
-              <span class="m-chip out-hot">GIF</span>
-            </div>
-          </div>
-          <span class="dev-badge live" data-i18n="works.t3Badge">已出库 · 在线可用</span>
-        </div>
-        <div class="tile-top">
-          <h3 data-i18n="works.t3Title">morph-forge</h3>
-          <span class="tile-progress-tag live" data-i18n="works.tagLiveConverter">在线转换</span>
-        </div>
-        <p data-i18n="works.t3Desc">浏览器本地万能格式转换台：图片批量互转压缩（含真 ICO/BMP/GIF89a）、PDF 合并拆分渲染与中文排版导出、Markdown/HTML/DOCX/TXT 互转，以及 FFmpeg.wasm 音视频转码。</p>
-        <div class="tile-foot">
-          <a class="tile-launch-link" href="morph-forge/" data-direct-launch>
-            <i class="soon-dot live"></i><span data-i18n="works.launchNow">立即在线使用 ↗</span>
-          </a>
-          <span class="tile-more"><span data-i18n="works.moreDetail">查看详情</span> <i>›</i></span>
-        </div>
-      </article>
-
-    </div>
   </div>
 </section>
 
@@ -992,5 +980,6 @@
 <script src="assets/frog-hopper.js"></script>
 <script src="assets/script.js"></script>
 <script src="assets/swarm-build.js"></script>
+<script src="assets/editorial.js"></script>
 </body>
 </html>

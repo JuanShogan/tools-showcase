@@ -609,6 +609,7 @@
       if (artOverlay1) {
         var o1 = clamp01(1 - (p - 0.05) / 0.19);
         artOverlay1.style.opacity = o1.toFixed(3);
+        artOverlay1.inert = o1 < 0.55;
         artOverlay1.style.transform = 'translate3d(0, ' + (-p * 54).toFixed(1) + 'px, 0) scale(' + (1 - (1 - o1) * 0.04).toFixed(3) + ')';
       }
 
@@ -907,9 +908,25 @@
   computeScrollProgress();
   window.requestAnimationFrame(renderStage);
 
-  if (document.readyState === 'complete') {
+  function initialIntro() {
+    // Only auto-play once per browser session; preserve hash/deep links.
+    if (window.location.hash && window.location.hash !== '#top') {
+      finishIntro();
+      return;
+    }
+    try {
+      if (sessionStorage.getItem('shogan_gallery_intro_v1')) {
+        finishIntro();
+        return;
+      }
+      sessionStorage.setItem('shogan_gallery_intro_v1', '1');
+    } catch (_) {}
     playIntro();
+  }
+
+  if (document.readyState === 'complete') {
+    initialIntro();
   } else {
-    window.addEventListener('load', playIntro, { once: true });
+    window.addEventListener('load', initialIntro, { once: true });
   }
 })(window);
