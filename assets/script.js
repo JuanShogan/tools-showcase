@@ -317,7 +317,7 @@
 
   /* ── 8. GitHub 实时公开动态流（15 分钟缓存 + 离线兜底 + 多语言时间） ── */
   var GH_USER = 'JuanShogan';
-  var GH_CACHE_KEY = 'toolbox_gh_pulse_v1';
+  var GH_CACHE_KEY = 'toolbox_gh_pulse_v2';
   var GH_CACHE_TTL = 15 * 60 * 1000;
 
   var ghStatusBadge = document.getElementById('ghStatusBadge');
@@ -338,8 +338,8 @@
       'zh-CN': {
         r1: '中文学术论文级报告技能与零依赖 Word/OMML 排版工具集：模板填充 / 独立成文 / 去 AI 味 / 原生公式 / 三线表 / 算法框',
         r2: '个人开源工具展示站与在线迷你工作台，纯静态零构建，支持四语切换与多套氛围皮肤',
-        r3: '开源仓库等距微缩城市测绘仪：将 GitHub 仓库或本地目录实时渲染为 360° 立体代码都市，支持蓝图/热力与 2× 海报导出',
-        e0: '上架 NO.02 开源作品 repo-city 等距微缩代码城市测绘仪',
+        r3: "Windows 本地文件加密工具，支持密码、Windows 用户配置文件与独立便携密钥三种保护方式，采用 AES-256-GCM 加密并提供密钥备份校验。",
+        e0: "DualDynamicCipher v3.1.0 发布",
         e1: '新增简体/繁体/英文/日文多语言切换与本地化 AI 味检测词库',
         e2: '升级交互工作台、Before/After 拖拽对比、命令面板与机械音效',
         e3: 'v3.0.0：更名 cn-academic-report，双模式成稿、八大论文级准则，新增 R7 交叉引用与 R8 文献闭环体检'
@@ -347,8 +347,8 @@
       'zh-TW': {
         r1: '中文學術論文級報告技能與零依賴 Word/OMML 排版工具集：範本填充 / 獨立成文 / 去 AI 味 / 原生公式 / 三線表 / 演算法框',
         r2: '個人開源工具展示站與線上迷你工作台，純靜態零建置，支援四語切換與多套氛圍皮膚',
-        r3: '開源倉庫等距微縮城市測繪儀：將 GitHub 倉庫或本機目錄即時渲染為 360° 立體程式碼都市，支援藍圖／熱力與 2× 海報匯出',
-        e0: '上架 NO.02 開源作品 repo-city 等距微縮程式碼城市測繪儀',
+        r3: "Windows 本機檔案加密工具，支援密碼、Windows 使用者設定檔與獨立可攜式金鑰三種保護方式，採用 AES-256-GCM 並提供金鑰備份驗證。",
+        e0: "DualDynamicCipher v3.1.0 發布",
         e1: '新增簡體／繁體／英文／日文多語言切換與在地化 AI 味詞庫',
         e2: '升級互動工作台、Before/After 拖曳對比、命令面板與機械音效',
         e3: 'v3.0.0：更名 cn-academic-report，雙模式成稿、八大論文級準則，新增 R7 交叉引用與 R8 文獻閉環體檢'
@@ -356,8 +356,8 @@
       'en': {
         r1: 'Academic-grade report skill & zero-dep Word/OMML toolkit: template fill / paper mode / de-AI prose / native math / three-line tables / algorithm boxes',
         r2: 'Personal open-source showcase & live browser workbench — pure static craft with 4 languages and 3 themes',
-        r3: 'Isometric 3D code metropolis surveyor — visualize any GitHub repo or local folder with blueprint/heatmap modes & 2× poster PNG export',
-        e0: 'Shipped NO.02 open-source instrument: repo-city isometric code metropolis',
+        r3: "Offline Windows file encryption with password, Windows-profile or separate portable-key protection, AES-256-GCM and key-backup verification.",
+        e0: "DualDynamicCipher v3.1.0 released",
         e1: 'Add 4-language i18n switcher (ZH/TW/EN/JA) with localized workbench detectors',
         e2: 'Launch interactive mini workbench, Before/After drag curtain, ⌘K palette & tactile sound',
         e3: 'v3.0.0: renamed cn-academic-report — dual-mode drafting, 8 paper-grade rules, cross-ref (R7) & citation-closure (R8) checks'
@@ -365,8 +365,8 @@
       'ja': {
         r1: '学術論文水準レポート用スキル＆依存最小限 Word/OMML ツール集：テンプレ填充 / 一から執筆 / 脱AI文体 / ネイティブ数式 / 三線表 / アルゴリズム枠',
         r2: '個人のOSS作品展示＆ブラウザ内ミニ作業台（4言語切替・3テーマ・ビルド不要）',
-        r3: 'GitHub リポジトリやローカルフォルダを360°立体ミニチュア都市へ可視化する静的ツール（ブループリント／ヒートマップ／2×ポスター出力）',
-        e0: 'NO.02 OSS作品 repo-city（立体コード都市）を公開・カタログ掲載',
+        r3: "Windows 向けオフラインファイル暗号化ツール。パスワード、Windows プロファイル、別保管のポータブル鍵の3方式と AES-256-GCM、鍵バックアップ検証に対応。",
+        e0: "DualDynamicCipher v3.1.0 公開",
         e1: '4言語切替（簡体字・繁体字・英語・日本語）と多言語AI文体チェックを追加',
         e2: 'ミニ作業台、Before/After 比較カーテン、⌘K パレット、メカニカル効果音を実装',
         e3: 'v3.0.0：cn-academic-report に改名。二モード執筆・論文水準8原則、R7 相互参照／R8 文献検査を追加'
@@ -377,12 +377,11 @@
       live: false,
       repos: [
         {
-          name: 'repo-city',
-          html_url: 'https://github.com/JuanShogan/repo-city',
+          name: 'DualDynamicCipher',
+          html_url: 'https://github.com/JuanShogan/DualDynamicCipher',
           description: copy.r3,
-          language: 'JavaScript',
-          stargazers_count: 1,
-          pushed_at: new Date().toISOString()
+          language: 'Python',
+          pushed_at: '2026-12-22T08:44:42Z'
         },
         {
           name: 'cn-academic-report',
@@ -402,7 +401,7 @@
         }
       ],
       events: [
-        { repo: 'JuanShogan/repo-city', url: 'https://github.com/JuanShogan/repo-city', msg: copy.e0, date: new Date().toISOString() },
+        { repo: 'JuanShogan/DualDynamicCipher', url: 'https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0', msg: copy.e0, date: '2026-12-22T08:44:42Z' },
         { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e1, date: new Date().toISOString() },
         { repo: 'JuanShogan/tools-showcase', url: 'https://github.com/JuanShogan/tools-showcase', msg: copy.e2, date: new Date(Date.now() - 86400000).toISOString() },
         { repo: 'JuanShogan/cn-lab-report',  url: 'https://github.com/JuanShogan/cn-lab-report',  msg: copy.e3, date: new Date(Date.now() - 3 * 86400000).toISOString() }
@@ -438,7 +437,19 @@
     }).join('');
   }
 
+  function isRetiredProject(value) {
+    return /(?:repo[-_ ]?city|sonora[-_ ]?studio)/i.test(String(value || ''));
+  }
+
   function renderGithubPulse(payload) {
+    // Filter even cached or historical GitHub activity before displaying it.
+    payload = {
+      live: payload.live,
+      repos: (payload.repos || []).filter(function (r) { return !isRetiredProject(r.name); }),
+      events: (payload.events || []).filter(function (e) {
+        return !isRetiredProject(e.repo) && !isRetiredProject(e.msg);
+      })
+    };
     lastGhPayload = payload;
     if (ghStatusBadge) {
       ghStatusBadge.textContent = payload.live
@@ -500,8 +511,8 @@
 
     var headers = { Accept: 'application/vnd.github+json' };
     Promise.all([
-      fetch('https://api.github.com/users/' + GH_USER + '/repos?sort=pushed&per_page=4', { headers: headers }),
-      fetch('https://api.github.com/users/' + GH_USER + '/events/public?per_page=12', { headers: headers })
+      fetch('https://api.github.com/users/' + GH_USER + '/repos?sort=pushed&per_page=20', { headers: headers }),
+      fetch('https://api.github.com/users/' + GH_USER + '/events/public?per_page=30', { headers: headers })
     ]).then(function (resps) {
       if (!resps[0].ok) { throw new Error('GitHub API ' + resps[0].status); }
       return Promise.all([resps[0].json(), resps[1].ok ? resps[1].json() : []]);
@@ -565,23 +576,13 @@
         ]
       },
       {
-        badge: '已出库 · v1.0.0', title: 'repo-city', percent: 100,
-        url: 'https://github.com/JuanShogan/repo-city', cta: '前往 repo-city 仓库',
-        desc: '纯静态零构建的开源仓库等距微缩城市测绘仪。输入任意 GitHub 仓库或直接拖入本地文件夹，按目录街区与语言权重渲染可 360° 环绕的精密立体代码都市。',
+        badge: "已发布 · v3.1.0", title: 'DualDynamicCipher', percent: 100,
+        url: 'https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0', cta: "下载 Windows x64 ↗",
+        desc: "Windows 离线文件加密软件。支持密码、Windows 用户配置文件保护和便携密钥模式，保留原文件，可恢复兼容的 DDC2 文件对。当前 EXE 未签名，项目尚未经过独立安全审计；请先核对 SHA-256 并进行测试，保留备份。",
         tasks: [
-          { state: 'done', text: 'Squarified Treemap 街区路网 + 60fps HiDPI 360° 立体渲染引擎' },
-          { state: 'done', text: 'GitHub 实时测绘 / 本地目录零上传直连 / 建筑检视与在线源码预览' },
-          { state: 'done', text: '三套工业皮肤 + 实体/蓝图/热力模式 + 2× 精密测绘海报 PNG 导出' }
-        ]
-      },
-      {
-        badge: '已出库 · 在线可用 v1.0', title: 'sonora-studio 声律工坊', percent: 100,
-        url: 'sonora-studio/', cta: '立即在线打开演奏 ↗',
-        desc: '纯浏览器零后端音乐工作站。内置 19 种现代乐队、古典管弦与国风民乐模拟音色，支持上传音频或麦克风实时智能扒谱，同步联动钢琴卷帘窗、简谱、五线谱与互动虚拟演奏台，并支持导出 MIDI / WAV。',
-        tasks: [
-          { state: 'done', text: '19 种模拟乐器引擎（Karplus-Strong 拨弦 / 共振峰弓弦 / 青铜编钟 / 音乐厅混响）' },
-          { state: 'done', text: '纯浏览器 DSP 音频识别扒谱（HPSS 分离 / 测速 / 多音高追踪 / 调性与智能分轨）' },
-          { state: 'done', text: '钢琴卷帘窗 / 中文简谱 / SVG 五线谱 / 古筝刮奏与实时弹奏录谱四视图联动' }
+          { state: 'done', text: "AES-256-GCM 分块认证加密与 Argon2id 密码派生" },
+          { state: 'done', text: "三种保护模式：密码、Windows 用户配置文件、独立便携密钥" },
+          { state: 'done', text: "3.1.0 支持密钥备份校验、轮换结果校验与安全中心诊断" }
         ]
       },
       {
@@ -607,23 +608,13 @@
         ]
       },
       {
-        badge: '已出庫 · v1.0.0', title: 'repo-city', percent: 100,
-        url: 'https://github.com/JuanShogan/repo-city', cta: '前往 repo-city 倉庫',
-        desc: '純靜態零建置的開源倉庫等距微縮城市測繪儀。輸入任意 GitHub 倉庫或直接拖入本機資料夾，依目錄街區與語言權重渲染可 360° 環繞的精密立體程式碼都市。',
+        badge: "已發布 · v3.1.0", title: 'DualDynamicCipher', percent: 100,
+        url: 'https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0', cta: "下載 Windows x64 ↗",
+        desc: "Windows 離線檔案加密軟體，支援密碼、Windows 使用者設定檔保護與可攜式金鑰模式，保留原檔案，並可還原相容的 DDC2 檔案對。目前 EXE 未簽署，專案尚未經過獨立安全稽核；請先驗證 SHA-256 並進行測試，保留備份。",
         tasks: [
-          { state: 'done', text: 'Squarified Treemap 街區路網 + 60fps HiDPI 360° 立體渲染引擎' },
-          { state: 'done', text: 'GitHub 即時測繪／本機目錄零上傳直連／建築檢視與線上原始碼預覽' },
-          { state: 'done', text: '三套工業皮膚 + 實體／藍圖／熱力模式 + 2× 精密測繪海報 PNG 匯出' }
-        ]
-      },
-      {
-        badge: '已出庫 · 線上可用 v1.0', title: 'sonora-studio 聲律工坊', percent: 100,
-        url: 'sonora-studio/', cta: '立即線上開啟演奏 ↗',
-        desc: '純瀏覽器零後端音樂工作站。內建 19 種現代樂隊、古典管弦與國風民樂模擬音色，支援上傳音訊或麥克風即時智慧扒譜，同步聯動鋼琴捲簾窗、簡譜、五線譜與互動虛擬演奏台，並支援匯出 MIDI / WAV。',
-        tasks: [
-          { state: 'done', text: '19 種模擬樂器引擎（Karplus-Strong 撥弦／共振峰弓弦／青銅編鐘／音樂廳混響）' },
-          { state: 'done', text: '純瀏覽器 DSP 音訊辨識扒譜（HPSS 分離／測速／多音高追蹤／調性與智慧分軌）' },
-          { state: 'done', text: '鋼琴捲簾窗／中文簡譜／SVG 五線譜／古箏刮奏與即時彈奏錄譜四視圖聯動' }
+          { state: 'done', text: "AES-256-GCM 分區塊驗證加密與 Argon2id 密碼衍生" },
+          { state: 'done', text: "三種保護模式：密碼、Windows 使用者設定檔、獨立可攜式金鑰" },
+          { state: 'done', text: "3.1.0 支援金鑰備份驗證、輪換結果驗證與安全中心診斷" }
         ]
       },
       {
@@ -649,23 +640,13 @@
         ]
       },
       {
-        badge: 'Shipped · v1.0.0', title: 'repo-city', percent: 100,
-        url: 'https://github.com/JuanShogan/repo-city', cta: 'Open repo-city Repo',
-        desc: 'Zero-build isometric 3D code metropolis surveyor. Enter any GitHub repository or drop a local folder to explore directories as illuminated architectural districts with 360° orbit.',
+        badge: "Released · v3.1.0", title: 'DualDynamicCipher', percent: 100,
+        url: 'https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0', cta: "Download Windows x64 ↗",
+        desc: "Offline Windows file encryption with password, Windows-profile or portable-key protection. Retains the original file and can restore compatible DDC2 pairs. The EXE is unsigned and the project has not undergone an independent security audit; verify its SHA-256 checksum, test with a sample file and retain backups.",
         tasks: [
-          { state: 'done', text: 'Squarified Treemap district planner + 60fps HiDPI 360° isometric engine' },
-          { state: 'done', text: 'Live GitHub survey, zero-upload local folder scan & inline source preview' },
-          { state: 'done', text: '3 industrial chassis themes, Solid/Blueprint/Heatmap & 2× poster PNG export' }
-        ]
-      },
-      {
-        badge: 'Live Web App · v1.0', title: 'sonora-studio', percent: 100,
-        url: 'sonora-studio/', cta: 'Launch Sonora Studio Live ↗',
-        desc: 'Zero-backend browser music workstation with 19 physically modeled modern, classical & Chinese folk instruments, in-browser DSP audio-to-score transcription, MIDI/WAV export, and synchronized Piano Roll, Jianpu, Staff & interactive instrument deck.',
-        tasks: [
-          { state: 'done', text: '19 offline instruments (Karplus-Strong strings, bowed formants, bronze chimes, hall reverb)' },
-          { state: 'done', text: 'Web Worker DSP audio transcriber (HPSS, tempo, harmonic-comb multipitch, key & multi-track)' },
-          { state: 'done', text: 'Synchronized Piano Roll, Jianpu, SVG Grand Staff & playable keyboard/Guzheng/drum deck' }
+          { state: 'done', text: "Chunked AES-256-GCM authenticated encryption and Argon2id password derivation" },
+          { state: 'done', text: "Three protection modes: password, Windows profile, or separate portable key" },
+          { state: 'done', text: "v3.1.0 adds key-backup and rotation verification plus Security Center diagnostics" }
         ]
       },
       {
@@ -691,23 +672,13 @@
         ]
       },
       {
-        badge: '出荷済 · v1.0.0', title: 'repo-city', percent: 100,
-        url: 'https://github.com/JuanShogan/repo-city', cta: 'repo-city リポジトリへ',
-        desc: 'ビルド不要の静的立体コード都市ビジュアライザ。GitHub リポジトリやローカルフォルダをディレクトリ街区と多言語ビル群へ変換し、360°視点で俯瞰できます。',
+        badge: "公開済 · v3.1.0", title: 'DualDynamicCipher', percent: 100,
+        url: 'https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0', cta: "Windows x64 をダウンロード ↗",
+        desc: "Windows 向けオフラインファイル暗号化ソフト。パスワード、Windows プロファイル、ポータブル鍵の保護に対応し、元ファイルを保持して互換性のある DDC2 ペアを復元できます。EXE は未署名で、独立したセキュリティ監査は未実施です。SHA-256 を照合し、サンプルで試してバックアップを保持してください。",
         tasks: [
-          { state: 'done', text: 'Squarified Treemap 街区配置＋60fps HiDPI 360° 等角投影エンジン' },
-          { state: 'done', text: 'GitHub リアルタイム取得・ローカル完全オフライン走査・ソース閲覧' },
-          { state: 'done', text: '3工業テーマ＋ソリッド／ブループリント／ヒートマップ＋2×ポスター書き出し' }
-        ]
-      },
-      {
-        badge: '出荷済 · Web動作 v1.0', title: 'sonora-studio', percent: 100,
-        url: 'sonora-studio/', cta: 'Sonora Studio を今すぐ起動 ↗',
-        desc: 'ブラウザ完結の音楽ワークステーション。現代バンド・クラシック・中国民族楽器の19音色、音声・マイクからの自動採譜、ピアノロール／簡譜／五線譜／仮想鍵盤の連動と MIDI / WAV 書き出しに対応。',
-        tasks: [
-          { state: 'done', text: '19種のオフライン物理モデル楽器（撥弦・弓弦フォルマント・編鐘・ホールリバーブ）' },
-          { state: 'done', text: 'Web Worker DSP 自動採譜（HPSS・BPM推定・多音高追跡・調性＆マルチトラック分離）' },
-          { state: 'done', text: 'ピアノロール／簡譜／SVG 五線譜／古筝グリッサンド＆リアルタイム録音対応' }
+          { state: 'done', text: "AES-256-GCM チャンク認証暗号化と Argon2id パスワード鍵導出" },
+          { state: 'done', text: "3つの保護方式：パスワード、Windows プロファイル、別保管ポータブル鍵" },
+          { state: 'done', text: "3.1.0 で鍵バックアップ・ローテーションの検証と Security Center 診断を追加" }
         ]
       },
       {
@@ -781,6 +752,7 @@
       openTileModal(parseInt(tile.getAttribute('data-tile-id'), 10) || 0, tile);
     });
     tile.addEventListener('keydown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[data-direct-launch]')) { return; }
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openTileModal(parseInt(tile.getAttribute('data-tile-id'), 10) || 0, tile);
@@ -1132,9 +1104,8 @@
       { group: g.fun, title: 'Zero Gravity (gravity)', desc: 'Float cards for 3.5 seconds', keywords: 'gravity float matrix 失重 漂浮 彩蛋 無重力', action: triggerGravity },
 
       { group: g.nav, title: 'cn-academic-report Before / After', desc: t('flag.compareHint'), keywords: 'flagship compare before after 对比 主打 比較', action: function () { scrollToId('flagship'); } },
-      { group: g.nav, title: 'NO.02 · repo-city', desc: t('works.t1Desc'), keywords: 'repo city 3d isometric metropolis 城市 测绘 代码 立体', action: function () { scrollToId('works'); openTileModal(1); } },
-      { group: g.nav, title: 'NO.03 · sonora-studio (Live)', desc: t('works.t2Desc'), keywords: 'sonora studio music piano midi audio transcribe guzheng 声律 音乐 乐器 扒谱 简谱 五线谱 古筝 演奏', action: function () { window.open('sonora-studio/', '_blank', 'noopener'); } },
-      { group: g.nav, title: 'NO.04 · morph-forge (Live)', desc: t('works.t3Desc'), keywords: 'morph forge convert file image png jpg webp ico bmp pdf merge split docx markdown html mp4 mp3 wav gif ffmpeg 万象 转换 格式 图片 文档 音视频', action: function () { window.open('morph-forge/', '_blank', 'noopener'); } },
+      { group: g.nav, title: 'NO.02 · DualDynamicCipher', desc: t('works.t1Desc'), keywords: 'ddc encryption cipher windows privacy file 加密 密钥 暗号化', action: function () { scrollToId('works'); openTileModal(1); } },
+      { group: g.nav, title: 'NO.03 · morph-forge (Live)', desc: t('works.t3Desc'), keywords: 'morph forge convert file image png jpg webp ico bmp pdf merge split docx markdown html mp4 mp3 wav gif ffmpeg 万象 转换 格式 图片 文档 音视频', action: function () { window.open('morph-forge/', '_blank', 'noopener'); } },
       { group: g.nav, title: t('pulse.title'), desc: t('pulse.sub'), keywords: 'github pulse live 动态 仓库 活動', action: function () { scrollToId('pulse'); fetchGithubPulse(true); } },
       { group: g.nav, title: 'GitHub @JuanShogan', desc: 'https://github.com/JuanShogan', keywords: 'github open repo 主页', action: function () { window.open('https://github.com/JuanShogan', '_blank', 'noopener'); } }
     ];

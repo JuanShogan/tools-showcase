@@ -12,10 +12,16 @@
   - **Word 84 字符红线尺**：按汉字 = 2、Tab = 4 逐行测算半角当量，直观标出在 Word 里会折行的超宽片段
   - **ffmpeg 常用命令拼装器**：压体积 / 高质量 GIF / 提取 MP3 / 无损裁剪，拖拽滑块实时生成并一键复制
 - **主打作品 `cn-academic-report` + Before / After 拖拽对比幕帘**：左右拖动中线，直观对比“翻车粘贴报告”与 `cn-academic-report` 规范版（三线表 + 原生 OMML 公式与符号说明 + 语法着色代码块）
-- **Build in Public 公开造物动态**：自动拉取 `@JuanShogan` GitHub 公开仓库与近期推送记录（15 分钟 `localStorage` 缓存 + 离线/限流本地快照兜底），附 28 天活跃点阵与 4 阶段上线自检流水线
+- **Build in Public 公开造物动态**：自动拉取 `@JuanShogan` GitHub 公开仓库与近期推送记录（排除已下架项目）（15 分钟 `localStorage` 缓存 + 离线/限流本地快照兜底），附 28 天活跃点阵与 4 阶段上线自检流水线
 - **全局 `⌘K / Ctrl+K` 控制台面板**：支持模糊检索与键盘上下回车操作，内嵌多光标构建控制条，可直达迷你工具、切换 **3 套工业皮肤**（曜石信号橙 / 博朗暖灰 / 示波器绿），还藏了 **催更计数器（`urge`）、斯坦拜时钟（`zen`）、卡片失重漂浮（`gravity`）** 彩蛋
 - **纯 Web Audio 机械触感微音效**：零外部音频文件，默认静音，点击顶栏「音效」开关后为按钮、滑块和对比幕帘提供细腻的机械微动与棘轮刻度反馈
 - **原生四语切换（简体中文 / 繁體中文 / English / 日本語）**：顶栏下拉菜单、`⌘K` 命令面板及 `?lang=en|ja|zh-TW|zh-CN` 链接参数均可切换，本地记忆选择，且工作台（含对应语言的 AI 味词库）、流水线、弹窗、禅模式时钟全部实时联动
+
+## 当前上架作品
+
+- [DualDynamicCipher 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) — Windows 本地文件加密工具（x64 发布版）
+- [cn-academic-report](https://github.com/JuanShogan/cn-lab-report) — 学术报告工具
+- [Morph Forge](https://tools-showcase-f4m.pages.dev/morph-forge/) — 浏览器本地格式转换
 
 ## 目录结构
 
